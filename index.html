@@ -593,7 +593,7 @@
   </header>
 
   <!-- Main Content Container -->
-  <main id="app-content" class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-10">
+  <main id="app-content" class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-10 overflow-x-hidden">
     <!-- Dynamically rendered view -->
   </main>
 
@@ -1648,6 +1648,8 @@
       selectedArtistId: 'art-1',
       selectedAlbumId: 'alb-1',
       libraryTab: 'offline',
+      homePage: 1,
+      homePerPage: 12,
       allTracksPage: 1,
       allTracksPerPage: 25,
       searchQuery: '',
@@ -2249,6 +2251,11 @@
 
       setLibraryTab(tab) {
         this.libraryTab = tab;
+        this.renderCurrentView(false);
+      },
+
+      setHomePage(page) {
+        this.homePage = Math.max(1, page);
         this.renderCurrentView(false);
       },
 
@@ -3147,23 +3154,39 @@
                 </h2>
                 <p class="text-xs text-silverGray mt-0.5">Tap a track to stream, save offline, or open synced lyrics</p>
               </div>
-              <span class="text-xs font-mono text-silverGray">${suggestions.length} TRACKS</span>
+              <span class="text-xs font-mono text-silverGray">PAGE ${this.homePage} / ${Math.max(1, Math.ceil(suggestions.length / this.homePerPage))}</span>
             </div>
 
-            ${suggestions.length ? `
-              <div class="mono-card rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
-                ${suggestions.map((track, i) => this.renderTrackRow(track, i + 1)).join('')}
-                ${suggestions.slice(0, 12).map((track, i) => this.renderTrackRow(track, i + 1)).join('')}
-              </div>
-              ${suggestions.length > 12 ? `
-                <div class="flex justify-center pt-2">
-                  <button onclick="app.allTracksPage = 1; app.navigate('all-tracks')" class="btn-mono-outline px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-                    <span>See All ${suggestions.length} Tracks</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                  </button>
+            ${suggestions.length ? (() => {
+              const totalHomePages = Math.max(1, Math.ceil(suggestions.length / this.homePerPage));
+              if (this.homePage > totalHomePages) this.homePage = totalHomePages;
+              const startIdx = (this.homePage - 1) * this.homePerPage;
+              const pageSuggestions = suggestions.slice(startIdx, startIdx + this.homePerPage);
+              return `
+                <div class="mono-card rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
+                  ${pageSuggestions.map((track, i) => this.renderTrackRow(track, startIdx + i + 1)).join('')}
                 </div>
-              ` : ''}
-            ` : `
+                ${totalHomePages > 1 ? `
+                  <div class="flex items-center justify-between gap-3 pt-2">
+                    <button
+                      onclick="app.setHomePage(${this.homePage - 1})"
+                      ${this.homePage <= 1 ? 'disabled' : ''}
+                      class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none"
+                    >
+                      &larr; Previous
+                    </button>
+                    <span class="text-xs font-mono text-silverGray">Page ${this.homePage} of ${totalHomePages}</span>
+                    <button
+                      onclick="app.setHomePage(${this.homePage + 1})"
+                      ${this.homePage >= totalHomePages ? 'disabled' : ''}
+                      class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none"
+                    >
+                      Next &rarr;
+                    </button>
+                  </div>
+                ` : ''}
+              `;
+            })() : `
               <div class="mono-card rounded-2xl p-8 text-center space-y-2">
                 <p class="text-sm font-medium text-pureWhite">No tracks match both "${this.selectedCategory}" and "${this.selectedLanguage}".</p>
                 <button onclick="app.setCategory('All'); app.setLanguage('All');" class="btn-mono-outline px-4 py-1.5 rounded-xl text-xs font-semibold mt-2">Show All Tracks</button>
