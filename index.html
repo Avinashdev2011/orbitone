@@ -1,21 +1,16 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orbintone — Minimalist Spatial Audio &amp; Listening Rooms</title>
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000000'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23FFFFFF'/%3E%3Cellipse cx='12' cy='12' rx='9.5' ry='4.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' transform='rotate(-28 12 12)'/%3E%3C/svg%3E" />
-  <meta name="description"
-    content="Orbintone: Distraction-free spatial music streaming, full-color album artwork, synchronized listening rooms, Pop, K-Pop, Bollywood, Phonk, Artists, Albums, and offline vault." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000000'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23FFFFFF'/%3E%3Cellipse cx='12' cy='12' rx='9.5' ry='4.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' transform='rotate(-28 12 12)'/%3E%3C/svg%3E" />
+  <meta name="description" content="Orbintone: Distraction-free spatial music streaming, full-color album artwork, synchronized listening rooms, Pop, K-Pop, Bollywood, Phonk, Artists, Albums, and offline vault." />
 
   <!-- Google Fonts: Space Grotesk & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -29,13 +24,15 @@
             display: ['Space Grotesk', 'system-ui', 'sans-serif'],
           },
           colors: {
-            voidBlack: '#000000',
-            obsidian: '#080808',
-            charcoalCard: '#111111',
-            elevatedCharcoal: '#1A1A1A',
-            pureWhite: '#FFFFFF',
-            silverGray: '#A1A1AA',
-            mutedGray: '#71717A',
+            voidBlack: '#07080B',
+            obsidian: '#0B0D12',
+            charcoalCard: '#11141C',
+            elevatedCharcoal: '#181C27',
+            pureWhite: '#F8FAFC',
+            silverGray: '#94A3B8',
+            mutedGray: '#64748B',
+            orbitAccent: '#6366F1',
+            orbitAccentLight: '#818CF8',
           }
         }
       }
@@ -48,15 +45,21 @@
   <!-- Three.js for 3D Headset Loader -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
+  <!-- GSAP & ScrollTrigger for Music-Themed Scroll Choreography -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
   <style>
     :root {
-      --bg-void: #000000;
-      --bg-surface: #111111;
-      --bg-elevated: #1A1A1A;
-      --text-primary: #FFFFFF;
-      --text-secondary: #A1A1AA;
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --border-hover: rgba(255, 255, 255, 0.55);
+      --bg-void: #07080B;
+      --bg-surface: #11141C;
+      --bg-elevated: #181C27;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --accent-primary: #6366F1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --border-subtle: rgba(148, 163, 184, 0.12);
+      --border-hover: rgba(99, 102, 241, 0.6);
     }
 
     * {
@@ -79,38 +82,156 @@
       min-height: 100vh;
     }
 
-    /* Minimalist Black & White Glass Surfaces */
+    /* Clean Obsidian & Single-Accent Glass Surfaces */
     .mono-nav {
-      background: rgba(0, 0, 0, 0.85);
+      background: rgba(7, 8, 11, 0.88);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .mono-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-        border-color 0.28s ease,
-        background-color 0.28s ease,
-        box-shadow 0.28s ease;
+                  border-color 0.28s ease,
+                  background-color 0.28s ease,
+                  box-shadow 0.28s ease;
     }
 
     .mono-card:hover {
       background: var(--bg-elevated);
       border-color: var(--border-hover);
-      box-shadow: 0 14px 36px -10px rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 36px -10px rgba(99, 102, 241, 0.18);
     }
 
     .hover-card:hover {
       transform: translateY(-4px);
     }
 
+    /* Subtle 3D Interactive Tilt for Media Cards */
+    .tilt-3d-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .tilt-3d-card .card-3d-pop {
+      transform: translateZ(18px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 3D Vinyl & Album Sleeve Stage in Player View */
+    .player-3d-stage {
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .player-3d-album {
+      transform-style: preserve-3d;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      box-shadow:
+        -14px 20px 36px rgba(0, 0, 0, 0.88),
+        0 0 38px rgba(99, 102, 241, 0.24);
+    }
+
+    .player-3d-vinyl {
+      position: absolute;
+      right: -34%;
+      top: 50%;
+      width: 11.5rem;
+      height: 11.5rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      background:
+        /* Specular studio light reflection sweep */
+        conic-gradient(
+          from 35deg at 50% 50%,
+          rgba(255, 255, 255, 0.22) 0deg,
+          rgba(255, 255, 255, 0.02) 38deg,
+          rgba(255, 255, 255, 0) 115deg,
+          rgba(129, 140, 248, 0.24) 175deg,
+          rgba(255, 255, 255, 0.02) 215deg,
+          rgba(255, 255, 255, 0) 295deg,
+          rgba(255, 255, 255, 0.22) 360deg
+        ),
+        /* Concentric micro-grooves & deep obsidian vinyl body */
+        repeating-radial-gradient(
+          circle at center,
+          #090b10 0px,
+          #090b10 2px,
+          #181c28 3px,
+          #0d1017 4px
+        );
+      border: 2px solid rgba(148, 163, 184, 0.28);
+      box-shadow:
+        inset 0 0 14px rgba(0, 0, 0, 0.92),
+        inset 0 1px 2px rgba(255, 255, 255, 0.28),
+        0 16px 32px rgba(0, 0, 0, 0.9),
+        0 0 24px rgba(99, 102, 241, 0.22);
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translateY(-50%) rotate(0deg);
+      transition: right 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: vinylSpin 7.5s linear infinite;
+      animation-play-state: paused;
+    }
+
+    @media (min-width: 640px) {
+      .player-3d-vinyl {
+        width: 13.25rem;
+        height: 13.25rem;
+      }
+    }
+
+    .player-3d-vinyl.is-spinning {
+      right: -38%;
+      animation-play-state: running;
+      box-shadow:
+        inset 0 0 14px rgba(0, 0, 0, 0.92),
+        inset 0 1px 2px rgba(255, 255, 255, 0.35),
+        0 18px 36px rgba(0, 0, 0, 0.95),
+        0 0 32px rgba(99, 102, 241, 0.38);
+    }
+
+    .player-3d-vinyl-label {
+      position: relative;
+      width: 38%;
+      height: 38%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #818cf8;
+      box-shadow:
+        0 0 0 3px #07080b,
+        inset 0 2px 6px rgba(0, 0, 0, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .player-3d-vinyl-label::after {
+      content: '';
+      position: relative;
+      z-index: 2;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f8fafc, #475569 70%, #07080b 100%);
+      border: 1.5px solid #07080b;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes vinylSpin {
+      from { transform: translateY(-50%) rotate(0deg); }
+      to { transform: translateY(-50%) rotate(360deg); }
+    }
+
     .mono-player {
-      background: rgba(5, 5, 5, 0.94);
+      background: rgba(11, 13, 18, 0.95);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 1px solid var(--border-subtle);
     }
 
     /* Full-color cover art with smooth hover zoom */
@@ -134,8 +255,8 @@
       bottom: 2px;
       left: 50%;
       width: 0;
-      height: 1.5px;
-      background-color: #FFFFFF;
+      height: 2px;
+      background-color: var(--accent-primary);
       transform: translateX(-50%);
       transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -147,14 +268,14 @@
 
     /* Tactile Pill Buttons */
     .pill-filter {
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border-subtle);
       transition: transform 0.2s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .pill-filter:hover {
-      border-color: #FFFFFF;
-      background-color: rgba(255, 255, 255, 0.12);
-      color: #FFFFFF;
+      border-color: var(--accent-primary);
+      background-color: var(--accent-soft);
+      color: var(--text-primary);
       transform: translateY(-1px);
     }
 
@@ -162,17 +283,18 @@
       transform: scale(0.96);
     }
 
-    /* Primary White Button & Secondary Outline Button */
+    /* Primary Indigo Button & Secondary Outline Button */
     .btn-mono-primary {
-      background-color: #FFFFFF;
-      color: #000000;
-      border: 1px solid #FFFFFF;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--accent-primary);
       transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .btn-mono-primary:hover {
-      background-color: #E4E4E7;
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.32);
+      background-color: #4F46E5;
+      border-color: #818CF8;
+      box-shadow: 0 0 22px rgba(99, 102, 241, 0.42);
       transform: translateY(-1.5px);
     }
 
@@ -182,15 +304,15 @@
 
     .btn-mono-outline {
       background-color: transparent;
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
       transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
     }
 
     .btn-mono-outline:hover {
-      background-color: #FFFFFF;
-      color: #000000;
-      border-color: #FFFFFF;
+      background-color: var(--accent-primary);
+      color: #FFFFFF;
+      border-color: var(--accent-primary);
       transform: translateY(-1.5px);
     }
 
@@ -211,7 +333,7 @@
       top: 18%;
       bottom: 18%;
       width: 2.5px;
-      background-color: #FFFFFF;
+      background-color: var(--accent-primary);
       border-radius: 9999px;
       opacity: 0;
       transform: scaleY(0.4);
@@ -219,7 +341,7 @@
     }
 
     .track-row:hover {
-      background-color: rgba(255, 255, 255, 0.06);
+      background-color: rgba(99, 102, 241, 0.08);
     }
 
     .track-row:hover::before,
@@ -232,50 +354,39 @@
     .brand-logo:hover .orbit-ring {
       transform: rotate(90deg) scale(1.06);
     }
-
     .orbit-ring {
       transform-origin: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Smooth Scroll Reveal */
+    /* Smooth Scroll Reveal (GSAP enhanced) */
     .reveal-item {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
     }
 
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Clean Black & White Range Sliders */
+    /* Clean Single-Accent Range Sliders */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       background: transparent;
       cursor: pointer;
     }
-
     input[type="range"]::-webkit-slider-runnable-track {
       height: 4px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(148, 163, 184, 0.22);
     }
-
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
       height: 12px;
       width: 12px;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: #818CF8;
       margin-top: -4px;
-      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.75);
       transition: transform 0.15s ease;
     }
-
     input[type="range"]:hover::-webkit-slider-thumb {
       transform: scale(1.25);
     }
@@ -285,100 +396,100 @@
       width: 6px;
       height: 6px;
     }
-
     ::-webkit-scrollbar-track {
-      background: #000000;
+      background: #07080B;
     }
 
-    ::-webkit-scrollbar-thumb {
-      background: #27272A;
-      border-radius: 9999px;
+    /* Minimalist Centered Brand Hero with 3D Extruded Bold Typography */
+    .harmony-hero-section {
+      position: relative;
+      overflow: hidden;
+      background: transparent;
+      border: none;
+      perspective: 1200px;
+      transform-style: preserve-3d;
     }
 
-    ::-webkit-scrollbar-thumb:hover {
-      background: #FFFFFF;
+    .harmony-text-layer {
+      position: relative;
+      z-index: 2;
+      font-weight: 900;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+      text-shadow:
+        0 1px 0 #cbd5e1,
+        0 2px 0 #94a3b8,
+        0 3px 0 #64748b,
+        0 4px 0 #475569,
+        0 5px 0 #334155,
+        0 14px 28px rgba(0, 0, 0, 0.75),
+        0 0 36px rgba(99, 102, 241, 0.35);
     }
 
-    /* Equalizer Bars */
-    @keyframes eqPulse {
-
-      0%,
-      100% {
-        transform: scaleY(0.25);
-      }
-
-      50% {
-        transform: scaleY(1);
-      }
+    .harmony-letter {
+      display: inline-block;
+      font-weight: 900;
+      transform-style: preserve-3d;
+      backface-visibility: visible;
+      will-change: transform;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
     }
 
-    .eq-bar {
-      transform-origin: bottom;
-      animation: eqPulse 0.85s ease-in-out infinite;
-    }
-
-    /* View Transition */
-    .view-fade-in {
-      animation: viewFadeIn 0.28s ease-out forwards;
-    }
-
-    @keyframes viewFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+    .harmony-hero-section:hover .harmony-letter:hover {
+      color: #818CF8;
+      text-shadow:
+        0 1px 0 #6366f1,
+        0 2px 0 #4f46e5,
+        0 3px 0 #4338ca,
+        0 4px 0 #3730a3,
+        0 16px 32px rgba(99, 102, 241, 0.55);
     }
 
     /* 3D Headset Loader Overlay */
     #headset-loader {
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
     }
-
     #headset-loader.loader-hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+
+    /* Full-Viewport Fixed Background 3D Canvas (Home Page Only) */
+    #scroll-3d-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.45s ease;
+    }
+
+    #scroll-3d-stage.stage-hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
   </style>
 </head>
+<body class="antialiased selection:bg-orbitAccent selection:text-white flex flex-col min-h-screen">
 
-<body class="antialiased selection:bg-white selection:text-black flex flex-col min-h-screen">
+  <!-- FULL-PAGE SCROLL-TRIGGERED 3D SPATIAL AUDIO CANVAS (HOME PAGE ONLY) -->
+  <canvas id="scroll-3d-stage" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating 3D Stage Telemetry Indicator -->
+  <div id="spatial-scroll-hud" class="spatial-hud-pill fixed bottom-24 right-4 sm:right-6 z-30 px-3 py-1.5 rounded-full hidden sm:flex items-center gap-2 text-[10px] font-mono text-silverGray pointer-events-none transition-opacity duration-300">
+    <span class="w-1.5 h-1.5 rounded-full bg-orbitAccentLight animate-pulse"></span>
+    <span id="spatial-stage-label" class="text-pureWhite font-semibold tracking-wider uppercase">3D STAGE: HERO</span>
+    <span class="text-mutedGray">|</span>
+    <span id="spatial-depth-val">0%</span>
+  </div>
 
   <!-- 3D HEADSET LOADING OVERLAY -->
-  <div id="headset-loader"
-    class="fixed inset-0 z-[100] bg-voidBlack flex flex-col items-center justify-center p-6 select-none">
-    <div class="relative w-full max-w-sm flex flex-col items-center text-center space-y-6">
-      <!-- 3D Three.js Headset Canvas Container -->
-      <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
-        <div class="absolute inset-6 rounded-full bg-white/[0.04] blur-2xl pointer-events-none"></div>
-        <canvas id="headset-3d-canvas" class="w-full h-full block"></canvas>
-      </div>
-
-      <!-- Brand & Loading Status -->
-      <div class="space-y-3 w-full max-w-xs">
-        <div class="flex items-center justify-center gap-2">
-          <span class="w-1.5 h-1.5 rounded-full bg-pureWhite animate-ping"></span>
-          <span class="font-display font-bold text-xl tracking-tight text-pureWhite">Orbintone</span>
-        </div>
-        <p id="loader-status-text" class="text-xs font-mono uppercase tracking-widest text-silverGray">
-          Calibrating 3D Spatial Acoustics...
-        </p>
-
-        <!-- Minimalist White Progress Bar -->
-        <div class="w-full h-1 bg-white/15 rounded-full overflow-hidden">
-          <div id="loader-progress-bar" class="h-full bg-pureWhite rounded-full transition-all duration-150"
-            style="width: 0%"></div>
-        </div>
-        <div class="flex items-center justify-between text-[10px] font-mono text-mutedGray">
-          <span>LOSSLESS ENGINE</span>
-          <span id="loader-percent-text">0%</span>
-        </div>
-      </div>
+  <div id="headset-loader" class="fixed inset-0 z-[100] bg-voidBlack flex items-center justify-center p-6 select-none">
+    <div class="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
+      <div class="absolute inset-6 rounded-full bg-orbitAccent/15 blur-2xl pointer-events-none"></div>
+      <canvas id="headset-3d-canvas" class="w-full h-full block"></canvas>
     </div>
   </div>
 
@@ -387,12 +498,10 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="mono-nav sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Orbintone Brand Identity -->
-      <button onclick="app.navigate('home')"
-        class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
-        <div
-          class="w-9 h-9 rounded-xl bg-pureWhite text-voidBlack flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.2)]">
+      <button onclick="app.navigate('home')" class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4" fill="currentColor" />
             <ellipse class="orbit-ring" cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" />
@@ -400,30 +509,25 @@
         </div>
         <div>
           <span class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
-          <span class="text-[10px] font-medium text-silverGray tracking-widest uppercase">Spatial Audio</span>
+          <span class="text-[10px] font-medium text-orbitAccentLight tracking-widest uppercase">Spatial Audio</span>
         </div>
       </button>
 
       <!-- Primary Desktop Nav -->
       <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
-        <button data-nav="home" onclick="app.navigate('home')"
-          class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium text-pureWhite">
+        <button data-nav="home" onclick="app.navigate('home')" class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium text-pureWhite">
           Home
         </button>
-        <button data-nav="explore" onclick="app.navigate('explore')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="explore" onclick="app.navigate('explore')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Explore
         </button>
-        <button data-nav="player" onclick="app.navigate('player')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="player" onclick="app.navigate('player')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Player
         </button>
-        <button data-nav="rooms" onclick="app.navigate('rooms')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="rooms" onclick="app.navigate('rooms')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Rooms
         </button>
-        <button data-nav="library" onclick="app.navigate('library')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="library" onclick="app.navigate('library')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Library
         </button>
       </nav>
@@ -431,20 +535,20 @@
       <!-- Search & Quick Action -->
       <div class="flex items-center gap-2.5 flex-1 md:flex-initial max-w-xs sm:max-w-sm">
         <div class="relative flex-1">
-          <i data-lucide="search"
-            class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="global-search-input" type="search" placeholder="Songs, artists, albums..."
+          <i data-lucide="search" class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="global-search-input"
+            type="search"
+            placeholder="Songs, artists, albums..."
             oninput="app.handleSearch(this.value)"
-            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-pureWhite focus:bg-elevatedCharcoal transition" />
-          <button id="clear-search-btn" onclick="app.clearSearch()"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite"
-            aria-label="Clear search">
+            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-pureWhite focus:bg-elevatedCharcoal transition"
+          />
+          <button id="clear-search-btn" onclick="app.clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite" aria-label="Clear search">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
-        <button onclick="app.openCreateRoomModal()"
-          class="btn-mono-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button onclick="app.openCreateRoomModal()" class="btn-mono-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Create Room</span>
         </button>
@@ -452,69 +556,49 @@
     </div>
 
     <!-- Mobile Navigation Strip -->
-    <div
-      class="md:hidden border-t border-white/10 px-4 py-1.5 flex items-center justify-around bg-voidBlack/95 overflow-x-auto">
-      <button data-nav-mobile="home" onclick="app.navigate('home')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-pureWhite bg-white/10">Home</button>
-      <button data-nav-mobile="explore" onclick="app.navigate('explore')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Explore</button>
-      <button data-nav-mobile="player" onclick="app.navigate('player')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Player</button>
-      <button data-nav-mobile="rooms" onclick="app.navigate('rooms')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Rooms</button>
-      <button data-nav-mobile="library" onclick="app.navigate('library')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Library</button>
+    <div class="md:hidden border-t border-white/10 px-4 py-1.5 flex items-center justify-around bg-voidBlack/95 overflow-x-auto">
+      <button data-nav-mobile="home" onclick="app.navigate('home')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-pureWhite bg-orbitAccent/20">Home</button>
+      <button data-nav-mobile="explore" onclick="app.navigate('explore')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Explore</button>
+      <button data-nav-mobile="player" onclick="app.navigate('player')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Player</button>
+      <button data-nav-mobile="rooms" onclick="app.navigate('rooms')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Rooms</button>
+      <button data-nav-mobile="library" onclick="app.navigate('library')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Library</button>
     </div>
   </header>
 
-  <!-- MAIN CONTENT CONTAINER -->
-  <main id="app-content" class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-16 space-y-10">
+      <!-- Main Content Container -->
+  <main id="app-content" class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-10">
     <!-- Dynamically rendered view -->
   </main>
 
-  <!-- NATIVE AD SLOT (CONTROLLED BY ADS MANAGER) -->
-  <div id="ad-native-slot" class="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 pb-8 hidden">
-    <div id="container-0a4260abdafec77f04946d1225cb55a2"></div>
-  </div>
-
   <!-- SITE FOOTER (ABOVE PERSISTENT PLAYER BAR) -->
   <footer class="relative z-10 border-t border-white/10 bg-obsidian pb-28 pt-12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
+    <div class="w-full px-4 sm:px-6 lg:px-8 space-y-10">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <!-- Brand Column -->
         <div class="lg:col-span-2 space-y-3.5">
-          <button onclick="app.navigate('home')"
-            class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
-            <div class="w-9 h-9 rounded-xl bg-pureWhite text-voidBlack flex items-center justify-center">
+          <button onclick="app.navigate('home')" class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
+            <div class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center shadow-[0_0_16px_rgba(99,102,241,0.35)]">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="4" fill="currentColor" />
                 <ellipse class="orbit-ring" cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" />
               </svg>
             </div>
             <div>
-              <span
-                class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
-              <span class="text-[10px] font-medium text-silverGray tracking-widest uppercase">Spatial Audio</span>
+              <span class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
+              <span class="text-[10px] font-medium text-orbitAccentLight tracking-widest uppercase">Spatial Audio</span>
             </div>
           </button>
           <p class="text-xs text-silverGray leading-relaxed max-w-sm">
-            A distraction-free black-and-white spatial music streaming platform featuring Pop, K-Pop, Bollywood, Phonk,
-            collaborative listening rooms, and local offline vault caching.
+            A distraction-free obsidian &amp; indigo spatial music streaming platform featuring Pop, K-Pop, Bollywood, Phonk, collaborative listening rooms, and local offline vault caching.
           </p>
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="app.navigate('about')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-voidBlack hover:bg-pureWhite transition"
-              aria-label="Global Network">
+            <button onclick="app.navigate('about')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Global Network">
               <i data-lucide="globe" class="w-4 h-4"></i>
             </button>
-            <button onclick="app.navigate('rooms')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-voidBlack hover:bg-pureWhite transition"
-              aria-label="Live Radio Rooms">
+            <button onclick="app.navigate('rooms')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Live Radio Rooms">
               <i data-lucide="radio" class="w-4 h-4"></i>
             </button>
-            <button onclick="app.navigate('faq')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-voidBlack hover:bg-pureWhite transition"
-              aria-label="Support">
+            <button onclick="app.navigate('faq')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Support">
               <i data-lucide="help-circle" class="w-4 h-4"></i>
             </button>
           </div>
@@ -525,14 +609,10 @@
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Discover</h3>
           <ul class="space-y-2 text-xs text-silverGray">
             <li><button onclick="app.navigate('home')" class="hover:text-pureWhite transition">Home</button></li>
-            <li><button onclick="app.navigate('explore')" class="hover:text-pureWhite transition">Explore &amp;
-                Moods</button></li>
-            <li><button onclick="app.navigate('player')" class="hover:text-pureWhite transition">Full-Screen
-                Player</button></li>
-            <li><button onclick="app.navigate('rooms')" class="hover:text-pureWhite transition">Listening Rooms</button>
-            </li>
-            <li><button onclick="app.navigate('library')" class="hover:text-pureWhite transition">Offline
-                Library</button></li>
+            <li><button onclick="app.navigate('explore')" class="hover:text-pureWhite transition">Explore &amp; Moods</button></li>
+            <li><button onclick="app.navigate('player')" class="hover:text-pureWhite transition">Full-Screen Player</button></li>
+            <li><button onclick="app.navigate('rooms')" class="hover:text-pureWhite transition">Listening Rooms</button></li>
+            <li><button onclick="app.navigate('library')" class="hover:text-pureWhite transition">Offline Library</button></li>
           </ul>
         </div>
 
@@ -540,16 +620,11 @@
         <div class="space-y-3">
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Genres</h3>
           <ul class="space-y-2 text-xs text-silverGray">
-            <li><button onclick="app.jumpToCategory('Pop')" class="hover:text-pureWhite transition">Pop Anthems</button>
-            </li>
-            <li><button onclick="app.jumpToCategory('K-Pop')" class="hover:text-pureWhite transition">K-Pop Seoul
-                Wave</button></li>
-            <li><button onclick="app.jumpToCategory('Bollywood')" class="hover:text-pureWhite transition">Bollywood
-                Midnight</button></li>
-            <li><button onclick="app.jumpToCategory('Phonk')" class="hover:text-pureWhite transition">Phonk 808
-                Drift</button></li>
-            <li><button onclick="app.jumpToCategory('Lo-Fi')" class="hover:text-pureWhite transition">Lo-Fi &amp;
-                Study</button></li>
+            <li><button onclick="app.jumpToCategory('Pop')" class="hover:text-pureWhite transition">Pop Anthems</button></li>
+            <li><button onclick="app.jumpToCategory('K-Pop')" class="hover:text-pureWhite transition">K-Pop Seoul Wave</button></li>
+            <li><button onclick="app.jumpToCategory('Bollywood')" class="hover:text-pureWhite transition">Bollywood Midnight</button></li>
+            <li><button onclick="app.jumpToCategory('Phonk')" class="hover:text-pureWhite transition">Phonk 808 Drift</button></li>
+            <li><button onclick="app.jumpToCategory('Lo-Fi')" class="hover:text-pureWhite transition">Lo-Fi &amp; Study</button></li>
           </ul>
         </div>
 
@@ -557,23 +632,17 @@
         <div class="space-y-3">
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Company &amp; Legal</h3>
           <ul class="space-y-2 text-xs text-silverGray">
-            <li><button onclick="app.navigate('about')" class="hover:text-pureWhite transition">About Orbintone</button>
-            </li>
-            <li><button onclick="app.navigate('pricing')" class="hover:text-pureWhite transition">Plans &amp;
-                Pricing</button></li>
-            <li><button onclick="app.navigate('faq')" class="hover:text-pureWhite transition">Help &amp; FAQ</button>
-            </li>
-            <li><button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy
-                Policy</button></li>
-            <li><button onclick="app.navigate('terms')" class="hover:text-pureWhite transition">Terms of
-                Service</button></li>
+            <li><button onclick="app.navigate('about')" class="hover:text-pureWhite transition">About Orbintone</button></li>
+            <li><button onclick="app.navigate('pricing')" class="hover:text-pureWhite transition">Plans &amp; Pricing</button></li>
+            <li><button onclick="app.navigate('faq')" class="hover:text-pureWhite transition">Help &amp; FAQ</button></li>
+            <li><button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy Policy</button></li>
+            <li><button onclick="app.navigate('terms')" class="hover:text-pureWhite transition">Terms of Service</button></li>
           </ul>
         </div>
       </div>
 
       <!-- Bottom Copyright Bar -->
-      <div
-        class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedGray">
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedGray">
         <p>&copy; 2026 Orbintone Audio Technologies. All rights reserved.</p>
         <div class="flex items-center gap-4">
           <button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy</button>
@@ -587,37 +656,30 @@
   <!-- VIDEO PREVIEW & QUEUE DRAWER MODAL -->
   <div id="preview-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="app.closePreviewDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div
-      class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-obsidian border-l border-white/15 flex flex-col justify-between p-5 sm:p-6 overflow-y-auto shadow-2xl">
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-obsidian border-l border-white/15 flex flex-col justify-between p-5 sm:p-6 overflow-y-auto shadow-2xl">
       <div class="space-y-5">
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-pureWhite animate-pulse"></span>
             <h2 class="font-display font-semibold text-base text-pureWhite">Visual Stage &amp; Queue</h2>
           </div>
-          <button onclick="app.closePreviewDrawer()"
-            class="p-2 rounded-lg text-silverGray hover:text-voidBlack hover:bg-pureWhite transition"
-            aria-label="Close preview">
+          <button onclick="app.closePreviewDrawer()" class="p-2 rounded-lg text-silverGray hover:text-voidBlack hover:bg-pureWhite transition" aria-label="Close preview">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
         <!-- Visualizer Stage -->
-        <div
-          class="relative rounded-2xl overflow-hidden border border-white/15 bg-voidBlack aspect-video flex flex-col justify-between p-4 group">
-          <img id="drawer-cover" src="" alt="Track visual"
-            class="absolute inset-0 w-full h-full object-cover color-cover opacity-55" />
+        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-voidBlack aspect-video flex flex-col justify-between p-4 group">
+          <img id="drawer-cover" src="" alt="Track visual" class="absolute inset-0 w-full h-full object-cover color-cover opacity-55" />
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
           <canvas id="visualizer-canvas" class="relative z-10 w-full h-24 my-auto"></canvas>
           <div class="relative z-10 flex items-end justify-between gap-3">
             <div class="min-w-0">
-              <span id="drawer-lang-badge"
-                class="inline-block px-2 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-bold uppercase tracking-wider mb-1">ENGLISH</span>
+              <span id="drawer-lang-badge" class="inline-block px-2 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-bold uppercase tracking-wider mb-1">ENGLISH</span>
               <h3 id="drawer-title" class="font-display font-bold text-lg text-pureWhite truncate">Midnight Horizon</h3>
               <p id="drawer-artist" class="text-xs text-silverGray truncate">Klangwerk</p>
             </div>
-            <button onclick="app.togglePlay()"
-              class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <button onclick="app.togglePlay()" class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
               <i id="drawer-play-icon" data-lucide="play" class="w-4 h-4 fill-current"></i>
             </button>
           </div>
@@ -630,8 +692,7 @@
             <span id="drawer-bpm" class="text-xs font-mono text-silverGray">120 BPM</span>
           </div>
           <p id="drawer-lyrics" class="text-xs text-silverGray leading-relaxed">
-            Pure spatial audio synthesis. Click "Open Full Player" in the bottom bar to view synced lyrics and
-            full-screen controls.
+            Pure spatial audio synthesis. Click "Open Full Player" in the bottom bar to view synced lyrics and full-screen controls.
           </p>
         </div>
 
@@ -647,8 +708,7 @@
 
       <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-xs text-silverGray">
         <span>Orbintone Lossless Engine</span>
-        <button onclick="app.closePreviewDrawer(); app.navigate('player');"
-          class="text-pureWhite hover:underline underline-offset-4 font-medium">Open Full Player &rarr;</button>
+        <button onclick="app.closePreviewDrawer(); app.navigate('player');" class="text-pureWhite hover:underline underline-offset-4 font-medium">Open Full Player &rarr;</button>
       </div>
     </div>
   </div>
@@ -656,15 +716,13 @@
   <!-- CREATE LISTENING ROOM MODAL -->
   <div id="create-room-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="app.closeCreateRoomModal()" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
-    <div
-      class="relative z-10 w-full max-w-md bg-charcoalCard border border-white/20 rounded-2xl p-6 space-y-5 shadow-2xl">
+    <div class="relative z-10 w-full max-w-md bg-charcoalCard border border-white/20 rounded-2xl p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-display font-bold text-lg text-pureWhite">Create Listening Room</h2>
           <p class="text-xs text-silverGray">Listen in sync with friends in a live room.</p>
         </div>
-        <button onclick="app.closeCreateRoomModal()"
-          class="p-1.5 rounded-lg text-silverGray hover:bg-pureWhite hover:text-voidBlack transition">
+        <button onclick="app.closeCreateRoomModal()" class="p-1.5 rounded-lg text-silverGray hover:bg-pureWhite hover:text-voidBlack transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -672,14 +730,12 @@
       <form onsubmit="app.submitCreateRoom(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-pureWhite mb-1.5">Room Name</label>
-          <input id="new-room-name" type="text" required placeholder="e.g., Tokyo Phonk Drift Session"
-            class="w-full px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite" />
+          <input id="new-room-name" type="text" required placeholder="e.g., Tokyo Phonk Drift Session" class="w-full px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-pureWhite mb-1.5">Language</label>
-            <select id="new-room-lang"
-              class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite">
+            <select id="new-room-lang" class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite">
               <option value="English">English</option>
               <option value="Korean">Korean</option>
               <option value="Hindi">Hindi</option>
@@ -689,13 +745,11 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-pureWhite mb-1.5">Starting Track</label>
-            <select id="new-room-track"
-              class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite"></select>
+            <select id="new-room-track" class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite"></select>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="app.closeCreateRoomModal()"
-            class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
+          <button type="button" onclick="app.closeCreateRoomModal()" class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
           <button type="submit" class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold">Launch Room</button>
         </div>
       </form>
@@ -706,41 +760,31 @@
   <footer class="mono-player fixed bottom-0 left-0 right-0 z-40">
     <!-- Interactive Seek Scrubber -->
     <div class="w-full h-1.5 bg-white/15 cursor-pointer group relative" onclick="app.seekFromBar(event)">
-      <div id="player-progress-fill" class="h-full bg-pureWhite transition-all duration-150 relative" style="width: 0%">
-        <span
-          class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-pureWhite opacity-0 group-hover:opacity-100 transition shadow-[0_0_10px_#FFFFFF]"></span>
+      <div id="player-progress-fill" class="h-full bg-orbitAccent transition-all duration-150 relative" style="width: 0%">
+        <span class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-orbitAccentLight opacity-0 group-hover:opacity-100 transition shadow-[0_0_10px_#6366F1]"></span>
       </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-[74px] flex items-center justify-between gap-4">
+    <div class="w-full px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
       <!-- Track Info (Clicking opens Full Player) -->
       <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
-        <div onclick="app.navigate('player')"
-          class="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-white/15 cursor-pointer group bg-charcoalCard"
-          title="Open Full Player">
-          <img id="player-cover"
-            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80"
-            alt="Current cover" class="w-full h-full object-cover color-cover" />
+        <div onclick="app.navigate('player')" class="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-white/15 cursor-pointer group bg-charcoalCard" title="Open Full Player">
+          <img id="player-cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80" alt="Current cover" class="w-full h-full object-cover color-cover" />
           <div id="player-eq" class="hidden absolute inset-0 bg-black/55 flex items-end justify-center gap-0.5 p-2.5">
-            <span class="eq-bar w-1 h-4 bg-pureWhite rounded-full" style="animation-delay: 0s"></span>
-            <span class="eq-bar w-1 h-6 bg-pureWhite rounded-full" style="animation-delay: 0.2s"></span>
-            <span class="eq-bar w-1 h-3 bg-pureWhite rounded-full" style="animation-delay: 0.4s"></span>
-            <span class="eq-bar w-1 h-5 bg-pureWhite rounded-full" style="animation-delay: 0.1s"></span>
+            <span class="eq-bar w-1 h-4 bg-orbitAccentLight rounded-full" style="animation-delay: 0s"></span>
+            <span class="eq-bar w-1 h-6 bg-orbitAccentLight rounded-full" style="animation-delay: 0.2s"></span>
+            <span class="eq-bar w-1 h-3 bg-orbitAccentLight rounded-full" style="animation-delay: 0.4s"></span>
+            <span class="eq-bar w-1 h-5 bg-orbitAccentLight rounded-full" style="animation-delay: 0.1s"></span>
           </div>
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <button id="player-title" onclick="app.navigate('player')"
-              class="font-display font-semibold text-sm text-pureWhite truncate hover:underline underline-offset-4 text-left">Midnight
-              Horizon</button>
-            <span id="player-offline-pill"
-              class="hidden px-1.5 py-0.5 rounded bg-pureWhite text-voidBlack text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>
+            <button id="player-title" onclick="app.navigate('player')" class="font-display font-semibold text-sm text-pureWhite truncate hover:underline underline-offset-4 text-left">Midnight Horizon</button>
+            <span id="player-offline-pill" class="hidden px-1.5 py-0.5 rounded bg-orbitAccent text-white text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>
           </div>
           <p id="player-artist" class="text-xs text-silverGray truncate">Klangwerk</p>
         </div>
-        <button id="player-like-btn" onclick="app.toggleLikeCurrent()"
-          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-          aria-label="Like song">
+        <button id="player-like-btn" onclick="app.toggleLikeCurrent()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Like song">
           <i data-lucide="heart" class="w-4 h-4"></i>
         </button>
       </div>
@@ -748,31 +792,21 @@
       <!-- Center Playback Controls -->
       <div class="flex flex-col items-center gap-1">
         <div class="flex items-center gap-2 sm:gap-3.5">
-          <button id="shuffle-btn" onclick="app.toggleShuffle()"
-            class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-            aria-label="Shuffle" title="Shuffle">
+          <button id="shuffle-btn" onclick="app.toggleShuffle()" class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Shuffle" title="Shuffle">
             <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
           </button>
-          <button onclick="app.prevTrack()"
-            class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-            aria-label="Previous track" title="Previous">
+          <button onclick="app.prevTrack()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Previous track" title="Previous">
             <i data-lucide="skip-back" class="w-4 h-4"></i>
           </button>
-          <button id="main-play-btn" onclick="app.togglePlay()"
-            class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center" aria-label="Play or pause">
+          <button id="main-play-btn" onclick="app.togglePlay()" class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center" aria-label="Play or pause">
             <i id="main-play-icon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
           </button>
-          <button onclick="app.nextTrack()"
-            class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-            aria-label="Next track" title="Next">
+          <button onclick="app.nextTrack()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Next track" title="Next">
             <i data-lucide="skip-forward" class="w-4 h-4"></i>
           </button>
-          <button id="repeat-btn" onclick="app.cycleRepeatMode()"
-            class="hidden sm:flex relative p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-            aria-label="Repeat mode" title="Repeat: Off">
+          <button id="repeat-btn" onclick="app.cycleRepeatMode()" class="hidden sm:flex relative p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Repeat mode" title="Repeat: Off">
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span id="repeat-one-badge"
-              class="hidden absolute top-1 right-1 text-[8px] font-bold bg-pureWhite text-voidBlack rounded-full w-3 h-3 flex items-center justify-center">1</span>
+            <span id="repeat-one-badge" class="hidden absolute top-1 right-1 text-[8px] font-bold bg-pureWhite text-voidBlack rounded-full w-3 h-3 flex items-center justify-center">1</span>
           </button>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-[11px] font-mono text-silverGray">
@@ -787,27 +821,20 @@
         <!-- Live Mini Spectrum Canvas -->
         <canvas id="mini-visualizer" class="hidden lg:block w-16 h-6 opacity-85" aria-hidden="true"></canvas>
 
-        <button id="player-offline-btn" onclick="app.toggleOfflineCurrent()"
-          class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-          title="Save to Offline Vault" aria-label="Save offline">
+        <button id="player-offline-btn" onclick="app.toggleOfflineCurrent()" class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Save to Offline Vault" aria-label="Save offline">
           <i data-lucide="download" class="w-4 h-4"></i>
         </button>
-        <button onclick="app.navigate('player')"
-          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-          title="Full Player & Synced Lyrics" aria-label="Full Player">
+        <button onclick="app.navigate('player')" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Full Player & Synced Lyrics" aria-label="Full Player">
           <i data-lucide="mic-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="app.openPreviewDrawer()"
-          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
-          title="Queue & Visual Stage" aria-label="Open Queue">
+        <button onclick="app.openPreviewDrawer()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Queue & Visual Stage" aria-label="Open Queue">
           <i data-lucide="list-music" class="w-4 h-4"></i>
         </button>
         <div class="hidden md:flex items-center gap-1.5 pl-1">
           <button onclick="app.toggleMute()" class="text-silverGray hover:text-pureWhite transition" aria-label="Mute">
             <i id="volume-icon" data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
-          <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.75"
-            oninput="app.setVolume(this.value)" class="w-20" aria-label="Volume" />
+          <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.75" oninput="app.setVolume(this.value)" class="w-20" aria-label="Volume" />
         </div>
       </div>
     </div>
@@ -1408,20 +1435,25 @@
       }
 
       initContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-          this.analyser = this.ctx.createAnalyser();
-          this.analyser.fftSize = 128;
-          this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            this.ctx = new AudioCtx();
+            this.analyser = this.ctx.createAnalyser();
+            this.analyser.fftSize = 128;
+            this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
-          this.masterGain = this.ctx.createGain();
-          this.masterGain.gain.value = this.isMuted ? 0 : this.volume * 0.35;
-          this.masterGain.connect(this.analyser);
-          this.analyser.connect(this.ctx.destination);
-        }
-        if (this.ctx.state === 'suspended') {
-          this.ctx.resume();
+            this.masterGain = this.ctx.createGain();
+            this.masterGain.gain.value = this.isMuted ? 0 : this.volume * 0.35;
+            this.masterGain.connect(this.analyser);
+            this.analyser.connect(this.ctx.destination);
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+        } catch (err) {
+          console.warn('Web Audio API unavailable:', err);
         }
       }
 
@@ -1534,47 +1566,397 @@
       recentIds: ['trk-1', 'trk-8', 'trk-3'],
       rooms: [...CATALOG.initialRooms],
       activeRoomId: 'room-101',
+      heroHeadphoneAnimId: null,
+      spatial3DState: {
+        scrollProgress: 0,
+        targetRotX: 0.15,
+        targetRotY: 0.35,
+        targetRotZ: 0,
+        targetCamZ: 6.4,
+        targetCamY: 0.25,
+        targetSpread: 0,
+        targetRingScale: 1,
+        targetParticleSpread: 1,
+        mouseX: 0,
+        mouseY: 0,
+        stageLabel: 'HERO'
+      },
 
       init() {
+        if (window.gsap && window.ScrollTrigger) {
+          gsap.registerPlugin(ScrollTrigger);
+        }
         this.init3DHeadsetLoader();
+        this.initScrollTriggered3DModule();
         this.loadPersistedState();
         this.populateRoomTrackSelect();
         this.loadTrack(this.currentTrackId, false);
-
-        const params = new URLSearchParams(window.location.search);
-        if (params.get('admin') === 'ads' || window.location.hash === '#/ads-admin') {
-          this.currentView = 'ads-admin';
-        }
-
-        AdsManager.init();
         this.renderCurrentView(false);
         this.startVisualizerLoop();
+        this.loadFirebaseTracks();
         if (window.lucide) lucide.createIcons();
       },
 
+      async loadFirebaseTracks() {
+        try {
+          const res = await fetch('https://orbitone-music-default-rtdb.firebaseio.com/tracks.json');
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || typeof data !== 'object') return;
+          const remoteTracks = Object.values(data).filter((t) => t && t.id && t.title);
+          if (remoteTracks.length > 0) {
+            CATALOG.tracks = remoteTracks;
+            this.queue = remoteTracks.map((t) => t.id);
+            if (!remoteTracks.some((t) => t.id === this.currentTrackId)) {
+              this.currentTrackId = remoteTracks[0].id;
+              this.loadTrack(this.currentTrackId, false);
+            }
+            this.populateRoomTrackSelect();
+            this.renderCurrentView(false);
+          }
+        } catch (err) {
+          console.warn('Firebase RTDB fetch failed, using built-in catalog:', err);
+        }
+      },
+
       /**
-       * 3D STUDIO HEADSET LOADER (THREE.JS)
-       * Renders a rotating procedural 3D wireless studio headset with glowing acoustic rings
-       * and smoothly dismisses once the loading bar reaches 100%.
+       * FULL-WEBSITE SCROLL-TRIGGERED 3D MODULE (THREE.JS + GSAP SCROLLTRIGGER)
+       * Renders an interactive 3D Spatial Audio Core + Articulated 3D Studio Headset + Acoustic Wave Rings
+       * that dynamically rotates, separates drivers, zooms camera depth, and reacts to audio as you scroll.
+       */
+      initScrollTriggered3DModule() {
+        const canvas = document.getElementById('scroll-3d-stage');
+        if (!canvas || !window.THREE) return;
+
+        try {
+          const scene = new THREE.Scene();
+          scene.fog = new THREE.FogExp2(0x07080b, 0.065);
+
+          const camera = new THREE.PerspectiveCamera(
+            42,
+            window.innerWidth / window.innerHeight,
+            0.1,
+            100
+          );
+          camera.position.set(0, 0.25, 6.4);
+
+          const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setSize(window.innerWidth, window.innerHeight);
+
+          // Atmospheric Studio & Indigo Rim Lighting
+          scene.add(new THREE.AmbientLight(0xffffff, 0.5));
+          const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+          keyLight.position.set(4, 6, 5);
+          scene.add(keyLight);
+
+          const indigoRim = new THREE.DirectionalLight(0x6366f1, 1.8);
+          indigoRim.position.set(-5, -2, 3);
+          scene.add(indigoRim);
+
+          const violetBack = new THREE.PointLight(0x818cf8, 1.4, 18);
+          violetBack.position.set(0, 2, -3);
+          scene.add(violetBack);
+
+          // Master 3D Spatial Sculpture Group
+          const worldGroup = new THREE.Group();
+          scene.add(worldGroup);
+
+          // 1. Articulated 3D Studio Headset (Centerpiece)
+          const headset = this.createProceduralHeadset(THREE);
+          headset.root.scale.setScalar(1.05);
+          worldGroup.add(headset.root);
+
+          // 2. Subtle 3D Acoustic Satellites (Minimalist floating geometric nodes)
+          const satelliteGroup = new THREE.Group();
+          const satMat = new THREE.MeshStandardMaterial({
+            color: 0x818cf8,
+            roughness: 0.25,
+            metalness: 0.85,
+            emissive: 0x312e81,
+            emissiveIntensity: 0.45
+          });
+          const satellites = [];
+          const satCoords = [
+            { r: 2.35, angle: 0.4, y: 0.75, size: 0.095 },
+            { r: 2.55, angle: 2.6, y: -0.65, size: 0.08 },
+            { r: 2.25, angle: 4.5, y: 0.35, size: 0.075 },
+            { r: 2.75, angle: 1.5, y: -0.25, size: 0.07 }
+          ];
+          satCoords.forEach((cfg) => {
+            const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(cfg.size, 0), satMat);
+            mesh.position.set(Math.cos(cfg.angle) * cfg.r, cfg.y, Math.sin(cfg.angle) * cfg.r);
+            satelliteGroup.add(mesh);
+            satellites.push({ mesh, ...cfg });
+          });
+          worldGroup.add(satelliteGroup);
+
+          // 2b. Floating 3D Equalizer Pillars flanking the 3D Headset
+          const eqPillarsGroup = new THREE.Group();
+          const pillarMat = new THREE.MeshStandardMaterial({
+            color: 0xf8fafc,
+            roughness: 0.25,
+            metalness: 0.8,
+            emissive: 0x4f46e5,
+            emissiveIntensity: 0.35
+          });
+          const eqPillars = [];
+          for (let i = 0; i < 10; i++) {
+            const side = i < 5 ? -1 : 1;
+            const idx = i % 5;
+            const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.45, 0.06), pillarMat);
+            const xPos = side * (2.2 + idx * 0.22);
+            const zPos = -0.6 + (idx % 2) * 0.35;
+            pillar.position.set(xPos, -0.15, zPos);
+            eqPillarsGroup.add(pillar);
+            eqPillars.push({ mesh: pillar, idx, side });
+          }
+          worldGroup.add(eqPillarsGroup);
+
+          // 3. Spatial Audio Particle Field (550 subtle floating frequency nodes)
+          const particleCount = 550;
+          const positions = new Float32Array(particleCount * 3);
+          for (let i = 0; i < particleCount; i++) {
+            const radius = 2.6 + Math.random() * 5.8;
+            const theta = Math.random() * Math.PI * 2;
+            const phi = Math.acos(2 * Math.random() - 1);
+            positions[i * 3] = radius * Math.sin(phi) * Math.cos(theta);
+            positions[i * 3 + 1] = radius * Math.cos(phi);
+            positions[i * 3 + 2] = radius * Math.sin(phi) * Math.sin(theta);
+          }
+          const particleGeo = new THREE.BufferGeometry();
+          particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+          const particleMat = new THREE.PointsMaterial({
+            color: 0x818cf8,
+            size: 0.032,
+            transparent: true,
+            opacity: 0.65
+          });
+          const particles = new THREE.Points(particleGeo, particleMat);
+          worldGroup.add(particles);
+
+          // Mouse Parallax Interaction
+          window.addEventListener('mousemove', (e) => {
+            this.spatial3DState.mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+            this.spatial3DState.mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+          });
+
+          // Resize Handler
+          window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+          });
+
+          // Scroll-Driven Transformation Handler
+          const updateScroll3DTargets = () => {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            const p = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+            const st = this.spatial3DState;
+            st.scrollProgress = p;
+            st.targetRotY = 0.35 + p * Math.PI * 3.2;
+            st.targetRotX = 0.15 + Math.sin(p * Math.PI * 2) * 0.32;
+            st.targetRotZ = Math.cos(p * Math.PI) * 0.14;
+            st.targetCamZ = 6.4 - Math.sin(p * Math.PI) * 1.4;
+            st.targetCamY = 0.25 - p * 0.35;
+            st.targetSpread = Math.sin(p * Math.PI) * 0.42;
+            st.targetParticleSpread = 1 + p * 0.45;
+
+            const labelEl = document.getElementById('spatial-stage-label');
+            const depthEl = document.getElementById('spatial-depth-val');
+            let stageName = 'HERO';
+            if (p > 0.78) stageName = 'RELEASES';
+            else if (p > 0.56) stageName = 'ALBUMS & ARTISTS';
+            else if (p > 0.32) stageName = 'PLAYLISTS';
+            else if (p > 0.12) stageName = 'CATEGORIES';
+            st.stageLabel = stageName;
+            if (labelEl) labelEl.textContent = `3D STAGE: ${stageName}`;
+            if (depthEl) depthEl.textContent = `${Math.round(p * 100)}%`;
+          };
+
+          window.addEventListener('scroll', updateScroll3DTargets, { passive: true });
+          updateScroll3DTargets();
+
+          // Render Loop
+          const clock = new THREE.Clock();
+          const animate3DWorld = () => {
+            requestAnimationFrame(animate3DWorld);
+            if (!this.isHomeSpatial3DVisible()) return;
+            const t = clock.getElapsedTime();
+            const st = this.spatial3DState;
+            const audioEnergy = audioEngine.getEnergy();
+
+            // Smoothly interpolate rotation & camera depth toward scroll targets
+            worldGroup.rotation.y += ((st.targetRotY + st.mouseX * 0.35) - worldGroup.rotation.y) * 0.06;
+            worldGroup.rotation.x += ((st.targetRotX + st.mouseY * 0.22) - worldGroup.rotation.x) * 0.06;
+            worldGroup.rotation.z += (st.targetRotZ - worldGroup.rotation.z) * 0.06;
+
+            camera.position.z += (st.targetCamZ - camera.position.z) * 0.06;
+            camera.position.y += (st.targetCamY - camera.position.y) * 0.06;
+
+            // Smoothly separate earcup drivers on scroll & audio energy
+            if (headset.cups && headset.cups.length) {
+              headset.cups.forEach((c) => {
+                const targetX = c.side * (1.32 + st.targetSpread + audioEnergy * 0.25);
+                c.g.position.x += (targetX - c.g.position.x) * 0.08;
+              });
+            }
+
+            // Subtle floating & audio beat pulse
+            headset.root.position.y = Math.sin(t * 1.6) * 0.08 - 0.12;
+            const pulseScale = 1 + audioEnergy * 0.14;
+            headset.root.scale.setScalar(1.02 * pulseScale);
+
+            // Gentle orbital drift for the 3D acoustic satellites
+            satelliteGroup.rotation.y = t * 0.24;
+            satellites.forEach((sat, idx) => {
+              sat.mesh.rotation.x = t * 0.9 + idx;
+              sat.mesh.rotation.y = t * 1.1;
+              sat.mesh.position.y = sat.y + Math.sin(t * 1.5 + idx * 1.8) * 0.12;
+            });
+
+            // Animate 3D Equalizer Pillars with scroll & live audio energy
+            eqPillars.forEach((pItem) => {
+              const wave = Math.abs(Math.sin(t * 2.6 + pItem.idx * 0.75 + st.scrollProgress * 4));
+              const scaleY = 0.4 + wave * 1.2 + audioEnergy * 2.4;
+              pItem.mesh.scale.y += (scaleY - pItem.mesh.scale.y) * 0.14;
+              pItem.mesh.rotation.y = t * 0.6 * pItem.side;
+            });
+
+            particles.rotation.y = t * 0.08 + st.scrollProgress * 1.8;
+            particles.scale.setScalar(st.targetParticleSpread + audioEnergy * 0.15);
+
+            renderer.render(scene, camera);
+          };
+
+          animate3DWorld();
+        } catch (err) {
+          console.warn('3D Spatial Stage fallback:', err);
+        }
+      },
+
+      isHomeSpatial3DVisible() {
+        return this.currentView === 'home' && !this.searchQuery.trim();
+      },
+
+      updateSpatial3DVisibility() {
+        const isHome = this.isHomeSpatial3DVisible();
+        const canvas = document.getElementById('scroll-3d-stage');
+        const hud = document.getElementById('spatial-scroll-hud');
+        if (canvas) {
+          canvas.classList.toggle('stage-hidden', !isHome);
+        }
+        if (hud) {
+          hud.classList.toggle('opacity-0', !isHome);
+          hud.classList.toggle('invisible', !isHome);
+        }
+      },
+
+      /**
+       * SHARED PROCEDURAL 3D STUDIO HEADSET BUILDER
+       */
+      createProceduralHeadset(THREE) {
+        const root = new THREE.Group();
+
+        const matteBlackMat = new THREE.MeshStandardMaterial({
+          color: 0x11141c,
+          roughness: 0.35,
+          metalness: 0.72
+        });
+        const cushionMat = new THREE.MeshStandardMaterial({
+          color: 0x07080b,
+          roughness: 0.85,
+          metalness: 0.12
+        });
+        const chromeSilverMat = new THREE.MeshStandardMaterial({
+          color: 0xf8fafc,
+          roughness: 0.2,
+          metalness: 0.88
+        });
+        const indigoGlowMat = new THREE.MeshBasicMaterial({
+          color: 0x818cf8,
+          transparent: true,
+          opacity: 0.9
+        });
+
+        // Curved Headband Arch
+        const bandGeo = new THREE.TorusGeometry(1.32, 0.11, 24, 64, Math.PI);
+        const bandMesh = new THREE.Mesh(bandGeo, matteBlackMat);
+        bandMesh.position.y = 0.25;
+        root.add(bandMesh);
+
+        // Top Cushion Pad
+        const padGeo = new THREE.TorusGeometry(1.22, 0.065, 16, 48, Math.PI * 0.72);
+        const padMesh = new THREE.Mesh(padGeo, chromeSilverMat);
+        padMesh.position.y = 0.25;
+        padMesh.rotation.z = Math.PI * 0.14;
+        root.add(padMesh);
+
+        const cups = [];
+        const createEarcup = (side) => {
+          const cupGroup = new THREE.Group();
+          cupGroup.position.set(side * 1.32, -0.05, 0);
+          cupGroup.rotation.z = side * -0.08;
+
+          const shellGeo = new THREE.CylinderGeometry(0.56, 0.62, 0.34, 40);
+          shellGeo.rotateZ(Math.PI / 2);
+          const shellMesh = new THREE.Mesh(shellGeo, matteBlackMat);
+          shellMesh.position.x = side * 0.12;
+          cupGroup.add(shellMesh);
+
+          const ringGeo = new THREE.TorusGeometry(0.44, 0.025, 16, 48);
+          ringGeo.rotateY(Math.PI / 2);
+          const ringMesh = new THREE.Mesh(ringGeo, indigoGlowMat);
+          ringMesh.position.x = side * 0.30;
+          cupGroup.add(ringMesh);
+
+          const capGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.04, 32);
+          capGeo.rotateZ(Math.PI / 2);
+          const capMesh = new THREE.Mesh(capGeo, chromeSilverMat);
+          capMesh.position.x = side * 0.30;
+          cupGroup.add(capMesh);
+
+          const cushionGeo = new THREE.TorusGeometry(0.52, 0.15, 20, 48);
+          cushionGeo.rotateY(Math.PI / 2);
+          const cushionMesh = new THREE.Mesh(cushionGeo, cushionMat);
+          cushionMesh.position.x = -side * 0.08;
+          cupGroup.add(cushionMesh);
+
+          const armGeo = new THREE.BoxGeometry(0.08, 0.42, 0.14);
+          const armMesh = new THREE.Mesh(armGeo, chromeSilverMat);
+          armMesh.position.set(side * 0.02, 0.32, 0);
+          cupGroup.add(armMesh);
+
+          root.add(cupGroup);
+          cups.push({ g: cupGroup, side });
+        };
+
+        createEarcup(-1);
+        createEarcup(1);
+
+        return { root, cups };
+      },
+
+      /**
+       * CLEAN 3D STUDIO HEADSET LOADER (NO TEXT, NO HALO RINGS)
        */
       init3DHeadsetLoader() {
         const loaderEl = document.getElementById('headset-loader');
         const canvas = document.getElementById('headset-3d-canvas');
-        const progressBar = document.getElementById('loader-progress-bar');
-        const percentText = document.getElementById('loader-percent-text');
-        const statusText = document.getElementById('loader-status-text');
-
         if (!loaderEl || !canvas) return;
 
         let animId = null;
         let isLoaderActive = true;
 
-        // Initialize Three.js 3D Headset Scene if WebGL & Three.js are available
         if (window.THREE) {
           try {
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-            camera.position.set(0, 0.25, 7.0);
+            camera.position.set(0, 0.35, 5.2);
 
             const renderer = new THREE.WebGLRenderer({
               canvas: canvas,
@@ -1584,114 +1966,26 @@
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
             renderer.setSize(288, 288, false);
 
-            // Studio Lighting (Crisp Monochrome Rim & Key Lights)
-            const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
-            scene.add(ambientLight);
-
-            const keyLight = new THREE.DirectionalLight(0xffffff, 1.35);
+            scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+            const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
             keyLight.position.set(3.5, 5, 4);
             scene.add(keyLight);
 
-            const rimLight = new THREE.DirectionalLight(0xd4d4d8, 0.9);
+            const rimLight = new THREE.DirectionalLight(0x818cf8, 1.1);
             rimLight.position.set(-4, -2, -3);
             scene.add(rimLight);
 
-            // Headset Root Group
-            const headsetGroup = new THREE.Group();
-            scene.add(headsetGroup);
+            const headset = this.createProceduralHeadset(THREE);
+            scene.add(headset.root);
 
-            // Materials (Matte Obsidian & Brushed Silver-White)
-            const matteBlackMat = new THREE.MeshStandardMaterial({
-              color: 0x141416,
-              roughness: 0.38,
-              metalness: 0.65
-            });
-            const cushionMat = new THREE.MeshStandardMaterial({
-              color: 0x09090b,
-              roughness: 0.85,
-              metalness: 0.1
-            });
-            const chromeWhiteMat = new THREE.MeshStandardMaterial({
-              color: 0xffffff,
-              roughness: 0.2,
-              metalness: 0.85
-            });
-            const glowRingMat = new THREE.MeshBasicMaterial({
-              color: 0xffffff,
-              transparent: true,
-              opacity: 0.85
-            });
-
-            // 1. Overhead Curved Headband Arch
-            const bandGeo = new THREE.TorusGeometry(1.32, 0.11, 24, 64, Math.PI);
-            const bandMesh = new THREE.Mesh(bandGeo, matteBlackMat);
-            bandMesh.position.y = 0.25;
-            headsetGroup.add(bandMesh);
-
-            // Top Cushion Pad inside Headband
-            const padGeo = new THREE.TorusGeometry(1.22, 0.065, 16, 48, Math.PI * 0.72);
-            const padMesh = new THREE.Mesh(padGeo, chromeWhiteMat);
-            padMesh.position.y = 0.25;
-            padMesh.rotation.z = Math.PI * 0.14;
-            headsetGroup.add(padMesh);
-
-            // Helper to build Left & Right Earcups
-            const createEarcup = (side) => {
-              const cupGroup = new THREE.Group();
-              cupGroup.position.set(side * 1.32, -0.05, 0);
-              cupGroup.rotation.z = side * -0.08;
-
-              // Outer Metallic Shell
-              const shellGeo = new THREE.CylinderGeometry(0.56, 0.62, 0.34, 40);
-              shellGeo.rotateZ(Math.PI / 2);
-              const shellMesh = new THREE.Mesh(shellGeo, matteBlackMat);
-              shellMesh.position.x = side * 0.12;
-              cupGroup.add(shellMesh);
-
-              // Outer White Acoustic Ring Accent
-              const ringGeo = new THREE.TorusGeometry(0.44, 0.025, 16, 48);
-              ringGeo.rotateY(Math.PI / 2);
-              const ringMesh = new THREE.Mesh(ringGeo, glowRingMat);
-              ringMesh.position.x = side * 0.30;
-              cupGroup.add(ringMesh);
-
-              // Center Silver Cap
-              const capGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.04, 32);
-              capGeo.rotateZ(Math.PI / 2);
-              const capMesh = new THREE.Mesh(capGeo, chromeWhiteMat);
-              capMesh.position.x = side * 0.30;
-              cupGroup.add(capMesh);
-
-              // Soft Over-Ear Cushion
-              const cushionGeo = new THREE.TorusGeometry(0.52, 0.15, 20, 48);
-              cushionGeo.rotateY(Math.PI / 2);
-              const cushionMesh = new THREE.Mesh(cushionGeo, cushionMat);
-              cushionMesh.position.x = -side * 0.08;
-              cupGroup.add(cushionMesh);
-
-              // Yoke / Slider Arm connecting headband to earcup
-              const armGeo = new THREE.BoxGeometry(0.08, 0.42, 0.14);
-              const armMesh = new THREE.Mesh(armGeo, chromeWhiteMat);
-              armMesh.position.set(side * 0.02, 0.32, 0);
-              cupGroup.add(armMesh);
-
-              return cupGroup;
-            };
-
-            headsetGroup.add(createEarcup(-1));
-            headsetGroup.add(createEarcup(1));
-
-            // Animation Loop for 3D Headset
             const clock = new THREE.Clock();
             const animateHeadset = () => {
               if (!isLoaderActive) return;
               animId = requestAnimationFrame(animateHeadset);
               const t = clock.getElapsedTime();
-
-              headsetGroup.rotation.y = t * 1.45;
-              headsetGroup.rotation.x = Math.sin(t * 1.8) * 0.14;
-              headsetGroup.position.y = Math.sin(t * 2.4) * 0.08;
-
+              headset.root.rotation.y = t * 1.65;
+              headset.root.rotation.x = Math.sin(t * 1.8) * 0.14;
+              headset.root.position.y = Math.sin(t * 2.4) * 0.08;
               renderer.render(scene, camera);
             };
             animateHeadset();
@@ -1700,37 +1994,13 @@
           }
         }
 
-        // Smooth Loading Progress Sequence
-        const statusSteps = [
-          'Calibrating 3D Spatial Acoustics...',
-          'Loading Pop, K-Pop, Bollywood & Phonk...',
-          'Syncing Lossless Audio Engine...',
-          'Ready'
-        ];
-        let progress = 0;
-        const progressTimer = setInterval(() => {
-          progress += Math.floor(Math.random() * 14) + 10;
-          if (progress >= 100) {
-            progress = 100;
-            clearInterval(progressTimer);
-          }
-          if (progressBar) progressBar.style.width = `${progress}%`;
-          if (percentText) percentText.textContent = `${progress}%`;
-          if (statusText) {
-            const stepIdx = progress < 35 ? 0 : progress < 70 ? 1 : progress < 100 ? 2 : 3;
-            statusText.textContent = statusSteps[stepIdx];
-          }
-
-          if (progress === 100) {
-            setTimeout(() => {
-              loaderEl.classList.add('loader-hidden');
-              setTimeout(() => {
-                isLoaderActive = false;
-                if (animId) cancelAnimationFrame(animId);
-              }, 650);
-            }, 280);
-          }
-        }, 120);
+        setTimeout(() => {
+          loaderEl.classList.add('loader-hidden');
+          setTimeout(() => {
+            isLoaderActive = false;
+            if (animId) cancelAnimationFrame(animId);
+          }, 650);
+        }, 1150);
       },
 
       loadPersistedState() {
@@ -1771,8 +2041,8 @@
         const container = document.getElementById('toast-container');
         if (!container) return;
         const el = document.createElement('div');
-        el.className = 'bg-pureWhite text-voidBlack px-4 py-2.5 rounded-xl text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all duration-300';
-        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-voidBlack"></span><span>${message}</span>`;
+        el.className = 'bg-orbitAccent text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all duration-300';
+        el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-white"></span><span>${message}</span>`;
         container.appendChild(el);
         setTimeout(() => {
           el.style.opacity = '0';
@@ -1837,7 +2107,7 @@
         document.querySelectorAll('[data-nav-mobile]').forEach((btn) => {
           const isMatch = btn.getAttribute('data-nav-mobile') === this.currentView;
           btn.classList.toggle('text-pureWhite', isMatch);
-          btn.classList.toggle('bg-white/10', isMatch);
+          btn.classList.toggle('bg-orbitAccent/20', isMatch);
           btn.classList.toggle('text-silverGray', !isMatch);
         });
       },
@@ -1990,11 +2260,16 @@
         this.isShuffle = !this.isShuffle;
         const btn = document.getElementById('shuffle-btn');
         if (btn) {
-          btn.classList.toggle('text-voidBlack', this.isShuffle);
-          btn.classList.toggle('bg-pureWhite', this.isShuffle);
+          btn.classList.toggle('text-white', this.isShuffle);
+          btn.classList.toggle('bg-orbitAccent', this.isShuffle);
           btn.classList.toggle('text-silverGray', !this.isShuffle);
         }
-        if (this.currentView === 'player') this.renderCurrentView(false);
+        const fullBtn = document.getElementById('full-player-shuffle-btn');
+        if (fullBtn) {
+          fullBtn.classList.toggle('bg-orbitAccent', this.isShuffle);
+          fullBtn.classList.toggle('text-white', this.isShuffle);
+          fullBtn.classList.toggle('text-silverGray', !this.isShuffle);
+        }
         this.showToast(this.isShuffle ? 'Shuffle enabled' : 'Shuffle off');
       },
 
@@ -2006,14 +2281,14 @@
         if (btn) {
           const active = this.repeatMode !== 'off';
           btn.classList.toggle('text-pureWhite', active);
-          btn.classList.toggle('bg-white/15', active);
+          btn.classList.toggle('bg-orbitAccent/25', active);
           btn.classList.toggle('text-silverGray', !active);
           btn.title = `Repeat: ${this.repeatMode.toUpperCase()}`;
         }
         if (badge) {
           badge.classList.toggle('hidden', this.repeatMode !== 'one');
         }
-        if (this.currentView === 'player') this.renderCurrentView(false);
+        this.syncFullPlayerActionButtons();
         this.showToast(`Repeat mode: ${this.repeatMode.toUpperCase()}`);
       },
 
@@ -2075,7 +2350,11 @@
         }
         this.persistState();
         this.updatePlayerUI();
-        this.renderCurrentView(false);
+        if (this.currentView === 'player') {
+          this.syncFullPlayerActionButtons();
+        } else {
+          this.renderCurrentView(false);
+        }
       },
 
       toggleOfflineCurrent() {
@@ -2094,11 +2373,47 @@
         }
         this.persistState();
         this.updatePlayerUI();
-        this.renderCurrentView(false);
+        if (this.currentView === 'player') {
+          this.syncFullPlayerActionButtons();
+        } else {
+          this.renderCurrentView(false);
+        }
       },
 
       toggleLikeCurrent() {
         this.toggleLike(this.currentTrackId);
+      },
+
+      syncFullPlayerActionButtons() {
+        const track = this.getTrack(this.currentTrackId);
+        const isLiked = this.likedIds.has(track.id);
+        const isOffline = this.offlineIds.has(track.id);
+
+        const likeBtn = document.getElementById('full-player-like-btn');
+        if (likeBtn) {
+          likeBtn.classList.toggle('bg-orbitAccent', isLiked);
+          likeBtn.classList.toggle('text-white', isLiked);
+          likeBtn.classList.toggle('text-silverGray', !isLiked);
+        }
+
+        const offlineBtn = document.getElementById('full-player-offline-btn');
+        if (offlineBtn) {
+          offlineBtn.classList.toggle('bg-orbitAccent', isOffline);
+          offlineBtn.classList.toggle('text-white', isOffline);
+          offlineBtn.classList.toggle('text-silverGray', !isOffline);
+        }
+
+        const repeatBtn = document.getElementById('full-player-repeat-btn');
+        const repeatBadge = document.getElementById('full-player-repeat-badge');
+        if (repeatBtn) {
+          const active = this.repeatMode !== 'off';
+          repeatBtn.classList.toggle('bg-orbitAccent', active);
+          repeatBtn.classList.toggle('text-white', active);
+          repeatBtn.classList.toggle('text-silverGray', !active);
+        }
+        if (repeatBadge) {
+          repeatBadge.classList.toggle('hidden', this.repeatMode !== 'one');
+        }
       },
 
       /* PLAYER & DRAWER UI SYNC */
@@ -2116,17 +2431,17 @@
 
         const offlineBtn = document.getElementById('player-offline-btn');
         if (offlineBtn) {
-          offlineBtn.classList.toggle('text-voidBlack', isOffline);
-          offlineBtn.classList.toggle('bg-pureWhite', isOffline);
+          offlineBtn.classList.toggle('text-white', isOffline);
+          offlineBtn.classList.toggle('bg-orbitAccent', isOffline);
           offlineBtn.classList.toggle('text-silverGray', !isOffline);
         }
 
         const likeBtn = document.getElementById('player-like-btn');
         if (likeBtn) {
-          likeBtn.classList.toggle('text-pureWhite', isLiked);
+          likeBtn.classList.toggle('text-orbitAccentLight', isLiked);
           likeBtn.classList.toggle('text-silverGray', !isLiked);
           const svg = likeBtn.querySelector('svg');
-          if (svg) svg.style.fill = isLiked ? '#FFFFFF' : 'none';
+          if (svg) svg.style.fill = isLiked ? '#818CF8' : 'none';
         }
 
         // Sync Drawer metadata
@@ -2166,33 +2481,30 @@
           const isActive = idx === activeIdx;
           el.classList.toggle('text-pureWhite', isActive);
           el.classList.toggle('font-bold', isActive);
-          el.classList.toggle('scale-[1.02]', isActive);
-          el.classList.toggle('text-silverGray/60', !isActive);
+          el.classList.toggle('border-orbitAccent', isActive);
+          el.classList.toggle('border-transparent', !isActive);
+          el.classList.toggle('text-silverGray/65', !isActive);
         });
       },
 
       updatePlayButtonsUI() {
         const iconName = this.isPlaying ? 'pause' : 'play';
         const mainIcon = document.getElementById('main-play-icon');
-        const mainBtn = document.getElementById('main-play-btn');
         const drawerIcon = document.getElementById('drawer-play-icon');
+        const fullPlayerIcon = document.getElementById('full-player-play-icon');
+        const fullPlayerLiveDot = document.getElementById('full-player-live-dot');
+        const fullPlayerVinyl = document.getElementById('full-player-vinyl');
         const eq = document.getElementById('player-eq');
 
         if (mainIcon) mainIcon.setAttribute('data-lucide', iconName);
         if (drawerIcon) drawerIcon.setAttribute('data-lucide', iconName);
-        if (mainBtn) {
-          mainBtn.innerHTML = `<i id="main-play-icon" data-lucide="${iconName}" class="w-4 h-4 fill-current ${this.isPlaying ? '' : 'ml-0.5'}"></i>`;
-        }
-        if (drawerIcon && drawerIcon.parentElement) {
-          drawerIcon.parentElement.innerHTML = `<i id="drawer-play-icon" data-lucide="${iconName}" class="w-4 h-4 fill-current ${this.isPlaying ? '' : 'ml-0.5'}"></i>`;
+        if (fullPlayerIcon) fullPlayerIcon.setAttribute('data-lucide', iconName);
+        if (fullPlayerVinyl) fullPlayerVinyl.classList.toggle('is-spinning', this.isPlaying);
+        if (fullPlayerLiveDot) {
+          fullPlayerLiveDot.classList.toggle('animate-ping', this.isPlaying);
+          fullPlayerLiveDot.classList.toggle('opacity-40', !this.isPlaying);
         }
         if (eq) eq.classList.toggle('hidden', !this.isPlaying);
-
-        const fullPlayBtn = document.getElementById('full-player-play-btn');
-        if (fullPlayBtn) {
-          fullPlayBtn.innerHTML = `<i data-lucide="${iconName}" class="w-6 h-6 fill-current ${this.isPlaying ? '' : 'ml-0.5'}"></i>`;
-        }
-
         if (window.lucide) lucide.createIcons();
       },
 
@@ -2220,16 +2532,16 @@
           const t = this.getTrack(id);
           const isCurrent = id === this.currentTrackId;
           return `
-            <div onclick="app.loadTrack('${t.id}', true)" class="flex items-center justify-between gap-3 p-2 rounded-xl cursor-pointer transition ${isCurrent ? 'bg-pureWhite text-voidBlack' : 'hover:bg-white/10 text-pureWhite'}">
+            <div onclick="app.loadTrack('${t.id}', true)" class="flex items-center justify-between gap-3 p-2 rounded-xl cursor-pointer transition ${isCurrent ? 'bg-orbitAccent text-white' : 'hover:bg-white/10 text-pureWhite'}">
               <div class="flex items-center gap-2.5 min-w-0">
-                <span class="text-[11px] font-mono w-4 ${isCurrent ? 'text-voidBlack font-bold' : 'text-silverGray'}">${idx + 1}</span>
+                <span class="text-[11px] font-mono w-4 ${isCurrent ? 'text-white font-bold' : 'text-silverGray'}">${idx + 1}</span>
                 <img src="${t.cover}" alt="${t.title}" class="w-9 h-9 rounded-lg object-cover color-cover flex-shrink-0" />
                 <div class="min-w-0">
                   <p class="text-xs font-semibold truncate">${t.title}</p>
-                  <p class="text-[11px] truncate ${isCurrent ? 'text-voidBlack/75' : 'text-silverGray'}">${t.artist} • ${t.category}</p>
+                  <p class="text-[11px] truncate ${isCurrent ? 'text-white/80' : 'text-silverGray'}">${t.artist} • ${t.category}</p>
                 </div>
               </div>
-              <span class="text-[11px] font-mono ${isCurrent ? 'text-voidBlack/80' : 'text-silverGray'}">${this.formatTime(t.duration)}</span>
+              <span class="text-[11px] font-mono ${isCurrent ? 'text-white/80' : 'text-silverGray'}">${this.formatTime(t.duration)}</span>
             </div>
           `;
         }).join('');
@@ -2331,26 +2643,170 @@
           html = this.renderPrivacyView();
         } else if (this.currentView === 'terms') {
           html = this.renderTermsView();
-        } else if (this.currentView === 'ads-admin') {
-          html = this.renderAdsAdminView();
         }
 
         container.innerHTML = `<div class="${animate ? 'view-fade-in' : ''} space-y-10">${html}</div>`;
-        this.observeReveals();
+        this.updateSpatial3DVisibility();
+        this.initGsapScrollAnimations();
+        this.initCard3DTilt();
+        this.initPlayer3DStage();
         if (window.lucide) lucide.createIcons();
       },
 
-      observeReveals() {
-        const items = document.querySelectorAll('.reveal-item');
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
+      /**
+       * SUBTLE 3D PERSPECTIVE TILT ON FEATURED CARDS
+       * Adds gentle depth on hover without cluttering the interface
+       */
+      initCard3DTilt() {
+        document.querySelectorAll('.tilt-3d-card').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            card.style.transform = `perspective(750px) rotateY(${nx * 10}deg) rotateX(${-ny * 10}deg) translateY(-5px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        });
+      },
+
+      /**
+       * INTERACTIVE 3D ALBUM SLEEVE & VINYL STAGE ON PLAYER PAGE
+       */
+      initPlayer3DStage() {
+        const stage = document.getElementById('player-3d-stage');
+        const album = document.getElementById('player-3d-album');
+        if (!stage || !album) return;
+
+        stage.addEventListener('mousemove', (e) => {
+          const rect = stage.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+          album.style.transform = `rotateY(${nx * 16}deg) rotateX(${-ny * 14}deg) translateZ(16px)`;
+        });
+
+        stage.addEventListener('mouseleave', () => {
+          album.style.transform = 'rotateY(0deg) rotateX(0deg) translateZ(0px)';
+        });
+      },
+
+      /**
+       * GSAP & SCROLLTRIGGER CHOREOGRAPHY
+       * Animates the 3D ORBINTONE Hero letters & section cards smoothly on scroll
+       */
+      initGsapScrollAnimations() {
+        if (!window.gsap) return;
+        if (window.ScrollTrigger) {
+          ScrollTrigger.getAll().forEach((st) => st.kill());
+        }
+
+        const heroSection = document.getElementById('harmony-hero');
+        const letters = document.querySelectorAll('.harmony-letter');
+        const textLayer = document.querySelector('.harmony-text-layer');
+
+        if (heroSection && letters.length) {
+          gsap.fromTo(
+            letters,
+            {
+              opacity: 0,
+              y: 34,
+              z: -90,
+              rotateX: -55,
+              rotateY: 18,
+              scale: 0.82
+            },
+            {
+              opacity: 1,
+              y: 0,
+              z: 0,
+              rotateX: 0,
+              rotateY: 0,
+              scale: 1,
+              duration: 0.9,
+              ease: 'back.out(1.7)',
+              stagger: 0.05
+            }
+          );
+
+          gsap.to(letters, {
+            y: -8,
+            z: 24,
+            rotateX: 10,
+            duration: 1.7,
+            ease: 'sine.inOut',
+            yoyo: true,
+            repeat: -1,
+            stagger: {
+              each: 0.1,
+              from: 'center'
+            },
+            delay: 0.95
+          });
+
+          heroSection.addEventListener('mousemove', (e) => {
+            const rect = heroSection.getBoundingClientRect();
+            const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            if (textLayer) {
+              gsap.to(textLayer, {
+                rotateY: nx * 16,
+                rotateX: -ny * 14,
+                duration: 0.45,
+                ease: 'power2.out'
+              });
             }
           });
-        }, { threshold: 0.06 });
-        items.forEach((el) => observer.observe(el));
+
+          heroSection.addEventListener('mouseleave', () => {
+            if (textLayer) {
+              gsap.to(textLayer, {
+                rotateY: 0,
+                rotateX: 0,
+                duration: 0.65,
+                ease: 'power3.out'
+              });
+            }
+          });
+
+          if (window.ScrollTrigger) {
+            gsap.to('#harmony-row-1', {
+              letterSpacing: '0.18em',
+              y: -26,
+              z: 60,
+              rotateX: 18,
+              opacity: 0.15,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroSection,
+                start: 'top top+=60',
+                end: 'bottom top',
+                scrub: 0.7
+              }
+            });
+          }
+        }
+
+        if (window.ScrollTrigger) {
+          gsap.utils.toArray('.reveal-item').forEach((sec) => {
+            if (sec.id === 'harmony-hero') return;
+            gsap.fromTo(
+              sec,
+              { opacity: 0, y: 18 },
+              {
+                opacity: 1,
+                y: 0,
+                duration: 0.55,
+                ease: 'power2.out',
+                scrollTrigger: {
+                  trigger: sec,
+                  start: 'top 90%',
+                  once: true
+                }
+              }
+            );
+          });
+        }
       },
 
       /**
@@ -2385,53 +2841,35 @@
         const suggestions = filteredTracks;
 
         return `
-          <!-- HERO & LANGUAGE FILTER STRIP -->
-          <section class="reveal-item space-y-5">
-            <div class="mono-card rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div class="space-y-2.5 max-w-xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-pureWhite">
-                  <span class="w-1.5 h-1.5 rounded-full bg-pureWhite"></span>
-                  <span>Zero Ads • Spatial 3D Audio • Offline Vault</span>
-                </div>
-                <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-pureWhite">
-                  Stream Pop, K-Pop, Bollywood &amp; Phonk in pure clarity.
-                </h1>
-                <p class="text-sm text-silverGray leading-relaxed">
-                  Explore curated playlists, Artists, Albums, synced listening rooms, and offline caching in a sleek interface.
-                </p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <button onclick="app.navigate('player')" class="btn-mono-primary px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-                  <i data-lucide="disc-3" class="w-4 h-4"></i>
-                  <span>Open Full Player</span>
-                </button>
-                <button onclick="app.navigate('rooms')" class="btn-mono-outline px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
-                  <i data-lucide="users" class="w-4 h-4"></i>
-                  <span>Join Live Room</span>
-                </button>
-              </div>
-            </div>
+          <!-- CENTERED BOLD 3D HERO TITLE (NO BORDER, NO EXTRA BUTTONS) -->
+          <section id="harmony-hero" class="harmony-hero-section py-12 sm:py-16 lg:py-24 flex flex-col items-center justify-center text-center select-none">
+            <h1 id="harmony-row-1" class="harmony-text-layer font-display font-black uppercase tracking-tight leading-none text-pureWhite text-5xl sm:text-7xl md:text-8xl lg:text-9xl">
+              <span class="harmony-letter" style="transform: rotate(-3deg);">O</span><span class="harmony-letter" style="transform: rotate(2deg);">R</span><span class="harmony-letter" style="transform: rotate(-2deg);">B</span><span class="harmony-letter" style="transform: rotate(2.5deg);">I</span><span class="harmony-letter" style="transform: rotate(-1.5deg);">N</span><span class="harmony-letter" style="transform: rotate(2deg);">T</span><span class="harmony-letter" style="transform: rotate(-2.5deg);">O</span><span class="harmony-letter" style="transform: rotate(1.5deg);">N</span><span class="harmony-letter" style="transform: rotate(-2deg);">E</span>
+            </h1>
+          </section>
 
-            <!-- Language Filter Pills -->
+          <!-- LANGUAGE FILTER STRIP -->
+          <section class="reveal-item space-y-4">
             <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Language filters">
               ${CATALOG.languages.map((lang) => {
-          const active = this.selectedLanguage === lang;
-          return `
+                const active = this.selectedLanguage === lang;
+                return `
                   <button
                     onclick="app.setLanguage('${lang}')"
-                    class="pill-filter px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${active
-              ? 'bg-pureWhite text-voidBlack border-pureWhite shadow-[0_0_16px_rgba(255,255,255,0.28)]'
-              : 'bg-charcoalCard text-silverGray'
-            }"
+                    class="pill-filter px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
+                      active
+                        ? 'bg-orbitAccent text-white border-orbitAccent shadow-[0_0_16px_rgba(99,102,241,0.35)]'
+                        : 'bg-charcoalCard text-silverGray'
+                    }"
                   >
                     ${lang}
                   </button>
                 `;
-        }).join('')}
+              }).join('')}
             </div>
           </section>
 
-          <!-- BROWSE BY CATEGORY (POP, K-POP, BOLLYWOOD, PHONK, HIP-HOP, ELECTRONIC, LO-FI, INDIE) -->
+          <!-- BROWSE BY CATEGORY -->
           <section id="categories-section" aria-labelledby="categories-heading" class="reveal-item space-y-4">
             <div class="flex items-end justify-between">
               <div>
@@ -2445,35 +2883,36 @@
               `}
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3">
               ${CATALOG.categories.map((cat) => {
-          const active = this.selectedCategory === cat.id;
-          const trackCount = cat.id === 'All'
-            ? CATALOG.tracks.length
-            : CATALOG.tracks.filter((t) => t.category === cat.id).length;
-          return `
+                const active = this.selectedCategory === cat.id;
+                const trackCount = cat.id === 'All'
+                  ? CATALOG.tracks.length
+                  : CATALOG.tracks.filter((t) => t.category === cat.id).length;
+                return `
                   <button
                     onclick="app.setCategory('${cat.id}')"
-                    class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-3.5 h-28 flex flex-col justify-between transition ${active ? 'ring-2 ring-pureWhite border-pureWhite' : ''
-            }"
+                    class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-3 h-24 flex flex-col justify-between transition ${
+                      active ? 'ring-2 ring-pureWhite border-pureWhite' : ''
+                    }"
                   >
                     <img src="${cat.cover}" alt="${cat.name}" class="absolute inset-0 w-full h-full object-cover color-cover opacity-55 group-hover:opacity-75" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20"></div>
                     <div class="relative z-10 flex items-center justify-between w-full">
-                      <span class="px-2 py-0.5 rounded bg-black/70 border border-white/15 text-[9px] font-mono uppercase tracking-wider text-pureWhite">${cat.tag}</span>
-                      ${active ? `<span class="w-2 h-2 rounded-full bg-pureWhite"></span>` : ''}
+                      <span class="px-1.5 py-0.5 rounded bg-black/70 border border-white/15 text-[8px] font-mono uppercase tracking-wider text-pureWhite truncate">${cat.tag}</span>
+                      ${active ? `<span class="w-1.5 h-1.5 rounded-full bg-pureWhite flex-shrink-0"></span>` : ''}
                     </div>
                     <div class="relative z-10">
-                      <h3 class="font-display font-bold text-base text-pureWhite leading-tight">${cat.name}</h3>
-                      <p class="text-[11px] text-silverGray">${trackCount} ${trackCount === 1 ? 'track' : 'tracks'}</p>
+                      <h3 class="font-display font-bold text-sm text-pureWhite leading-tight truncate">${cat.name}</h3>
+                      <p class="text-[10px] text-silverGray">${trackCount} ${trackCount === 1 ? 'track' : 'tracks'}</p>
                     </div>
                   </button>
                 `;
-        }).join('')}
+              }).join('')}
             </div>
           </section>
 
-          <!-- CURATED PLAYLISTS STRIP (FULL-COLOR COVERS) -->
+          <!-- CURATED PLAYLISTS STRIP -->
           <section id="playlists-section" aria-labelledby="playlists-heading" class="reveal-item space-y-4">
             <div class="flex items-end justify-between">
               <div>
@@ -2483,19 +2922,19 @@
               <span class="text-xs font-mono text-silverGray">${(filteredPlaylists.length ? filteredPlaylists : CATALOG.playlists).length} MIXES</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
               ${(filteredPlaylists.length ? filteredPlaylists : CATALOG.playlists).map((pl) => `
-                <article onclick="app.playPlaylist('${pl.id}')" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer group flex sm:flex-col items-center sm:items-stretch gap-3.5">
-                  <div class="relative w-16 h-16 sm:w-full sm:aspect-square rounded-xl overflow-hidden flex-shrink-0 bg-elevatedCharcoal border border-white/10">
+                <article onclick="app.playPlaylist('${pl.id}')" class="mono-card hover-card tilt-3d-card rounded-2xl p-3 cursor-pointer group flex flex-col gap-2.5">
+                  <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-elevatedCharcoal border border-white/10">
                     <img src="${pl.cover}" alt="${pl.title}" class="w-full h-full object-cover color-cover" />
-                    <div class="hidden sm:flex absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-pureWhite text-voidBlack items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    <div class="flex absolute bottom-2 right-2 w-8 h-8 rounded-full bg-pureWhite text-voidBlack items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                      <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
                     </div>
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-[10px] font-mono uppercase tracking-wider text-silverGray group-hover:text-pureWhite transition">${pl.category} • ${pl.language}</span>
-                    <h3 class="font-display font-semibold text-sm sm:text-base text-pureWhite truncate mt-0.5">${pl.title}</h3>
-                    <p class="text-xs text-silverGray truncate">${pl.subtitle}</p>
+                  <div class="min-w-0">
+                    <span class="text-[9px] font-mono uppercase tracking-wider text-silverGray group-hover:text-pureWhite transition block truncate">${pl.category} • ${pl.language}</span>
+                    <h3 class="font-display font-semibold text-sm text-pureWhite truncate mt-0.5">${pl.title}</h3>
+                    <p class="text-[11px] text-silverGray truncate">${pl.subtitle}</p>
                   </div>
                 </article>
               `).join('')}
@@ -2512,13 +2951,13 @@
               <span class="text-xs font-mono text-silverGray">${(filteredArtists.length ? filteredArtists : CATALOG.artists).length} ARTISTS</span>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
               ${(filteredArtists.length ? filteredArtists : CATALOG.artists).map((art) => `
-                <article onclick="app.openArtist('${art.id}', event)" class="mono-card hover-card rounded-2xl p-4 cursor-pointer group flex flex-col items-center text-center gap-3">
-                  <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white/15 group-hover:border-pureWhite bg-elevatedCharcoal transition">
+                <article onclick="app.openArtist('${art.id}', event)" class="mono-card hover-card tilt-3d-card rounded-2xl p-3.5 cursor-pointer group flex flex-col items-center text-center gap-2.5">
+                  <div class="card-3d-pop relative w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-white/15 group-hover:border-pureWhite bg-elevatedCharcoal transition">
                     <img src="${art.avatar}" alt="${art.name}" class="w-full h-full object-cover color-cover" />
-                    <button onclick="app.playArtistTop('${art.id}', event)" aria-label="Play ${art.name}" class="absolute bottom-1 right-1 w-8 h-8 rounded-full bg-pureWhite text-voidBlack flex items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                      <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
+                    <button onclick="app.playArtistTop('${art.id}', event)" aria-label="Play ${art.name}" class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-full bg-pureWhite text-voidBlack flex items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                      <i data-lucide="play" class="w-3 h-3 fill-current ml-0.5"></i>
                     </button>
                   </div>
                   <div class="min-w-0 w-full">
@@ -2540,26 +2979,26 @@
               <span class="text-xs font-mono text-silverGray">${(filteredAlbums.length ? filteredAlbums : CATALOG.albums).length} ALBUMS</span>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
               ${(filteredAlbums.length ? filteredAlbums : CATALOG.albums).map((alb) => `
-                <article onclick="app.openAlbum('${alb.id}', event)" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer group flex sm:flex-col items-center sm:items-stretch gap-3.5">
-                  <div class="relative w-16 h-16 sm:w-full sm:aspect-square rounded-xl overflow-hidden flex-shrink-0 bg-elevatedCharcoal border border-white/10">
+                <article onclick="app.openAlbum('${alb.id}', event)" class="mono-card hover-card tilt-3d-card rounded-2xl p-3 cursor-pointer group flex flex-col gap-2.5">
+                  <div class="relative w-full aspect-square rounded-xl overflow-hidden bg-elevatedCharcoal border border-white/10">
                     <img src="${alb.cover}" alt="${alb.title}" class="w-full h-full object-cover color-cover" />
-                    <button onclick="app.playAlbum('${alb.id}', event)" aria-label="Play ${alb.title}" class="hidden sm:flex absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-pureWhite text-voidBlack items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                      <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                    <button onclick="app.playAlbum('${alb.id}', event)" aria-label="Play ${alb.title}" class="flex absolute bottom-2 right-2 w-8 h-8 rounded-full bg-pureWhite text-voidBlack items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                      <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
                     </button>
                   </div>
-                  <div class="min-w-0 flex-1">
-                    <span class="text-[10px] font-mono uppercase tracking-wider text-silverGray">${alb.year} • ${alb.category}</span>
+                  <div class="min-w-0">
+                    <span class="text-[9px] font-mono uppercase tracking-wider text-silverGray block truncate">${alb.year} • ${alb.category}</span>
                     <h3 class="font-display font-semibold text-sm text-pureWhite truncate mt-0.5">${alb.title}</h3>
-                    <p class="text-xs text-silverGray truncate">${alb.artist}</p>
+                    <p class="text-[11px] text-silverGray truncate">${alb.artist}</p>
                   </div>
                 </article>
               `).join('')}
             </div>
           </section>
 
-          <!-- OUR ECOSYSTEM STRIP (3-CARD INTERACTIVE GRID) -->
+          <!-- OUR ECOSYSTEM STRIP -->
           <section aria-labelledby="ecosystem-heading" class="reveal-item space-y-4">
             <div class="flex items-end justify-between">
               <div>
@@ -2570,10 +3009,10 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               ${CATALOG.ecosystems.map((item) => `
-                <div onclick="app.handleEcosystemAction('${item.actionType}')" class="mono-card hover-card rounded-2xl p-5 cursor-pointer group flex flex-col justify-between gap-4">
+                <div onclick="app.handleEcosystemAction('${item.actionType}')" class="mono-card hover-card tilt-3d-card rounded-2xl p-5 cursor-pointer group flex flex-col justify-between gap-4">
                   <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                      <div class="w-10 h-10 rounded-xl bg-white/10 text-pureWhite group-hover:bg-pureWhite group-hover:text-voidBlack flex items-center justify-center transition-colors duration-300">
+                      <div class="card-3d-pop w-10 h-10 rounded-xl bg-white/10 text-pureWhite group-hover:bg-pureWhite group-hover:text-voidBlack flex items-center justify-center transition-colors duration-300">
                         <i data-lucide="${item.icon}" class="w-5 h-5"></i>
                       </div>
                       <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/10 text-pureWhite border border-white/15">
@@ -2594,7 +3033,7 @@
             </div>
           </section>
 
-          <!-- HOME SUGGESTIONS (TRACKS MATCHING FILTERS) -->
+          <!-- HOME SUGGESTIONS -->
           <section aria-labelledby="suggestions-heading" class="reveal-item space-y-4">
             <div class="flex items-end justify-between">
               <div>
@@ -2630,8 +3069,8 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${newReleases.map((track) => {
-          const isCurrent = track.id === this.currentTrackId;
-          return `
+                  const isCurrent = track.id === this.currentTrackId;
+                  return `
                     <div onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer group flex items-center gap-3.5 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
                       <div class="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-elevatedCharcoal border border-white/10">
                         <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
@@ -2652,7 +3091,7 @@
                       </button>
                     </div>
                   `;
-        }).join('')}
+                }).join('')}
               </div>
             </section>
           ` : ''}
@@ -2681,12 +3120,11 @@
               <p class="text-sm text-silverGray mt-1">Browse full-color releases curated by sonic texture and tempo.</p>
             </div>
 
-            <!-- Mood Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
               ${genres.map((g) => {
-          const active = this.selectedGenre === g.id;
-          return `
-                  <button onclick="app.setGenreFilter('${g.id}')" class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-4 h-32 flex flex-col justify-end transition ${active ? 'ring-2 ring-pureWhite border-pureWhite' : ''}">
+                const active = this.selectedGenre === g.id;
+                return `
+                  <button onclick="app.setGenreFilter('${g.id}')" class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-4 h-28 flex flex-col justify-end transition ${active ? 'ring-2 ring-pureWhite border-pureWhite' : ''}">
                     <img src="${g.cover}" alt="${g.label}" class="absolute inset-0 w-full h-full object-cover color-cover opacity-50 group-hover:opacity-70" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
                     <div class="relative z-10">
@@ -2695,41 +3133,40 @@
                     </div>
                   </button>
                 `;
-        }).join('')}
+              }).join('')}
             </div>
 
-            <!-- Filtered Catalog Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
               ${tracks.map((track) => {
-          const isCurrent = track.id === this.currentTrackId;
-          return `
-                  <article onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-4 cursor-pointer group flex flex-col justify-between gap-3 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
-                    <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-elevatedCharcoal border border-white/10">
+                const isCurrent = track.id === this.currentTrackId;
+                return `
+                  <article onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-3 cursor-pointer group flex flex-col justify-between gap-2.5 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
+                    <div class="relative aspect-square rounded-xl overflow-hidden bg-elevatedCharcoal border border-white/10">
                       <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
-                      <div class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded bg-black/75 backdrop-blur-md text-[10px] font-mono text-pureWhite border border-white/15">
-                        ${track.category} • ${track.bpm} BPM
+                      <div class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 backdrop-blur-md text-[9px] font-mono text-pureWhite border border-white/15">
+                        ${track.category}
                       </div>
-                      <div class="absolute bottom-2.5 right-2.5 w-9 h-9 rounded-full bg-pureWhite text-voidBlack flex items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
-                        <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+                      <div class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-pureWhite text-voidBlack flex items-center justify-center shadow-lg opacity-0 scale-75 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300">
+                        <i data-lucide="play" class="w-3.5 h-3.5 fill-current ml-0.5"></i>
                       </div>
                     </div>
-                    <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-start justify-between gap-1.5 min-w-0">
                       <div class="min-w-0">
-                        <h3 class="font-display font-bold text-base text-pureWhite truncate">${track.title}</h3>
-                        <p class="text-xs text-silverGray truncate">${track.artist} • ${track.album}</p>
+                        <h3 class="font-display font-bold text-sm text-pureWhite truncate">${track.title}</h3>
+                        <p class="text-[11px] text-silverGray truncate">${track.artist}</p>
                       </div>
-                      <span class="text-xs font-mono text-silverGray">${this.formatTime(track.duration)}</span>
+                      <span class="text-[10px] font-mono text-silverGray flex-shrink-0">${this.formatTime(track.duration)}</span>
                     </div>
                   </article>
                 `;
-        }).join('')}
+              }).join('')}
             </div>
           </section>
         `;
       },
 
       /**
-       * VIEW 3: FULL-SCREEN DEDICATED MUSIC PLAYER VIEW
+       * VIEW 3: FULL-SCREEN DEDICATED STUDIO MUSIC PLAYER VIEW
        */
       renderPlayerView() {
         const track = this.getTrack(this.currentTrackId);
@@ -2745,44 +3182,47 @@
 
         return `
           <section class="reveal-item space-y-6">
-            <div class="flex items-center justify-between">
-              <button onclick="app.navigate('home')" class="btn-mono-outline px-3.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-1.5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <button onclick="app.navigate('home')" class="btn-mono-outline px-3.5 py-1.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5">
                 <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
                 <span>Back to Home</span>
               </button>
-              <span class="text-xs font-mono uppercase tracking-widest text-silverGray">Now Playing • ${track.category}</span>
+              <div class="flex items-center gap-2">
+                <span id="full-player-live-dot" class="w-2 h-2 rounded-full bg-orbitAccentLight ${this.isPlaying ? 'animate-ping' : 'opacity-40'}"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-silverGray">Studio Player • ${track.category} • ${track.bpm} BPM</span>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <!-- Left Column: Full-Color Album Art & Full Transport Controls -->
-              <div class="lg:col-span-5 mono-card rounded-2xl p-6 space-y-5">
-                <div class="relative aspect-square w-full rounded-2xl overflow-hidden border border-white/15 bg-elevatedCharcoal group shadow-2xl">
-                  <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
-                  <div class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-pureWhite border border-white/15">
-                    ${track.category} • ${track.language} • ${track.bpm} BPM
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <!-- Left Column: Interactive 3D Album & Spinning Vinyl Stage, Live Spectrum & Full Controls -->
+              <div class="lg:col-span-5 mono-card rounded-2xl p-6 flex flex-col justify-between gap-6">
+                <div id="player-3d-stage" class="player-3d-stage flex flex-col items-center text-center space-y-4">
+                  <div class="relative flex items-center justify-center mr-14 sm:mr-20">
+                    <!-- Spinning 3D Circular Vinyl Record with Center Artwork Label & Spindle -->
+                    <div id="full-player-vinyl" class="player-3d-vinyl ${this.isPlaying ? 'is-spinning' : ''}" aria-hidden="true">
+                      <div class="player-3d-vinyl-label">
+                        <img src="${track.cover}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-90" />
+                      </div>
+                    </div>
+                    <!-- Interactive 3D Tilting Album Sleeve -->
+                    <div id="player-3d-album" class="player-3d-album relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border border-white/25 bg-elevatedCharcoal group">
+                      <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
+                      <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-pureWhite border border-white/15">
+                        ${track.language}
+                      </div>
+                    </div>
                   </div>
-                </div>
 
-                <!-- Track Metadata & Actions -->
-                <div class="flex items-start justify-between gap-3">
-                  <div class="min-w-0">
-                    <h1 class="font-display text-2xl font-bold text-pureWhite truncate">${track.title}</h1>
-                    <p class="text-sm text-silverGray truncate mt-0.5">${track.artist} — <span class="text-mutedGray">${track.album}</span></p>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <button onclick="app.toggleLike('${track.id}', event)" class="p-2.5 rounded-xl border border-white/15 hover:border-pureWhite transition ${isLiked ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}" title="Favorite">
-                      <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-current' : ''}"></i>
-                    </button>
-                    <button onclick="app.toggleOffline('${track.id}', event)" class="p-2.5 rounded-xl border border-white/15 hover:border-pureWhite transition ${isOffline ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}" title="Offline Vault">
-                      <i data-lucide="${isOffline ? 'check-circle-2' : 'download'}" class="w-4 h-4"></i>
-                    </button>
+                  <div class="w-full space-y-1 pt-1">
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold text-pureWhite truncate">${track.title}</h1>
+                    <p class="text-sm text-silverGray truncate">${track.artist} • <span class="text-mutedGray">${track.album}</span></p>
                   </div>
                 </div>
 
                 <!-- Scrubber Bar -->
-                <div class="space-y-1.5">
+                <div class="space-y-2">
                   <div class="w-full h-2 rounded-full bg-white/15 cursor-pointer relative overflow-hidden" onclick="app.seekFromBar(event)">
-                    <div id="full-player-progress-fill" class="h-full bg-pureWhite rounded-full transition-all duration-150" style="width: ${pct}%"></div>
+                    <div id="full-player-progress-fill" class="h-full bg-orbitAccent rounded-full transition-all duration-150" style="width: ${pct}%"></div>
                   </div>
                   <div class="flex items-center justify-between text-xs font-mono text-silverGray">
                     <span id="full-player-cur-time">${this.formatTime(this.currentTime)}</span>
@@ -2790,63 +3230,73 @@
                   </div>
                 </div>
 
-                <!-- Full Transport Buttons -->
+                <!-- Transport & Quick Library Actions -->
                 <div class="flex items-center justify-between pt-1">
-                  <button onclick="app.toggleShuffle()" class="p-2.5 rounded-xl transition ${this.isShuffle ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}" title="Shuffle">
+                  <button id="full-player-shuffle-btn" onclick="app.toggleShuffle()" class="p-2.5 rounded-xl transition ${this.isShuffle ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}" title="Shuffle">
                     <i data-lucide="shuffle" class="w-4 h-4"></i>
                   </button>
                   <button onclick="app.prevTrack()" class="p-3 rounded-xl text-pureWhite hover:bg-white/10 transition" title="Previous">
                     <i data-lucide="skip-back" class="w-5 h-5"></i>
                   </button>
-                  <button id="full-player-play-btn" onclick="app.togglePlay()" class="btn-mono-primary w-14 h-14 rounded-full flex items-center justify-center shadow-xl" title="Play / Pause">
-                    <i data-lucide="${this.isPlaying ? 'pause' : 'play'}" class="w-6 h-6 fill-current ${this.isPlaying ? '' : 'ml-0.5'}"></i>
+                  <button onclick="app.togglePlay()" class="btn-mono-primary w-14 h-14 rounded-full flex items-center justify-center shadow-xl" title="Play / Pause">
+                    <i id="full-player-play-icon" data-lucide="${this.isPlaying ? 'pause' : 'play'}" class="w-6 h-6 fill-current"></i>
                   </button>
                   <button onclick="app.nextTrack()" class="p-3 rounded-xl text-pureWhite hover:bg-white/10 transition" title="Next">
                     <i data-lucide="skip-forward" class="w-5 h-5"></i>
                   </button>
-                  <button onclick="app.cycleRepeatMode()" class="relative p-2.5 rounded-xl transition ${this.repeatMode !== 'off' ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}" title="Repeat">
+                  <button id="full-player-repeat-btn" onclick="app.cycleRepeatMode()" class="relative p-2.5 rounded-xl transition ${this.repeatMode !== 'off' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}" title="Repeat">
                     <i data-lucide="repeat" class="w-4 h-4"></i>
-                    ${this.repeatMode === 'one' ? `<span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-voidBlack text-pureWhite border border-pureWhite text-[9px] font-bold flex items-center justify-center">1</span>` : ''}
+                    <span id="full-player-repeat-badge" class="${this.repeatMode === 'one' ? '' : 'hidden'} absolute -top-1 -right-1 w-4 h-4 rounded-full bg-voidBlack text-pureWhite border border-pureWhite text-[9px] font-bold flex items-center justify-center">1</span>
+                  </button>
+                </div>
+
+                <div class="pt-3 border-t border-white/10 flex items-center justify-center gap-3">
+                  <button id="full-player-like-btn" onclick="app.toggleLike('${track.id}', event)" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold flex items-center gap-2 transition ${isLiked ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                    <span>Favorite</span>
+                  </button>
+                  <button id="full-player-offline-btn" onclick="app.toggleOffline('${track.id}', event)" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold flex items-center gap-2 transition ${isOffline ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}">
+                    <i data-lucide="${isOffline ? 'check-circle-2' : 'download'}" class="w-3.5 h-3.5"></i>
+                    <span>Offline Vault</span>
                   </button>
                 </div>
               </div>
 
               <!-- Right Column: Synced Lyrics & Live Up-Next Queue -->
-              <div class="lg:col-span-7 space-y-6">
-                <!-- Synced Lyrics Card -->
-                <div class="mono-card rounded-2xl p-6 space-y-4">
+              <div class="lg:col-span-7 flex flex-col gap-6">
+                <div class="mono-card rounded-2xl p-6 space-y-4 flex-1">
                   <div class="flex items-center justify-between border-b border-white/10 pb-3">
                     <div class="flex items-center gap-2">
                       <i data-lucide="mic-2" class="w-4 h-4 text-pureWhite"></i>
-                      <h2 class="font-display font-bold text-base text-pureWhite">Synced Lyrics</h2>
+                      <h2 class="font-display font-bold text-base text-pureWhite">Time-Synced Lyrics</h2>
                     </div>
                     <span class="text-[11px] font-mono text-silverGray">Click any line to seek</span>
                   </div>
                   <div class="space-y-3 max-h-64 overflow-y-auto pr-2">
                     ${lines.map((line, idx) => {
-          const isActive = idx === activeIdx;
-          return `
+                      const isActive = idx === activeIdx;
+                      return `
                         <p
                           data-lyric-idx="${idx}"
                           onclick="app.seekToSeconds(${line.time})"
-                          class="cursor-pointer text-sm sm:text-base transition-all duration-200 hover:text-pureWhite ${isActive ? 'text-pureWhite font-bold scale-[1.02]' : 'text-silverGray/60'
-            }"
+                          class="cursor-pointer text-sm sm:text-base py-1 px-2.5 rounded-lg transition-all duration-200 hover:bg-white/5 hover:text-pureWhite ${
+                            isActive ? 'text-pureWhite font-bold bg-white/10 border-l-2 border-orbitAccent' : 'text-silverGray/65 border-l-2 border-transparent'
+                          }"
                         >
-                          <span class="text-[11px] font-mono mr-2 opacity-60">${this.formatTime(line.time)}</span>
+                          <span class="text-[11px] font-mono mr-2.5 opacity-60">${this.formatTime(line.time)}</span>
                           ${line.text}
                         </p>
                       `;
-        }).join('')}
+                    }).join('')}
                   </div>
                 </div>
 
-                <!-- Up Next Queue Card -->
                 <div class="mono-card rounded-2xl p-6 space-y-3">
-                  <div class="flex items-center justify-between">
-                    <h2 class="font-display font-bold text-base text-pureWhite">Playing Queue</h2>
+                  <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <h2 class="font-display font-bold text-base text-pureWhite">Up Next Queue</h2>
                     <span class="text-xs font-mono text-silverGray">${this.queue.length} TRACKS</span>
                   </div>
-                  <div class="divide-y divide-white/[0.06] max-h-64 overflow-y-auto">
+                  <div class="divide-y divide-white/[0.06] max-h-60 overflow-y-auto">
                     ${this.queue.map((id, i) => this.renderTrackRow(this.getTrack(id), i + 1)).join('')}
                   </div>
                 </div>
@@ -2877,12 +3327,11 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <!-- Room Directory -->
               <div class="lg:col-span-2 space-y-3">
                 ${this.rooms.map((room) => {
-          const t = this.getTrack(room.trackId);
-          const isSelected = room.id === activeRoom.id;
-          return `
+                  const t = this.getTrack(room.trackId);
+                  const isSelected = room.id === activeRoom.id;
+                  return `
                     <div onclick="app.joinRoom('${room.id}')" class="mono-card hover-card rounded-2xl p-4 cursor-pointer flex items-center justify-between gap-4 ${isSelected ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
                       <div class="flex items-center gap-3.5 min-w-0">
                         <img src="${t.cover}" alt="${t.title}" class="w-14 h-14 rounded-xl object-cover color-cover flex-shrink-0 border border-white/10" />
@@ -2907,10 +3356,9 @@
                       </div>
                     </div>
                   `;
-        }).join('')}
+                }).join('')}
               </div>
 
-              <!-- Active Room Live Chat -->
               <div class="mono-card rounded-2xl p-5 flex flex-col justify-between h-[420px]">
                 <div class="border-b border-white/10 pb-3">
                   <span class="text-[10px] font-mono uppercase tracking-wider text-silverGray">Active Room Chat</span>
@@ -2958,13 +3406,13 @@
 
               <!-- Library Tabs -->
               <div class="inline-flex p-1 rounded-xl bg-charcoalCard border border-white/15 self-start">
-                <button onclick="app.setLibraryTab('offline')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'offline' ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}">
+                <button onclick="app.setLibraryTab('offline')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'offline' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
                   Offline (${this.offlineIds.size})
                 </button>
-                <button onclick="app.setLibraryTab('liked')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'liked' ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}">
+                <button onclick="app.setLibraryTab('liked')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'liked' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
                   Liked (${this.likedIds.size})
                 </button>
-                <button onclick="app.setLibraryTab('recent')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'recent' ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}">
+                <button onclick="app.setLibraryTab('recent')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'recent' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
                   Recent (${this.recentIds.length})
                 </button>
               </div>
@@ -3039,7 +3487,7 @@
             ${matchingAlbums.length ? `
               <div class="space-y-3">
                 <h2 class="font-display text-base font-bold text-pureWhite">Albums</h2>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
                   ${matchingAlbums.map((alb) => `
                     <article onclick="app.openAlbum('${alb.id}', event)" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer space-y-2.5">
                       <img src="${alb.cover}" alt="${alb.title}" class="w-full aspect-square rounded-xl object-cover color-cover" />
@@ -3085,11 +3533,11 @@
             </button>
 
             <div class="mono-card rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-end gap-6">
-              <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-pureWhite/30 flex-shrink-0 shadow-2xl">
+              <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-orbitAccent/40 flex-shrink-0 shadow-2xl">
                 <img src="${artist.avatar}" alt="${artist.name}" class="w-full h-full object-cover color-cover" />
               </div>
               <div class="flex-1 text-center sm:text-left space-y-2.5">
-                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-mono font-bold uppercase tracking-wider">
+                <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-orbitAccent text-white text-[10px] font-mono font-bold uppercase tracking-wider">
                   Verified Artist • ${artist.genre}
                 </div>
                 <h1 class="font-display text-3xl sm:text-4xl font-bold text-pureWhite">${artist.name}</h1>
@@ -3151,7 +3599,7 @@
                 <img src="${album.cover}" alt="${album.title}" class="w-full h-full object-cover color-cover" />
               </div>
               <div class="flex-1 text-center sm:text-left space-y-2.5">
-                <span class="inline-block px-2.5 py-0.5 rounded bg-white/10 border border-white/15 text-[10px] font-mono uppercase tracking-wider text-pureWhite">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-orbitAccent/20 border border-orbitAccent/35 text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">
                   Album • ${album.category} • ${album.year}
                 </span>
                 <h1 class="font-display text-3xl sm:text-4xl font-bold text-pureWhite">${album.title}</h1>
@@ -3195,7 +3643,7 @@
               <span class="inline-block px-2.5 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-mono font-bold uppercase tracking-wider">Our Mission</span>
               <h1 class="font-display text-3xl sm:text-4xl font-bold text-pureWhite">Pure audio, zero visual clutter.</h1>
               <p class="text-sm text-silverGray leading-relaxed max-w-3xl">
-                Orbintone was designed for listeners who care deeply about sound, album art, and shared musical moments. By pairing a minimalist high-contrast black-and-white shell with full-color cover art, procedural Web Audio synthesis, and real-time listening rooms, Orbintone keeps the focus where it belongs—on the music.
+                Orbintone was designed for listeners who care deeply about sound, album art, and shared musical moments. By pairing a minimalist obsidian &amp; indigo shell with full-color cover art, procedural Web Audio synthesis, and real-time listening rooms, Orbintone keeps the focus where it belongs—on the music.
               </p>
             </div>
 
@@ -3376,58 +3824,15 @@
       /**
        * REUSABLE DISTRACTION-FREE TRACK ROW COMPONENT
        */
-      /**
-       * HIDDEN AD CONTROL PANEL (ACCESSIBLE ONLY VIA ?admin=ads OR #/ads-admin)
-       */
-      renderAdsAdminView() {
-        const enabled = AdsManager.isEnabled();
-        return `
-          <section class="reveal-item space-y-6 max-w-xl mx-auto">
-            <div class="mono-card rounded-2xl p-6 sm:p-8 space-y-5">
-              <div class="flex items-center justify-between">
-                <div>
-                  <span class="text-[10px] font-mono uppercase tracking-widest text-silverGray">Private Access</span>
-                  <h1 class="font-display text-2xl font-bold text-pureWhite mt-1">Ad Control Panel</h1>
-                </div>
-                <span class="px-3 py-1 rounded-full text-xs font-mono font-bold ${enabled ? 'bg-pureWhite text-voidBlack' : 'bg-white/10 text-silverGray'}">
-                  ${enabled ? 'ADS ACTIVE' : 'ADS STOPPED'}
-                </span>
-              </div>
-
-              <p class="text-xs sm:text-sm text-silverGray leading-relaxed">
-                Start or stop all website ads (Popunder, Social Bar, and Native Banner). This page is hidden from regular users.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-3 pt-2">
-                <button onclick="AdsManager.setEnabled(true)" class="btn-mono-primary px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${enabled ? 'opacity-50 cursor-default' : ''}">
-                  <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-                  <span>Start Ads</span>
-                </button>
-                <button onclick="AdsManager.setEnabled(false)" class="btn-mono-outline px-5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 ${!enabled ? 'opacity-50 cursor-default' : ''}">
-                  <i data-lucide="square" class="w-4 h-4"></i>
-                  <span>Stop Ads</span>
-                </button>
-                <button onclick="window.location.href = window.location.pathname" class="ml-auto text-xs text-silverGray hover:text-pureWhite underline underline-offset-4">
-                  Back to Site &rarr;
-                </button>
-              </div>
-            </div>
-          </section>
-        `;
-      },
-
-      /**
-       * REUSABLE DISTRACTION-FREE TRACK ROW COMPONENT
-       */
       renderTrackRow(track, index) {
         const isCurrent = track.id === this.currentTrackId;
         const isOffline = this.offlineIds.has(track.id);
         const isLiked = this.likedIds.has(track.id);
 
         return `
-          <div onclick="app.loadTrack('${track.id}', true)" class="track-row flex items-center justify-between gap-3 px-4 py-3 cursor-pointer group ${isCurrent ? 'is-playing bg-white/[0.08]' : ''}">
+          <div onclick="app.loadTrack('${track.id}', true)" class="track-row flex items-center justify-between gap-3 px-4 py-3 cursor-pointer group ${isCurrent ? 'is-playing bg-orbitAccent/10' : ''}">
             <div class="flex items-center gap-3.5 min-w-0 flex-1">
-              <span class="w-5 text-xs font-mono text-center ${isCurrent ? 'text-pureWhite font-bold' : 'text-mutedGray group-hover:text-pureWhite'}">${index}</span>
+              <span class="w-5 text-xs font-mono text-center ${isCurrent ? 'text-orbitAccentLight font-bold' : 'text-mutedGray group-hover:text-pureWhite'}">${index}</span>
               <div class="relative w-11 h-11 rounded-xl overflow-hidden flex-shrink-0 bg-elevatedCharcoal border border-white/10">
                 <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
                 <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
@@ -3437,20 +3842,20 @@
               <div class="min-w-0 flex-1">
                 <div class="flex items-center gap-2">
                   <p class="font-display font-semibold text-sm truncate ${isCurrent ? 'text-pureWhite' : 'text-pureWhite/90 group-hover:text-pureWhite'}">${track.title}</p>
-                  ${isOffline ? `<span class="px-1.5 py-0.5 rounded bg-pureWhite text-voidBlack text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>` : ''}
+                  ${isOffline ? `<span class="px-1.5 py-0.5 rounded bg-orbitAccent text-white text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>` : ''}
                 </div>
                 <p class="text-xs text-silverGray truncate">${track.artist} • <span class="text-mutedGray">${track.category} • ${track.language}</span></p>
               </div>
             </div>
 
             <div class="flex items-center gap-1 sm:gap-2">
-              <button onclick="event.stopPropagation(); app.openPreviewDrawer('${track.id}')" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray hover:text-voidBlack hover:bg-pureWhite transition" title="Visual Stage">
+              <button onclick="event.stopPropagation(); app.openPreviewDrawer('${track.id}')" class="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray hover:text-white hover:bg-orbitAccent transition" title="Visual Stage">
                 Stage
               </button>
-              <button onclick="app.toggleOffline('${track.id}', event)" class="p-2 rounded-lg transition ${isOffline ? 'text-pureWhite bg-white/10' : 'text-silverGray hover:text-voidBlack hover:bg-pureWhite'}" title="Save Offline">
+              <button onclick="app.toggleOffline('${track.id}', event)" class="p-2 rounded-lg transition ${isOffline ? 'text-orbitAccentLight bg-orbitAccent/20' : 'text-silverGray hover:text-white hover:bg-orbitAccent'}" title="Save Offline">
                 <i data-lucide="${isOffline ? 'check-circle-2' : 'download'}" class="w-4 h-4"></i>
               </button>
-              <button onclick="app.toggleLike('${track.id}', event)" class="p-2 rounded-lg transition ${isLiked ? 'text-pureWhite bg-white/10' : 'text-silverGray hover:text-voidBlack hover:bg-pureWhite'}" title="Like">
+              <button onclick="app.toggleLike('${track.id}', event)" class="p-2 rounded-lg transition ${isLiked ? 'text-orbitAccentLight bg-orbitAccent/20' : 'text-silverGray hover:text-white hover:bg-orbitAccent'}" title="Like">
                 <i data-lucide="heart" class="w-4 h-4 ${isLiked ? 'fill-current' : ''}"></i>
               </button>
               <span class="w-10 text-right text-xs font-mono text-silverGray">${this.formatTime(track.duration)}</span>
@@ -3460,13 +3865,45 @@
       },
 
       /**
-       * 60FPS SPECTRUM VISUALIZER LOOP (DRAWER STAGE & MINI PLAYER BAR)
+       * 60FPS SPECTRUM VISUALIZER LOOP (DRAWER STAGE, MINI BAR & FULL STUDIO PLAYER)
+       * Maps distinct bass, mid, and treble frequency bins + track BPM rhythm to each bar
+       * so the vibration reacts organically to the live music rather than uniformly.
        */
       startVisualizerLoop() {
         const drawerCanvas = document.getElementById('visualizer-canvas');
         const miniCanvas = document.getElementById('mini-visualizer');
         const dCtx = drawerCanvas ? drawerCanvas.getContext('2d') : null;
         const mCtx = miniCanvas ? miniCanvas.getContext('2d') : null;
+
+        // Smoothed per-bar heights for natural physical spring decay
+        const smoothDrawer = new Float32Array(36);
+        const smoothMini = new Float32Array(12);
+
+        const computeBandValue = (index, totalBars, track, nowSec) => {
+          if (!audioEngine.isPlaying) return 0.06;
+
+          const bpm = track.bpm || 120;
+          const beatPhase = (nowSec * (bpm / 60)) * Math.PI * 2;
+          const ratio = index / Math.max(1, totalBars - 1);
+
+          // Sample logarithmic-like frequency bands (bass -> mid -> treble)
+          const binIndex = Math.min(
+            audioEngine.freqData.length - 1,
+            Math.floor(Math.pow(ratio, 1.45) * 44)
+          );
+          const nextBin = Math.min(audioEngine.freqData.length - 1, binIndex + 1);
+          const fftNorm = ((audioEngine.freqData[binIndex] || 0) * 0.65 + (audioEngine.freqData[nextBin] || 0) * 0.35) / 255;
+
+          // Distinct rhythmic harmonic weights per frequency band
+          const bassBeat = Math.pow(Math.max(0, Math.sin(beatPhase)), 3) * (1 - ratio);
+          const midGroove = Math.abs(Math.sin(beatPhase * 0.5 + index * 0.85)) * Math.sin(ratio * Math.PI);
+          const trebleSpark = Math.abs(Math.cos(beatPhase * 2 + index * 1.7)) * ratio;
+
+          const genreBoost = track.category === 'Phonk' ? 1.25 : track.category === 'K-Pop' ? 1.15 : 1.0;
+          const rawEnergy = (fftNorm * 0.78 + (bassBeat * 0.42 + midGroove * 0.28 + trebleSpark * 0.24) * (0.35 + fftNorm)) * genreBoost;
+
+          return Math.max(0.08, Math.min(1.0, rawEnergy));
+        };
 
         const draw = () => {
           requestAnimationFrame(draw);
@@ -3475,7 +3912,10 @@
             audioEngine.analyser.getByteFrequencyData(audioEngine.freqData);
           }
 
-          // Render Drawer Stage Visualizer
+          const track = this.getTrack(this.currentTrackId);
+          const nowSec = performance.now() * 0.001;
+
+          // 1. Drawer Stage Visualizer (36 bars)
           if (dCtx && drawerCanvas) {
             const rect = drawerCanvas.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
@@ -3489,12 +3929,17 @@
               const barW = Math.max(2, (rect.width - gap * (bars - 1)) / bars);
 
               for (let i = 0; i < bars; i++) {
-                const raw = audioEngine.isPlaying ? (audioEngine.freqData[i] || 0) / 255 : 0.08;
-                const barH = Math.max(4, raw * rect.height * 0.9);
+                // Mirror from center outward for stereo spatial feel
+                const distFromCenter = Math.abs(i - (bars - 1) / 2) / ((bars - 1) / 2);
+                const bandIdx = Math.round(distFromCenter * (bars - 1));
+                const target = computeBandValue(bandIdx, bars, track, nowSec);
+                smoothDrawer[i] += (target - smoothDrawer[i]) * (target > smoothDrawer[i] ? 0.42 : 0.16);
+
+                const barH = Math.max(4, smoothDrawer[i] * rect.height * 0.92);
                 const x = i * (barW + gap);
                 const y = (rect.height - barH) / 2;
 
-                dCtx.fillStyle = `rgba(255, 255, 255, ${0.35 + raw * 0.65})`;
+                dCtx.fillStyle = `rgba(129, 140, 248, ${0.35 + smoothDrawer[i] * 0.65})`;
                 dCtx.beginPath();
                 dCtx.roundRect(x, y, barW, barH, 3);
                 dCtx.fill();
@@ -3502,7 +3947,7 @@
             }
           }
 
-          // Render Mini Bar Visualizer
+          // 2. Bottom Persistent Player Bar Mini Visualizer (12 distinct frequency bands)
           if (mCtx && miniCanvas) {
             const rect = miniCanvas.getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
@@ -3516,12 +3961,16 @@
               const barW = Math.max(2, (rect.width - gap * (bars - 1)) / bars);
 
               for (let i = 0; i < bars; i++) {
-                const raw = audioEngine.isPlaying ? (audioEngine.freqData[i * 2] || 0) / 255 : 0.12;
-                const barH = Math.max(3, raw * rect.height * 0.95);
+                const target = computeBandValue(i, bars, track, nowSec);
+                smoothMini[i] += (target - smoothMini[i]) * (target > smoothMini[i] ? 0.48 : 0.18);
+
+                const barH = Math.max(3, smoothMini[i] * rect.height * 0.96);
                 const x = i * (barW + gap);
                 const y = rect.height - barH;
 
-                mCtx.fillStyle = audioEngine.isPlaying ? '#FFFFFF' : 'rgba(255, 255, 255, 0.35)';
+                mCtx.fillStyle = audioEngine.isPlaying
+                  ? `rgba(129, 140, 248, ${0.5 + smoothMini[i] * 0.5})`
+                  : 'rgba(148, 163, 184, 0.32)';
                 mCtx.beginPath();
                 mCtx.roundRect(x, y, barW, barH, 2);
                 mCtx.fill();
@@ -3534,72 +3983,9 @@
       }
     };
 
-    /**
-     * HIDDEN ADS MANAGER (POPUNDER, SOCIAL BAR, NATIVE BANNER)
-     */
-    const AdsManager = {
-      storageKey: 'orbintone_ads_enabled',
-      isEnabled() {
-        try {
-          return localStorage.getItem(this.storageKey) !== 'false';
-        } catch (e) {
-          return true;
-        }
-      },
-      setEnabled(val) {
-        try {
-          localStorage.setItem(this.storageKey, val ? 'true' : 'false');
-        } catch (e) { }
-        if (val) {
-          this.injectAds();
-          app.showToast('Ads started');
-        } else {
-          const slot = document.getElementById('ad-native-slot');
-          if (slot) slot.classList.add('hidden');
-          app.showToast('Ads stopped (reload to clear active scripts)');
-        }
-        app.renderCurrentView(false);
-      },
-      injectAds() {
-        if (document.getElementById('orbintone-ads-injected')) return;
-        const marker = document.createElement('meta');
-        marker.id = 'orbintone-ads-injected';
-        document.head.appendChild(marker);
-
-        // 1. Popunder
-        const popunder = document.createElement('script');
-        popunder.setAttribute('data-cfasync', 'false');
-        popunder.src = 'https://accountut.com/1/61c33088ed7749c3abeba0ff1809c816';
-        document.head.appendChild(popunder);
-
-        // 2. Social Bar
-        const socialBar = document.createElement('script');
-        socialBar.setAttribute('data-cfasync', 'false');
-        socialBar.src = 'https://bellnewyork.org/14/f77c4a8f2690989a19e65e1d7bdb0fce';
-        document.body.appendChild(socialBar);
-
-        // 3. Native Banner
-        const slot = document.getElementById('ad-native-slot');
-        if (slot) slot.classList.remove('hidden');
-        const nativeBanner = document.createElement('script');
-        nativeBanner.async = true;
-        nativeBanner.setAttribute('fetchpriority', 'high');
-        nativeBanner.setAttribute('data-cfasync', 'false');
-        nativeBanner.src = 'https://bellnewyork.org/21/0a4260abdafec77f04946d1225cb55a2';
-        document.body.appendChild(nativeBanner);
-      },
-      init() {
-        if (this.isEnabled()) {
-          this.injectAds();
-        }
-      }
-    };
-
     window.addEventListener('DOMContentLoaded', () => {
       app.init();
     });
   </script>
-  <script defer src="/_vercel/insights/script.js"></script>
 </body>
-
 </html>
