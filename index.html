@@ -1,16 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Orbintone — Minimalist Spatial Audio &amp; Listening Rooms</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000000'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23FFFFFF'/%3E%3Cellipse cx='12' cy='12' rx='9.5' ry='4.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' transform='rotate(-28 12 12)'/%3E%3C/svg%3E" />
-  <meta name="description" content="Orbintone: Distraction-free spatial music streaming, full-color album artwork, synchronized listening rooms, Pop, K-Pop, Bollywood, Phonk, Artists, Albums, and offline vault." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23000000'/%3E%3Ccircle cx='12' cy='12' r='4' fill='%23FFFFFF'/%3E%3Cellipse cx='12' cy='12' rx='9.5' ry='4.2' fill='none' stroke='%23FFFFFF' stroke-width='1.8' transform='rotate(-28 12 12)'/%3E%3C/svg%3E" />
+  <meta name="description"
+    content="Orbintone: Distraction-free spatial music streaming, full-color album artwork, synchronized listening rooms, Pop, K-Pop, Bollywood, Phonk, Artists, Albums, and offline vault." />
 
   <!-- Google Fonts: Space Grotesk & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -94,9 +99,9 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.28s ease,
-                  background-color 0.28s ease,
-                  box-shadow 0.28s ease;
+        border-color 0.28s ease,
+        background-color 0.28s ease,
+        box-shadow 0.28s ease;
     }
 
     .mono-card:hover {
@@ -144,24 +149,20 @@
       border-radius: 50%;
       background:
         /* Specular studio light reflection sweep */
-        conic-gradient(
-          from 35deg at 50% 50%,
+        conic-gradient(from 35deg at 50% 50%,
           rgba(255, 255, 255, 0.22) 0deg,
           rgba(255, 255, 255, 0.02) 38deg,
           rgba(255, 255, 255, 0) 115deg,
           rgba(129, 140, 248, 0.24) 175deg,
           rgba(255, 255, 255, 0.02) 215deg,
           rgba(255, 255, 255, 0) 295deg,
-          rgba(255, 255, 255, 0.22) 360deg
-        ),
+          rgba(255, 255, 255, 0.22) 360deg),
         /* Concentric micro-grooves & deep obsidian vinyl body */
-        repeating-radial-gradient(
-          circle at center,
+        repeating-radial-gradient(circle at center,
           #090b10 0px,
           #090b10 2px,
           #181c28 3px,
-          #0d1017 4px
-        );
+          #0d1017 4px);
       border: 2px solid rgba(148, 163, 184, 0.28);
       box-shadow:
         inset 0 0 14px rgba(0, 0, 0, 0.92),
@@ -223,8 +224,13 @@
     }
 
     @keyframes vinylSpin {
-      from { transform: translateY(-50%) rotate(0deg); }
-      to { transform: translateY(-50%) rotate(360deg); }
+      from {
+        transform: translateY(-50%) rotate(0deg);
+      }
+
+      to {
+        transform: translateY(-50%) rotate(360deg);
+      }
     }
 
     .mono-player {
@@ -354,6 +360,7 @@
     .brand-logo:hover .orbit-ring {
       transform: rotate(90deg) scale(1.06);
     }
+
     .orbit-ring {
       transform-origin: center;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
@@ -371,11 +378,13 @@
       background: transparent;
       cursor: pointer;
     }
+
     input[type="range"]::-webkit-slider-runnable-track {
       height: 4px;
       border-radius: 9999px;
       background: rgba(148, 163, 184, 0.22);
     }
+
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
       appearance: none;
@@ -387,6 +396,7 @@
       box-shadow: 0 0 10px rgba(99, 102, 241, 0.75);
       transition: transform 0.15s ease;
     }
+
     input[type="range"]:hover::-webkit-slider-thumb {
       transform: scale(1.25);
     }
@@ -396,6 +406,7 @@
       width: 6px;
       height: 6px;
     }
+
     ::-webkit-scrollbar-track {
       background: #07080B;
     }
@@ -449,6 +460,7 @@
     #headset-loader {
       transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s ease;
     }
+
     #headset-loader.loader-hidden {
       opacity: 0;
       visibility: hidden;
@@ -472,13 +484,15 @@
     }
   </style>
 </head>
+
 <body class="antialiased selection:bg-orbitAccent selection:text-white flex flex-col min-h-screen">
 
   <!-- FULL-PAGE SCROLL-TRIGGERED 3D SPATIAL AUDIO CANVAS (HOME PAGE ONLY) -->
   <canvas id="scroll-3d-stage" aria-hidden="true"></canvas>
 
   <!-- Subtle Floating 3D Stage Telemetry Indicator -->
-  <div id="spatial-scroll-hud" class="spatial-hud-pill fixed bottom-24 right-4 sm:right-6 z-30 px-3 py-1.5 rounded-full hidden sm:flex items-center gap-2 text-[10px] font-mono text-silverGray pointer-events-none transition-opacity duration-300">
+  <div id="spatial-scroll-hud"
+    class="spatial-hud-pill fixed bottom-24 right-4 sm:right-6 z-30 px-3 py-1.5 rounded-full hidden sm:flex items-center gap-2 text-[10px] font-mono text-silverGray pointer-events-none transition-opacity duration-300">
     <span class="w-1.5 h-1.5 rounded-full bg-orbitAccentLight animate-pulse"></span>
     <span id="spatial-stage-label" class="text-pureWhite font-semibold tracking-wider uppercase">3D STAGE: HERO</span>
     <span class="text-mutedGray">|</span>
@@ -500,8 +514,10 @@
   <header class="mono-nav sticky top-0 z-40">
     <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <!-- Orbintone Brand Identity -->
-      <button onclick="app.navigate('home')" class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
+      <button onclick="app.navigate('home')"
+        class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
+        <div
+          class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4" fill="currentColor" />
             <ellipse class="orbit-ring" cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" />
@@ -515,19 +531,24 @@
 
       <!-- Primary Desktop Nav -->
       <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
-        <button data-nav="home" onclick="app.navigate('home')" class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium text-pureWhite">
+        <button data-nav="home" onclick="app.navigate('home')"
+          class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium text-pureWhite">
           Home
         </button>
-        <button data-nav="explore" onclick="app.navigate('explore')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="explore" onclick="app.navigate('explore')"
+          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Explore
         </button>
-        <button data-nav="player" onclick="app.navigate('player')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="player" onclick="app.navigate('player')"
+          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Player
         </button>
-        <button data-nav="rooms" onclick="app.navigate('rooms')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="rooms" onclick="app.navigate('rooms')"
+          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Rooms
         </button>
-        <button data-nav="library" onclick="app.navigate('library')" class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+        <button data-nav="library" onclick="app.navigate('library')"
+          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
           Library
         </button>
       </nav>
@@ -535,20 +556,20 @@
       <!-- Search & Quick Action -->
       <div class="flex items-center gap-2.5 flex-1 md:flex-initial max-w-xs sm:max-w-sm">
         <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="global-search-input"
-            type="search"
-            placeholder="Songs, artists, albums..."
+          <i data-lucide="search"
+            class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="global-search-input" type="search" placeholder="Songs, artists, albums..."
             oninput="app.handleSearch(this.value)"
-            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-pureWhite focus:bg-elevatedCharcoal transition"
-          />
-          <button id="clear-search-btn" onclick="app.clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite" aria-label="Clear search">
+            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-pureWhite focus:bg-elevatedCharcoal transition" />
+          <button id="clear-search-btn" onclick="app.clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite"
+            aria-label="Clear search">
             <i data-lucide="x" class="w-3.5 h-3.5"></i>
           </button>
         </div>
 
-        <button onclick="app.openCreateRoomModal()" class="btn-mono-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
+        <button onclick="app.openCreateRoomModal()"
+          class="btn-mono-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
           <i data-lucide="plus" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline">Create Room</span>
         </button>
@@ -556,16 +577,22 @@
     </div>
 
     <!-- Mobile Navigation Strip -->
-    <div class="md:hidden border-t border-white/10 px-4 py-1.5 flex items-center justify-around bg-voidBlack/95 overflow-x-auto">
-      <button data-nav-mobile="home" onclick="app.navigate('home')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-pureWhite bg-orbitAccent/20">Home</button>
-      <button data-nav-mobile="explore" onclick="app.navigate('explore')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Explore</button>
-      <button data-nav-mobile="player" onclick="app.navigate('player')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Player</button>
-      <button data-nav-mobile="rooms" onclick="app.navigate('rooms')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Rooms</button>
-      <button data-nav-mobile="library" onclick="app.navigate('library')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Library</button>
+    <div
+      class="md:hidden border-t border-white/10 px-4 py-1.5 flex items-center justify-around bg-voidBlack/95 overflow-x-auto">
+      <button data-nav-mobile="home" onclick="app.navigate('home')"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-pureWhite bg-orbitAccent/20">Home</button>
+      <button data-nav-mobile="explore" onclick="app.navigate('explore')"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Explore</button>
+      <button data-nav-mobile="player" onclick="app.navigate('player')"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Player</button>
+      <button data-nav-mobile="rooms" onclick="app.navigate('rooms')"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Rooms</button>
+      <button data-nav-mobile="library" onclick="app.navigate('library')"
+        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Library</button>
     </div>
   </header>
 
-      <!-- Main Content Container -->
+  <!-- Main Content Container -->
   <main id="app-content" class="relative z-10 flex-1 w-full px-4 sm:px-6 lg:px-8 pt-6 pb-16 space-y-10">
     <!-- Dynamically rendered view -->
   </main>
@@ -576,29 +603,39 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
         <!-- Brand Column -->
         <div class="lg:col-span-2 space-y-3.5">
-          <button onclick="app.navigate('home')" class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
-            <div class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center shadow-[0_0_16px_rgba(99,102,241,0.35)]">
+          <button onclick="app.navigate('home')"
+            class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
+            <div
+              class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center shadow-[0_0_16px_rgba(99,102,241,0.35)]">
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <circle cx="12" cy="12" r="4" fill="currentColor" />
                 <ellipse class="orbit-ring" cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" />
               </svg>
             </div>
             <div>
-              <span class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
+              <span
+                class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
               <span class="text-[10px] font-medium text-orbitAccentLight tracking-widest uppercase">Spatial Audio</span>
             </div>
           </button>
           <p class="text-xs text-silverGray leading-relaxed max-w-sm">
-            A distraction-free obsidian &amp; indigo spatial music streaming platform featuring Pop, K-Pop, Bollywood, Phonk, collaborative listening rooms, and local offline vault caching.
+            A distraction-free obsidian &amp; indigo spatial music streaming platform featuring Pop, K-Pop, Bollywood,
+            Phonk, collaborative listening rooms, and local offline vault caching.
           </p>
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="app.navigate('about')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Global Network">
+            <button onclick="app.navigate('about')"
+              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+              aria-label="Global Network">
               <i data-lucide="globe" class="w-4 h-4"></i>
             </button>
-            <button onclick="app.navigate('rooms')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Live Radio Rooms">
+            <button onclick="app.navigate('rooms')"
+              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+              aria-label="Live Radio Rooms">
               <i data-lucide="radio" class="w-4 h-4"></i>
             </button>
-            <button onclick="app.navigate('faq')" class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition" aria-label="Support">
+            <button onclick="app.navigate('faq')"
+              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+              aria-label="Support">
               <i data-lucide="help-circle" class="w-4 h-4"></i>
             </button>
           </div>
@@ -609,10 +646,14 @@
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Discover</h3>
           <ul class="space-y-2 text-xs text-silverGray">
             <li><button onclick="app.navigate('home')" class="hover:text-pureWhite transition">Home</button></li>
-            <li><button onclick="app.navigate('explore')" class="hover:text-pureWhite transition">Explore &amp; Moods</button></li>
-            <li><button onclick="app.navigate('player')" class="hover:text-pureWhite transition">Full-Screen Player</button></li>
-            <li><button onclick="app.navigate('rooms')" class="hover:text-pureWhite transition">Listening Rooms</button></li>
-            <li><button onclick="app.navigate('library')" class="hover:text-pureWhite transition">Offline Library</button></li>
+            <li><button onclick="app.navigate('explore')" class="hover:text-pureWhite transition">Explore &amp;
+                Moods</button></li>
+            <li><button onclick="app.navigate('player')" class="hover:text-pureWhite transition">Full-Screen
+                Player</button></li>
+            <li><button onclick="app.navigate('rooms')" class="hover:text-pureWhite transition">Listening Rooms</button>
+            </li>
+            <li><button onclick="app.navigate('library')" class="hover:text-pureWhite transition">Offline
+                Library</button></li>
           </ul>
         </div>
 
@@ -620,11 +661,16 @@
         <div class="space-y-3">
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Genres</h3>
           <ul class="space-y-2 text-xs text-silverGray">
-            <li><button onclick="app.jumpToCategory('Pop')" class="hover:text-pureWhite transition">Pop Anthems</button></li>
-            <li><button onclick="app.jumpToCategory('K-Pop')" class="hover:text-pureWhite transition">K-Pop Seoul Wave</button></li>
-            <li><button onclick="app.jumpToCategory('Bollywood')" class="hover:text-pureWhite transition">Bollywood Midnight</button></li>
-            <li><button onclick="app.jumpToCategory('Phonk')" class="hover:text-pureWhite transition">Phonk 808 Drift</button></li>
-            <li><button onclick="app.jumpToCategory('Lo-Fi')" class="hover:text-pureWhite transition">Lo-Fi &amp; Study</button></li>
+            <li><button onclick="app.jumpToCategory('Pop')" class="hover:text-pureWhite transition">Pop Anthems</button>
+            </li>
+            <li><button onclick="app.jumpToCategory('K-Pop')" class="hover:text-pureWhite transition">K-Pop Seoul
+                Wave</button></li>
+            <li><button onclick="app.jumpToCategory('Bollywood')" class="hover:text-pureWhite transition">Bollywood
+                Midnight</button></li>
+            <li><button onclick="app.jumpToCategory('Phonk')" class="hover:text-pureWhite transition">Phonk 808
+                Drift</button></li>
+            <li><button onclick="app.jumpToCategory('Lo-Fi')" class="hover:text-pureWhite transition">Lo-Fi &amp;
+                Study</button></li>
           </ul>
         </div>
 
@@ -632,17 +678,23 @@
         <div class="space-y-3">
           <h3 class="font-display text-xs font-bold uppercase tracking-wider text-pureWhite">Company &amp; Legal</h3>
           <ul class="space-y-2 text-xs text-silverGray">
-            <li><button onclick="app.navigate('about')" class="hover:text-pureWhite transition">About Orbintone</button></li>
-            <li><button onclick="app.navigate('pricing')" class="hover:text-pureWhite transition">Plans &amp; Pricing</button></li>
-            <li><button onclick="app.navigate('faq')" class="hover:text-pureWhite transition">Help &amp; FAQ</button></li>
-            <li><button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy Policy</button></li>
-            <li><button onclick="app.navigate('terms')" class="hover:text-pureWhite transition">Terms of Service</button></li>
+            <li><button onclick="app.navigate('about')" class="hover:text-pureWhite transition">About Orbintone</button>
+            </li>
+            <li><button onclick="app.navigate('pricing')" class="hover:text-pureWhite transition">Plans &amp;
+                Pricing</button></li>
+            <li><button onclick="app.navigate('faq')" class="hover:text-pureWhite transition">Help &amp; FAQ</button>
+            </li>
+            <li><button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy
+                Policy</button></li>
+            <li><button onclick="app.navigate('terms')" class="hover:text-pureWhite transition">Terms of
+                Service</button></li>
           </ul>
         </div>
       </div>
 
       <!-- Bottom Copyright Bar -->
-      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedGray">
+      <div
+        class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedGray">
         <p>&copy; 2026 Orbintone Audio Technologies. All rights reserved.</p>
         <div class="flex items-center gap-4">
           <button onclick="app.navigate('privacy')" class="hover:text-pureWhite transition">Privacy</button>
@@ -656,30 +708,37 @@
   <!-- VIDEO PREVIEW & QUEUE DRAWER MODAL -->
   <div id="preview-drawer" class="fixed inset-0 z-50 hidden">
     <div onclick="app.closePreviewDrawer()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-obsidian border-l border-white/15 flex flex-col justify-between p-5 sm:p-6 overflow-y-auto shadow-2xl">
+    <div
+      class="absolute right-0 top-0 bottom-0 w-full max-w-lg bg-obsidian border-l border-white/15 flex flex-col justify-between p-5 sm:p-6 overflow-y-auto shadow-2xl">
       <div class="space-y-5">
         <div class="flex items-center justify-between border-b border-white/10 pb-4">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-pureWhite animate-pulse"></span>
             <h2 class="font-display font-semibold text-base text-pureWhite">Visual Stage &amp; Queue</h2>
           </div>
-          <button onclick="app.closePreviewDrawer()" class="p-2 rounded-lg text-silverGray hover:text-voidBlack hover:bg-pureWhite transition" aria-label="Close preview">
+          <button onclick="app.closePreviewDrawer()"
+            class="p-2 rounded-lg text-silverGray hover:text-voidBlack hover:bg-pureWhite transition"
+            aria-label="Close preview">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
 
         <!-- Visualizer Stage -->
-        <div class="relative rounded-2xl overflow-hidden border border-white/15 bg-voidBlack aspect-video flex flex-col justify-between p-4 group">
-          <img id="drawer-cover" src="" alt="Track visual" class="absolute inset-0 w-full h-full object-cover color-cover opacity-55" />
+        <div
+          class="relative rounded-2xl overflow-hidden border border-white/15 bg-voidBlack aspect-video flex flex-col justify-between p-4 group">
+          <img id="drawer-cover" src="" alt="Track visual"
+            class="absolute inset-0 w-full h-full object-cover color-cover opacity-55" />
           <div class="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-transparent"></div>
           <canvas id="visualizer-canvas" class="relative z-10 w-full h-24 my-auto"></canvas>
           <div class="relative z-10 flex items-end justify-between gap-3">
             <div class="min-w-0">
-              <span id="drawer-lang-badge" class="inline-block px-2 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-bold uppercase tracking-wider mb-1">ENGLISH</span>
+              <span id="drawer-lang-badge"
+                class="inline-block px-2 py-0.5 rounded bg-pureWhite text-voidBlack text-[10px] font-bold uppercase tracking-wider mb-1">ENGLISH</span>
               <h3 id="drawer-title" class="font-display font-bold text-lg text-pureWhite truncate">Midnight Horizon</h3>
               <p id="drawer-artist" class="text-xs text-silverGray truncate">Klangwerk</p>
             </div>
-            <button onclick="app.togglePlay()" class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
+            <button onclick="app.togglePlay()"
+              class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0">
               <i id="drawer-play-icon" data-lucide="play" class="w-4 h-4 fill-current"></i>
             </button>
           </div>
@@ -692,7 +751,8 @@
             <span id="drawer-bpm" class="text-xs font-mono text-silverGray">120 BPM</span>
           </div>
           <p id="drawer-lyrics" class="text-xs text-silverGray leading-relaxed">
-            Pure spatial audio synthesis. Click "Open Full Player" in the bottom bar to view synced lyrics and full-screen controls.
+            Pure spatial audio synthesis. Click "Open Full Player" in the bottom bar to view synced lyrics and
+            full-screen controls.
           </p>
         </div>
 
@@ -708,7 +768,8 @@
 
       <div class="pt-4 border-t border-white/10 mt-4 flex items-center justify-between text-xs text-silverGray">
         <span>Orbintone Lossless Engine</span>
-        <button onclick="app.closePreviewDrawer(); app.navigate('player');" class="text-pureWhite hover:underline underline-offset-4 font-medium">Open Full Player &rarr;</button>
+        <button onclick="app.closePreviewDrawer(); app.navigate('player');"
+          class="text-pureWhite hover:underline underline-offset-4 font-medium">Open Full Player &rarr;</button>
       </div>
     </div>
   </div>
@@ -716,13 +777,15 @@
   <!-- CREATE LISTENING ROOM MODAL -->
   <div id="create-room-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
     <div onclick="app.closeCreateRoomModal()" class="absolute inset-0 bg-black/85 backdrop-blur-sm"></div>
-    <div class="relative z-10 w-full max-w-md bg-charcoalCard border border-white/20 rounded-2xl p-6 space-y-5 shadow-2xl">
+    <div
+      class="relative z-10 w-full max-w-md bg-charcoalCard border border-white/20 rounded-2xl p-6 space-y-5 shadow-2xl">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="font-display font-bold text-lg text-pureWhite">Create Listening Room</h2>
           <p class="text-xs text-silverGray">Listen in sync with friends in a live room.</p>
         </div>
-        <button onclick="app.closeCreateRoomModal()" class="p-1.5 rounded-lg text-silverGray hover:bg-pureWhite hover:text-voidBlack transition">
+        <button onclick="app.closeCreateRoomModal()"
+          class="p-1.5 rounded-lg text-silverGray hover:bg-pureWhite hover:text-voidBlack transition">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
@@ -730,12 +793,14 @@
       <form onsubmit="app.submitCreateRoom(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-pureWhite mb-1.5">Room Name</label>
-          <input id="new-room-name" type="text" required placeholder="e.g., Tokyo Phonk Drift Session" class="w-full px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite" />
+          <input id="new-room-name" type="text" required placeholder="e.g., Tokyo Phonk Drift Session"
+            class="w-full px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-pureWhite mb-1.5">Language</label>
-            <select id="new-room-lang" class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite">
+            <select id="new-room-lang"
+              class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite">
               <option value="English">English</option>
               <option value="Korean">Korean</option>
               <option value="Hindi">Hindi</option>
@@ -745,11 +810,13 @@
           </div>
           <div>
             <label class="block text-xs font-medium text-pureWhite mb-1.5">Starting Track</label>
-            <select id="new-room-track" class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite"></select>
+            <select id="new-room-track"
+              class="w-full px-3 py-2 rounded-xl bg-voidBlack border border-white/15 text-sm text-pureWhite focus:outline-none focus:border-pureWhite"></select>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="button" onclick="app.closeCreateRoomModal()" class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
+          <button type="button" onclick="app.closeCreateRoomModal()"
+            class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-medium">Cancel</button>
           <button type="submit" class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold">Launch Room</button>
         </div>
       </form>
@@ -760,16 +827,22 @@
   <footer class="mono-player fixed bottom-0 left-0 right-0 z-40">
     <!-- Interactive Seek Scrubber -->
     <div class="w-full h-1.5 bg-white/15 cursor-pointer group relative" onclick="app.seekFromBar(event)">
-      <div id="player-progress-fill" class="h-full bg-orbitAccent transition-all duration-150 relative" style="width: 0%">
-        <span class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-orbitAccentLight opacity-0 group-hover:opacity-100 transition shadow-[0_0_10px_#6366F1]"></span>
+      <div id="player-progress-fill" class="h-full bg-orbitAccent transition-all duration-150 relative"
+        style="width: 0%">
+        <span
+          class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-orbitAccentLight opacity-0 group-hover:opacity-100 transition shadow-[0_0_10px_#6366F1]"></span>
       </div>
     </div>
 
     <div class="w-full px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
       <!-- Track Info (Clicking opens Full Player) -->
       <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
-        <div onclick="app.navigate('player')" class="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-white/15 cursor-pointer group bg-charcoalCard" title="Open Full Player">
-          <img id="player-cover" src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80" alt="Current cover" class="w-full h-full object-cover color-cover" />
+        <div onclick="app.navigate('player')"
+          class="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 border border-white/15 cursor-pointer group bg-charcoalCard"
+          title="Open Full Player">
+          <img id="player-cover"
+            src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=400&q=80"
+            alt="Current cover" class="w-full h-full object-cover color-cover" />
           <div id="player-eq" class="hidden absolute inset-0 bg-black/55 flex items-end justify-center gap-0.5 p-2.5">
             <span class="eq-bar w-1 h-4 bg-orbitAccentLight rounded-full" style="animation-delay: 0s"></span>
             <span class="eq-bar w-1 h-6 bg-orbitAccentLight rounded-full" style="animation-delay: 0.2s"></span>
@@ -779,12 +852,17 @@
         </div>
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-2">
-            <button id="player-title" onclick="app.navigate('player')" class="font-display font-semibold text-sm text-pureWhite truncate hover:underline underline-offset-4 text-left">Midnight Horizon</button>
-            <span id="player-offline-pill" class="hidden px-1.5 py-0.5 rounded bg-orbitAccent text-white text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>
+            <button id="player-title" onclick="app.navigate('player')"
+              class="font-display font-semibold text-sm text-pureWhite truncate hover:underline underline-offset-4 text-left">Midnight
+              Horizon</button>
+            <span id="player-offline-pill"
+              class="hidden px-1.5 py-0.5 rounded bg-orbitAccent text-white text-[9px] font-bold uppercase tracking-wider">OFFLINE</span>
           </div>
           <p id="player-artist" class="text-xs text-silverGray truncate">Klangwerk</p>
         </div>
-        <button id="player-like-btn" onclick="app.toggleLikeCurrent()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Like song">
+        <button id="player-like-btn" onclick="app.toggleLikeCurrent()"
+          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+          aria-label="Like song">
           <i data-lucide="heart" class="w-4 h-4"></i>
         </button>
       </div>
@@ -792,21 +870,31 @@
       <!-- Center Playback Controls -->
       <div class="flex flex-col items-center gap-1">
         <div class="flex items-center gap-2 sm:gap-3.5">
-          <button id="shuffle-btn" onclick="app.toggleShuffle()" class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Shuffle" title="Shuffle">
+          <button id="shuffle-btn" onclick="app.toggleShuffle()"
+            class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+            aria-label="Shuffle" title="Shuffle">
             <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>
           </button>
-          <button onclick="app.prevTrack()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Previous track" title="Previous">
+          <button onclick="app.prevTrack()"
+            class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+            aria-label="Previous track" title="Previous">
             <i data-lucide="skip-back" class="w-4 h-4"></i>
           </button>
-          <button id="main-play-btn" onclick="app.togglePlay()" class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center" aria-label="Play or pause">
+          <button id="main-play-btn" onclick="app.togglePlay()"
+            class="btn-mono-primary w-10 h-10 rounded-full flex items-center justify-center" aria-label="Play or pause">
             <i id="main-play-icon" data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
           </button>
-          <button onclick="app.nextTrack()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Next track" title="Next">
+          <button onclick="app.nextTrack()"
+            class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+            aria-label="Next track" title="Next">
             <i data-lucide="skip-forward" class="w-4 h-4"></i>
           </button>
-          <button id="repeat-btn" onclick="app.cycleRepeatMode()" class="hidden sm:flex relative p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" aria-label="Repeat mode" title="Repeat: Off">
+          <button id="repeat-btn" onclick="app.cycleRepeatMode()"
+            class="hidden sm:flex relative p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+            aria-label="Repeat mode" title="Repeat: Off">
             <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
-            <span id="repeat-one-badge" class="hidden absolute top-1 right-1 text-[8px] font-bold bg-pureWhite text-voidBlack rounded-full w-3 h-3 flex items-center justify-center">1</span>
+            <span id="repeat-one-badge"
+              class="hidden absolute top-1 right-1 text-[8px] font-bold bg-pureWhite text-voidBlack rounded-full w-3 h-3 flex items-center justify-center">1</span>
           </button>
         </div>
         <div class="hidden sm:flex items-center gap-2 text-[11px] font-mono text-silverGray">
@@ -821,20 +909,27 @@
         <!-- Live Mini Spectrum Canvas -->
         <canvas id="mini-visualizer" class="hidden lg:block w-16 h-6 opacity-85" aria-hidden="true"></canvas>
 
-        <button id="player-offline-btn" onclick="app.toggleOfflineCurrent()" class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Save to Offline Vault" aria-label="Save offline">
+        <button id="player-offline-btn" onclick="app.toggleOfflineCurrent()"
+          class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+          title="Save to Offline Vault" aria-label="Save offline">
           <i data-lucide="download" class="w-4 h-4"></i>
         </button>
-        <button onclick="app.navigate('player')" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Full Player & Synced Lyrics" aria-label="Full Player">
+        <button onclick="app.navigate('player')"
+          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+          title="Full Player & Synced Lyrics" aria-label="Full Player">
           <i data-lucide="mic-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="app.openPreviewDrawer()" class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition" title="Queue & Visual Stage" aria-label="Open Queue">
+        <button onclick="app.openPreviewDrawer()"
+          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+          title="Queue & Visual Stage" aria-label="Open Queue">
           <i data-lucide="list-music" class="w-4 h-4"></i>
         </button>
         <div class="hidden md:flex items-center gap-1.5 pl-1">
           <button onclick="app.toggleMute()" class="text-silverGray hover:text-pureWhite transition" aria-label="Mute">
             <i id="volume-icon" data-lucide="volume-2" class="w-4 h-4"></i>
           </button>
-          <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.75" oninput="app.setVolume(this.value)" class="w-20" aria-label="Volume" />
+          <input id="volume-slider" type="range" min="0" max="1" step="0.02" value="0.75"
+            oninput="app.setVolume(this.value)" class="w-20" aria-label="Volume" />
         </div>
       </div>
     </div>
@@ -1553,6 +1648,8 @@
       selectedArtistId: 'art-1',
       selectedAlbumId: 'alb-1',
       libraryTab: 'offline',
+      allTracksPage: 1,
+      allTracksPerPage: 25,
       searchQuery: '',
       currentTrackId: 'trk-1',
       isPlaying: false,
@@ -2153,6 +2250,12 @@
         this.renderCurrentView(false);
       },
 
+      setAllTracksPage(page) {
+        this.allTracksPage = Math.max(1, page);
+        this.renderCurrentView(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
       handleEcosystemAction(actionType) {
         if (actionType === 'player') {
           this.navigate('player');
@@ -2629,6 +2732,8 @@
           html = this.renderRoomsView();
         } else if (this.currentView === 'library') {
           html = this.renderLibraryView();
+        } else if (this.currentView === 'all-tracks') {
+          html = this.renderAllTracksView();
         } else if (this.currentView === 'artist-detail') {
           html = this.renderArtistDetailView();
         } else if (this.currentView === 'album-detail') {
@@ -2852,20 +2957,19 @@
           <section class="reveal-item space-y-4">
             <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Language filters">
               ${CATALOG.languages.map((lang) => {
-                const active = this.selectedLanguage === lang;
-                return `
+          const active = this.selectedLanguage === lang;
+          return `
                   <button
                     onclick="app.setLanguage('${lang}')"
-                    class="pill-filter px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${
-                      active
-                        ? 'bg-orbitAccent text-white border-orbitAccent shadow-[0_0_16px_rgba(99,102,241,0.35)]'
-                        : 'bg-charcoalCard text-silverGray'
-                    }"
+                    class="pill-filter px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap ${active
+              ? 'bg-orbitAccent text-white border-orbitAccent shadow-[0_0_16px_rgba(99,102,241,0.35)]'
+              : 'bg-charcoalCard text-silverGray'
+            }"
                   >
                     ${lang}
                   </button>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
           </section>
 
@@ -2885,16 +2989,15 @@
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3">
               ${CATALOG.categories.map((cat) => {
-                const active = this.selectedCategory === cat.id;
-                const trackCount = cat.id === 'All'
-                  ? CATALOG.tracks.length
-                  : CATALOG.tracks.filter((t) => t.category === cat.id).length;
-                return `
+          const active = this.selectedCategory === cat.id;
+          const trackCount = cat.id === 'All'
+            ? CATALOG.tracks.length
+            : CATALOG.tracks.filter((t) => t.category === cat.id).length;
+          return `
                   <button
                     onclick="app.setCategory('${cat.id}')"
-                    class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-3 h-24 flex flex-col justify-between transition ${
-                      active ? 'ring-2 ring-pureWhite border-pureWhite' : ''
-                    }"
+                    class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-3 h-24 flex flex-col justify-between transition ${active ? 'ring-2 ring-pureWhite border-pureWhite' : ''
+            }"
                   >
                     <img src="${cat.cover}" alt="${cat.name}" class="absolute inset-0 w-full h-full object-cover color-cover opacity-55 group-hover:opacity-75" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/20"></div>
@@ -2908,7 +3011,7 @@
                     </div>
                   </button>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
           </section>
 
@@ -3048,7 +3151,16 @@
             ${suggestions.length ? `
               <div class="mono-card rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
                 ${suggestions.map((track, i) => this.renderTrackRow(track, i + 1)).join('')}
+                ${suggestions.slice(0, 12).map((track, i) => this.renderTrackRow(track, i + 1)).join('')}
               </div>
+              ${suggestions.length > 12 ? `
+                <div class="flex justify-center pt-2">
+                  <button onclick="app.allTracksPage = 1; app.navigate('all-tracks')" class="btn-mono-outline px-6 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2">
+                    <span>See All ${suggestions.length} Tracks</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              ` : ''}
             ` : `
               <div class="mono-card rounded-2xl p-8 text-center space-y-2">
                 <p class="text-sm font-medium text-pureWhite">No tracks match both "${this.selectedCategory}" and "${this.selectedLanguage}".</p>
@@ -3069,8 +3181,8 @@
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 ${newReleases.map((track) => {
-                  const isCurrent = track.id === this.currentTrackId;
-                  return `
+          const isCurrent = track.id === this.currentTrackId;
+          return `
                     <div onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer group flex items-center gap-3.5 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
                       <div class="relative w-16 h-16 rounded-xl overflow-hidden flex-shrink-0 bg-elevatedCharcoal border border-white/10">
                         <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
@@ -3091,7 +3203,7 @@
                       </button>
                     </div>
                   `;
-                }).join('')}
+        }).join('')}
               </div>
             </section>
           ` : ''}
@@ -3122,8 +3234,8 @@
 
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
               ${genres.map((g) => {
-                const active = this.selectedGenre === g.id;
-                return `
+          const active = this.selectedGenre === g.id;
+          return `
                   <button onclick="app.setGenreFilter('${g.id}')" class="mono-card hover-card group relative rounded-2xl overflow-hidden text-left p-4 h-28 flex flex-col justify-end transition ${active ? 'ring-2 ring-pureWhite border-pureWhite' : ''}">
                     <img src="${g.cover}" alt="${g.label}" class="absolute inset-0 w-full h-full object-cover color-cover opacity-50 group-hover:opacity-70" />
                     <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
@@ -3133,13 +3245,13 @@
                     </div>
                   </button>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
               ${tracks.map((track) => {
-                const isCurrent = track.id === this.currentTrackId;
-                return `
+          const isCurrent = track.id === this.currentTrackId;
+          return `
                   <article onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-3 cursor-pointer group flex flex-col justify-between gap-2.5 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
                     <div class="relative aspect-square rounded-xl overflow-hidden bg-elevatedCharcoal border border-white/10">
                       <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
@@ -3159,7 +3271,7 @@
                     </div>
                   </article>
                 `;
-              }).join('')}
+        }).join('')}
             </div>
           </section>
         `;
@@ -3274,20 +3386,19 @@
                   </div>
                   <div class="space-y-3 max-h-64 overflow-y-auto pr-2">
                     ${lines.map((line, idx) => {
-                      const isActive = idx === activeIdx;
-                      return `
+          const isActive = idx === activeIdx;
+          return `
                         <p
                           data-lyric-idx="${idx}"
                           onclick="app.seekToSeconds(${line.time})"
-                          class="cursor-pointer text-sm sm:text-base py-1 px-2.5 rounded-lg transition-all duration-200 hover:bg-white/5 hover:text-pureWhite ${
-                            isActive ? 'text-pureWhite font-bold bg-white/10 border-l-2 border-orbitAccent' : 'text-silverGray/65 border-l-2 border-transparent'
-                          }"
+                          class="cursor-pointer text-sm sm:text-base py-1 px-2.5 rounded-lg transition-all duration-200 hover:bg-white/5 hover:text-pureWhite ${isActive ? 'text-pureWhite font-bold bg-white/10 border-l-2 border-orbitAccent' : 'text-silverGray/65 border-l-2 border-transparent'
+            }"
                         >
                           <span class="text-[11px] font-mono mr-2.5 opacity-60">${this.formatTime(line.time)}</span>
                           ${line.text}
                         </p>
                       `;
-                    }).join('')}
+        }).join('')}
                   </div>
                 </div>
 
@@ -3329,9 +3440,9 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
               <div class="lg:col-span-2 space-y-3">
                 ${this.rooms.map((room) => {
-                  const t = this.getTrack(room.trackId);
-                  const isSelected = room.id === activeRoom.id;
-                  return `
+          const t = this.getTrack(room.trackId);
+          const isSelected = room.id === activeRoom.id;
+          return `
                     <div onclick="app.joinRoom('${room.id}')" class="mono-card hover-card rounded-2xl p-4 cursor-pointer flex items-center justify-between gap-4 ${isSelected ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
                       <div class="flex items-center gap-3.5 min-w-0">
                         <img src="${t.cover}" alt="${t.title}" class="w-14 h-14 rounded-xl object-cover color-cover flex-shrink-0 border border-white/10" />
@@ -3356,7 +3467,7 @@
                       </div>
                     </div>
                   `;
-                }).join('')}
+        }).join('')}
               </div>
 
               <div class="mono-card rounded-2xl p-5 flex flex-col justify-between h-[420px]">
@@ -3430,6 +3541,67 @@
                 </div>
               `}
             </div>
+          </section>
+        `;
+      },
+
+      /**
+       * VIEW 6: INSTANT SEARCH RESULTS (TRACKS, ARTISTS & ALBUMS)
+       */
+      /**
+       * VIEW 5B: ALL MUSIC (PAGINATED 500-TRACK CATALOG)
+       */
+      renderAllTracksView() {
+        const filtered = CATALOG.tracks.filter((t) => {
+          const langMatch = this.selectedLanguage === 'All' || t.language === this.selectedLanguage;
+          const catMatch = this.selectedCategory === 'All' || t.category === this.selectedCategory;
+          return langMatch && catMatch;
+        });
+
+        const totalPages = Math.max(1, Math.ceil(filtered.length / this.allTracksPerPage));
+        if (this.allTracksPage > totalPages) this.allTracksPage = totalPages;
+        const startIdx = (this.allTracksPage - 1) * this.allTracksPerPage;
+        const pageTracks = filtered.slice(startIdx, startIdx + this.allTracksPerPage);
+
+        return `
+          <section class="reveal-item space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <button onclick="app.navigate('home')" class="btn-mono-outline px-3.5 py-1.5 rounded-xl text-xs font-medium inline-flex items-center gap-1.5">
+                  <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                  <span>Back</span>
+                </button>
+                <div>
+                  <h1 class="font-display text-2xl sm:text-3xl font-bold text-pureWhite">All Music</h1>
+                  <p class="text-xs text-silverGray mt-0.5">Showing ${startIdx + 1}–${Math.min(startIdx + this.allTracksPerPage, filtered.length)} of ${filtered.length} tracks</p>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-silverGray">PAGE ${this.allTracksPage} / ${totalPages}</span>
+            </div>
+
+            <div class="mono-card rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
+              ${pageTracks.map((track, i) => this.renderTrackRow(track, startIdx + i + 1)).join('')}
+            </div>
+
+            ${totalPages > 1 ? `
+              <div class="flex items-center justify-between gap-3 pt-2">
+                <button
+                  onclick="app.setAllTracksPage(${this.allTracksPage - 1})"
+                  ${this.allTracksPage <= 1 ? 'disabled' : ''}
+                  class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  &larr; Previous
+                </button>
+                <span class="text-xs font-mono text-silverGray">Page ${this.allTracksPage} of ${totalPages}</span>
+                <button
+                  onclick="app.setAllTracksPage(${this.allTracksPage + 1})"
+                  ${this.allTracksPage >= totalPages ? 'disabled' : ''}
+                  class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold disabled:opacity-35 disabled:pointer-events-none"
+                >
+                  Next &rarr;
+                </button>
+              </div>
+            ` : ''}
           </section>
         `;
       },
@@ -3988,4 +4160,5 @@
     });
   </script>
 </body>
+
 </html>
