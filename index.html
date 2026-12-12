@@ -1689,6 +1689,7 @@
         this.populateRoomTrackSelect();
         this.loadTrack(this.currentTrackId, false);
         this.renderCurrentView(false);
+        window.scrollTo(0, 0);
         this.startVisualizerLoop();
         this.loadFirebaseTracks();
         if (window.lucide) lucide.createIcons();
@@ -1710,6 +1711,7 @@
             }
             this.populateRoomTrackSelect();
             this.renderCurrentView(false);
+            if (this.currentView === 'home') window.scrollTo(0, 0);
           }
         } catch (err) {
           console.warn('Firebase RTDB fetch failed, using built-in catalog:', err);
@@ -3180,7 +3182,7 @@
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                ${newReleases.map((track) => {
+                ${newReleases.slice(0, 6).map((track) => {
           const isCurrent = track.id === this.currentTrackId;
           return `
                     <div onclick="app.loadTrack('${track.id}', true)" class="mono-card hover-card rounded-2xl p-3.5 cursor-pointer group flex items-center gap-3.5 ${isCurrent ? 'border-pureWhite bg-elevatedCharcoal' : ''}">
