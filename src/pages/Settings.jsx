@@ -43,7 +43,9 @@ const Settings = () => {
     try {
       await signInWithPopup(auth, googleProvider);
     } catch (error) {
-      setAuthError(error.message.replace('Firebase: ', ''));
+      if (error.code !== 'auth/popup-closed-by-user') {
+        setAuthError(error.message.replace('Firebase: ', ''));
+      }
     } finally {
       setAuthLoading(false);
     }
@@ -126,11 +128,16 @@ const Settings = () => {
                     
                     <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 mb-8">
                       <div className="w-20 h-20 shrink-0 rounded-full overflow-hidden border-2 border-space-glow/50 shadow-[0_0_20px_rgba(0,240,255,0.2)] bg-black flex items-center justify-center">
-                        <User className="w-8 h-8 text-white/50" />
+                        {user.photoURL ? (
+                          <img src={user.photoURL} alt={user.displayName || 'Profile'} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+                        ) : (
+                          <User className="w-8 h-8 text-white/50" />
+                        )}
                       </div>
                       <div>
-                        <p className="text-lg font-medium text-white">{user.email}</p>
-                        <p className="text-xs text-space-glow mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> Account Verified</p>
+                        {user.displayName && <p className="text-lg font-semibold text-white">{user.displayName}</p>}
+                        <p className={`${user.displayName ? 'text-sm text-white/60' : 'text-lg font-medium text-white'}`}>{user.email}</p>
+                        <p className="text-xs text-space-glow mt-1 flex items-center gap-1"><Check className="w-3 h-3" /> Google Account Verified</p>
                       </div>
                     </div>
 

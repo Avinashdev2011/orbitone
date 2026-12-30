@@ -8,6 +8,8 @@ import Search from './pages/Search';
 import Library from './pages/Library';
 import LikedSongs from './pages/LikedSongs';
 import Settings from './pages/Settings';
+import Login from './pages/Login';
+import Register from './pages/Register';
 import Admin from './pages/Admin';
 import TrackPage from './pages/TrackPage';
 import GenrePage from './pages/GenrePage';
@@ -68,13 +70,17 @@ function App() {
         {/* Global Top Right Auth Nav */}
         <div className="fixed top-4 md:top-8 right-6 md:right-10 z-50 flex items-center gap-4">
           {user ? (
-            <Link to="/settings" className="w-10 h-10 rounded-full bg-[#1a1a24]/90 backdrop-blur-xl border-t border-l border-white/20 border-b border-r border-black/80 flex items-center justify-center hover:bg-space-glow/20 hover:border-space-glow transition-all group shadow-[0_15px_30px_rgba(0,0,0,0.8),inset_0_2px_4px_rgba(255,255,255,0.2)] active:scale-90 active:translate-y-1">
-              <User className="w-5 h-5 text-white/60 group-hover:text-space-glow transition-colors drop-shadow-md" />
+            <Link to="/settings" title={user.displayName || user.email || 'Account'} className="w-10 h-10 rounded-full overflow-hidden bg-[#1a1a24]/90 backdrop-blur-xl border-t border-l border-white/20 border-b border-r border-black/80 flex items-center justify-center hover:bg-space-glow/20 hover:border-space-glow transition-all group shadow-[0_15px_30px_rgba(0,0,0,0.8),inset_0_2px_4px_rgba(255,255,255,0.2)] active:scale-90 active:translate-y-1">
+              {user.photoURL ? (
+                <img src={user.photoURL} alt={user.displayName || 'Profile'} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
+              ) : (
+                <User className="w-5 h-5 text-white/60 group-hover:text-space-glow transition-colors drop-shadow-md" />
+              )}
             </Link>
           ) : (
-            <div className="flex items-center gap-4 bg-[#1a1a24]/90 backdrop-blur-xl border-t border-l border-white/20 border-b border-r border-black/80 rounded-full px-2 py-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.9),inset_0_2px_4px_rgba(255,255,255,0.2)]">
-              <button onClick={() => openAuth('login')} className="text-white/60 hover:text-white px-3 text-sm font-medium transition-colors hidden sm:block drop-shadow-sm active:scale-95 active:translate-y-0.5">Log In</button>
-              <button onClick={() => openAuth('signup')} className="bg-gradient-to-b from-white to-gray-300 text-black px-5 py-2 rounded-full text-sm font-bold hover:scale-105 active:scale-95 active:translate-y-1 transition-all shadow-[0_10px_20px_rgba(0,0,0,0.5),inset_0_2px_4px_rgba(255,255,255,0.8)] border border-white/40 drop-shadow-md">Sign Up</button>
+            <div className="flex items-center gap-2 sm:gap-4 bg-[#1a1a24]/90 backdrop-blur-xl border-t border-l border-white/20 border-b border-r border-black/80 rounded-full px-2 py-1.5 shadow-[0_20px_40px_rgba(0,0,0,0.9),inset_0_2px_4px_rgba(255,255,255,0.2)]">
+              <Link to="/login" className="text-white/70 hover:text-white px-3 py-1 text-sm font-medium transition-colors drop-shadow-sm active:scale-95 active:translate-y-0.5">Log In</Link>
+              <Link to="/register" className="bg-gradient-to-b from-white to-gray-300 text-black px-5 py-2 rounded-full text-sm font-bold hover:scale-105 active:scale-95 active:translate-y-1 transition-all shadow-[0_10px_20px_rgba(0,0,0,0.5),inset_0_2px_4px_rgba(255,255,255,0.8)] border border-white/40 drop-shadow-md">Register</Link>
             </div>
           )}
         </div>
@@ -98,6 +104,9 @@ function App() {
             <Route path="/terms" element={<Terms />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            <Route path="/signup" element={<Register />} />
             <Route path="/admin" element={<Admin />} />
           </Routes>
         </div>

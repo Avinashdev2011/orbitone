@@ -526,83 +526,126 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="mono-nav sticky top-0 z-40">
-    <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+    <div class="w-full px-3 sm:px-6 lg:px-8 min-h-16 py-2 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-2.5 sm:gap-3">
       <!-- Orbintone Brand Identity -->
       <button onclick="app.navigate('home')"
-        class="brand-logo flex items-center gap-2.5 text-left group focus:outline-none">
+        class="brand-logo flex items-center gap-2 text-left group focus:outline-none shrink-0">
         <div
-          class="w-9 h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-orbitAccent text-white flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-[0_0_20px_rgba(99,102,241,0.45)]">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="4" fill="currentColor" />
             <ellipse class="orbit-ring" cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)" />
           </svg>
         </div>
         <div>
-          <span class="font-display font-bold text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
-          <span class="text-[10px] font-medium text-orbitAccentLight tracking-widest uppercase">Spatial Audio</span>
+          <span class="font-display font-bold text-base sm:text-lg tracking-tight text-pureWhite block leading-none">Orbintone</span>
+          <span class="text-[9px] sm:text-[10px] font-medium text-orbitAccentLight tracking-widest uppercase">Spatial Audio</span>
         </div>
       </button>
 
       <!-- Primary Desktop Nav -->
-      <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-0.5 lg:gap-1">
         <button data-nav="home" onclick="app.navigate('home')"
-          class="nav-link active px-3.5 py-2 rounded-lg text-sm font-medium text-pureWhite">
+          class="nav-link active px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-pureWhite">
           Home
         </button>
         <button data-nav="explore" onclick="app.navigate('explore')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+          class="nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-silverGray hover:text-pureWhite">
           Explore
         </button>
+        <button data-nav="live" onclick="app.navigate('live')"
+          class="nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-silverGray hover:text-pureWhite inline-flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+          Live
+        </button>
         <button data-nav="player" onclick="app.navigate('player')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+          class="nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-silverGray hover:text-pureWhite">
           Player
         </button>
         <button data-nav="rooms" onclick="app.navigate('rooms')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+          class="nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-silverGray hover:text-pureWhite">
           Rooms
         </button>
         <button data-nav="library" onclick="app.navigate('library')"
-          class="nav-link px-3.5 py-2 rounded-lg text-sm font-medium text-silverGray hover:text-pureWhite">
+          class="nav-link px-2.5 lg:px-3 py-2 rounded-lg text-xs lg:text-sm font-medium text-silverGray hover:text-pureWhite">
           Library
         </button>
       </nav>
 
-      <!-- Search & Quick Action -->
-      <div class="flex items-center gap-2.5 flex-1 md:flex-initial max-w-xs sm:max-w-sm">
-        <div class="relative flex-1">
-          <i data-lucide="search"
-            class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input id="global-search-input" type="search" placeholder="Songs, artists, albums..."
-            oninput="app.handleSearch(this.value)"
-            class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-pureWhite focus:bg-elevatedCharcoal transition" />
-          <button id="clear-search-btn" onclick="app.clearSearch()"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite"
-            aria-label="Clear search">
-            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+      <!-- Search Bar (full-width row 2 on mobile, inline on md+) -->
+      <div class="relative order-3 w-full md:order-none md:w-48 lg:w-64 xl:w-72">
+        <svg class="w-4 h-4 text-silverGray absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input id="global-search-input" type="text" autocomplete="off" placeholder="Songs, artists, albums..."
+          oninput="app.handleSearch(this.value)"
+          onkeydown="if (event.key === 'Escape') app.clearSearch();"
+          class="w-full pl-9 pr-8 py-1.5 rounded-xl bg-charcoalCard border border-white/15 text-xs sm:text-sm text-pureWhite placeholder-mutedGray focus:outline-none focus:border-orbitAccentLight focus:bg-elevatedCharcoal transition" />
+        <button id="clear-search-btn" type="button" onclick="app.clearSearch()"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-silverGray hover:text-pureWhite p-0.5 rounded"
+          aria-label="Clear search">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Quick Actions & Auth -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="app.openCreateRoomModal()" title="Create Room"
+          class="btn-mono-primary px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap shrink-0">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span class="hidden xl:inline">Create Room</span>
+        </button>
+
+        <!-- Auth Buttons (Guest) -->
+        <div id="auth-nav-guest" class="flex items-center gap-1.5 shrink-0">
+          <button data-nav="login" onclick="app.navigate('login')"
+            class="btn-mono-outline px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+            Log In
+          </button>
+          <button data-nav="register" onclick="app.navigate('register')"
+            class="btn-mono-primary px-2.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+            Register
           </button>
         </div>
 
-        <button onclick="app.openCreateRoomModal()"
-          class="btn-mono-primary px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">Create Room</span>
-        </button>
+        <!-- Auth User Pill (Signed In) -->
+        <div id="auth-nav-user" class="hidden items-center gap-1.5 shrink-0">
+          <button data-nav="dashboard" onclick="app.navigate('dashboard')"
+            class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-2.5 py-1 rounded-xl bg-charcoalCard border border-white/15 hover:border-orbitAccentLight transition">
+            <img id="auth-user-avatar" src="" alt="" class="hidden w-5 h-5 rounded-full object-cover" referrerpolicy="no-referrer" />
+            <span id="auth-user-name" class="text-xs font-medium text-pureWhite max-w-[80px] truncate hidden sm:inline">Dashboard</span>
+          </button>
+          <button onclick="app.signOutGoogle()"
+            class="btn-mono-outline px-2 sm:px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+            Sign Out
+          </button>
+        </div>
       </div>
     </div>
 
     <!-- Mobile Navigation Strip -->
     <div
-      class="md:hidden border-t border-white/10 px-4 py-1.5 flex items-center justify-around bg-voidBlack/95 overflow-x-auto">
+      class="md:hidden border-t border-white/10 px-2 py-1.5 flex items-center justify-between gap-1 bg-voidBlack/95 overflow-x-auto">
       <button data-nav-mobile="home" onclick="app.navigate('home')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-pureWhite bg-orbitAccent/20">Home</button>
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-pureWhite bg-orbitAccent/20 whitespace-nowrap">Home</button>
       <button data-nav-mobile="explore" onclick="app.navigate('explore')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Explore</button>
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray whitespace-nowrap">Explore</button>
+      <button data-nav-mobile="live" onclick="app.navigate('live')"
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray inline-flex items-center gap-1 whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span>Live
+      </button>
       <button data-nav-mobile="player" onclick="app.navigate('player')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Player</button>
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray whitespace-nowrap">Player</button>
       <button data-nav-mobile="rooms" onclick="app.navigate('rooms')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Rooms</button>
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray whitespace-nowrap">Rooms</button>
       <button data-nav-mobile="library" onclick="app.navigate('library')"
-        class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-silverGray">Library</button>
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray whitespace-nowrap">Library</button>
+      <button data-nav-mobile="dashboard" onclick="app.navigate('dashboard')"
+        class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-silverGray whitespace-nowrap">Dashboard</button>
     </div>
   </header>
 
@@ -637,20 +680,34 @@
             Phonk, collaborative listening rooms, and local offline vault caching.
           </p>
           <div class="flex items-center gap-2 pt-1">
-            <button onclick="app.navigate('about')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+            <button onclick="app.navigate('about')" title="Global Network"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
               aria-label="Global Network">
-              <i data-lucide="globe" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                <path d="M2 12h20"></path>
+              </svg>
             </button>
-            <button onclick="app.navigate('rooms')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
-              aria-label="Live Radio Rooms">
-              <i data-lucide="radio" class="w-4 h-4"></i>
+            <button onclick="app.navigate('live')" title="Live Spatial Radio"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+              aria-label="Live Spatial Radio">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"></path>
+                <path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"></path>
+                <path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"></path>
+              </svg>
             </button>
-            <button onclick="app.navigate('faq')"
-              class="p-2 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
+            <button onclick="app.navigate('faq')" title="Help & Support"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-charcoalCard border border-white/10 text-silverGray hover:text-white hover:bg-orbitAccent transition"
               aria-label="Support">
-              <i data-lucide="help-circle" class="w-4 h-4"></i>
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <path d="M12 17h.01"></path>
+              </svg>
             </button>
           </div>
         </div>
@@ -839,16 +896,17 @@
 
   <!-- PERSISTENT BOTTOM MUSIC PLAYER BAR -->
   <footer class="mono-player fixed bottom-0 left-0 right-0 z-40">
-    <!-- Interactive Seek Scrubber -->
-    <div class="w-full h-1.5 bg-white/15 cursor-pointer group relative" onclick="app.seekFromBar(event)">
-      <div id="player-progress-fill" class="h-full bg-orbitAccent transition-all duration-150 relative"
+    <!-- Interactive Seek Scrubber (Click or Drag) -->
+    <div id="player-seek-bar" class="w-full h-2.5 bg-white/15 cursor-pointer group relative touch-none select-none"
+      onpointerdown="app.startSeekDrag(event)">
+      <div id="player-progress-fill" class="h-full bg-orbitAccent transition-[width] duration-75 relative pointer-events-none"
         style="width: 0%">
         <span
-          class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 rounded-full bg-orbitAccentLight opacity-0 group-hover:opacity-100 transition shadow-[0_0_10px_#6366F1]"></span>
+          class="absolute right-0 top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full bg-orbitAccentLight opacity-90 group-hover:scale-125 transition shadow-[0_0_10px_#6366F1]"></span>
       </div>
     </div>
 
-    <div class="w-full px-4 sm:px-6 lg:px-8 h-[74px] flex items-center justify-between gap-4">
+    <div class="w-full px-3 sm:px-6 lg:px-8 h-[70px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
       <!-- Track Info (Clicking opens Full Player) -->
       <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-initial sm:w-1/3">
         <div onclick="app.navigate('player')"
@@ -923,13 +981,23 @@
         <!-- Live Mini Spectrum Canvas -->
         <canvas id="mini-visualizer" class="hidden lg:block w-16 h-6 opacity-85" aria-hidden="true"></canvas>
 
+        <!-- 8D / 16D Spatial Audio Toggle Buttons -->
+        <div class="flex items-center gap-0.5 sm:gap-1 bg-charcoalCard border border-white/15 rounded-lg p-0.5">
+          <button id="player-8d-btn" type="button" onclick="app.setSpatialMode('8d')"
+            class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-bold tracking-wider text-silverGray hover:text-pureWhite transition"
+            title="Toggle 8D Spatial Audio">8D</button>
+          <button id="player-16d-btn" type="button" onclick="app.setSpatialMode('16d')"
+            class="px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md text-[9px] sm:text-[10px] font-bold tracking-wider text-silverGray hover:text-pureWhite transition"
+            title="Toggle 16D Ultra-Spatial Audio">16D</button>
+        </div>
+
         <button id="player-offline-btn" onclick="app.toggleOfflineCurrent()"
           class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
           title="Save to Offline Vault" aria-label="Save offline">
           <i data-lucide="download" class="w-4 h-4"></i>
         </button>
         <button onclick="app.navigate('player')"
-          class="p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
+          class="hidden sm:flex p-2 rounded-lg text-silverGray hover:text-pureWhite hover:bg-white/10 transition"
           title="Full Player & Synced Lyrics" aria-label="Full Player">
           <i data-lucide="mic-2" class="w-4 h-4"></i>
         </button>
@@ -1208,6 +1276,7 @@
           duration: 204,
           bpm: 118,
           isNew: true,
+          url: 'https://cdn.jsdelivr.net/gh/orbitonemusic/orbitone-media-1@main/music/Around-The-World-Heirol-feat-Mik.MP3',
           cover: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=85',
           synthProfile: { root: 220, scale: [0, 3, 7, 10, 14], tempo: 0.42, wave: 'sawtooth' },
           lyrics: 'City lights dissolve into the horizon line, analog echoes drifting in pure stereo space.',
@@ -1540,7 +1609,67 @@
         this.stepIndex = 0;
         this.volume = 0.75;
         this.isMuted = false;
+        this.spatialMode = 'normal'; // 'normal' | '8d' | '16d'
+        this.panner = null;
+        this.panLfo = null;
+        this.panDepth = null;
+        this.delayNode = null;
+        this.delayWet = null;
+        this.audio = document.getElementById('orbintone-audio') || new Audio();
+        if (!this.audio.id) {
+          this.audio.id = 'orbintone-audio';
+          this.audio.style.display = 'none';
+          if (document.body) document.body.appendChild(this.audio);
+        }
+        this.audio.setAttribute('playsinline', '');
+        this.audio.preload = 'auto';
+        this.mediaSource = null;
+        this.useSynthFallback = false;
         this.freqData = new Uint8Array(64);
+        this.bindAudioEvents(this.audio);
+      }
+
+      bindAudioEvents(audioEl) {
+        if (!audioEl || audioEl._bound) return;
+        audioEl._bound = true;
+        audioEl.addEventListener('loadedmetadata', () => {
+          if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const track = app.getTrack(app.currentTrackId);
+            if (track) track.duration = Math.round(audioEl.duration);
+            app.updateProgressUI();
+            if (app.currentView === 'player') app.updateFullPlayerProgress();
+          }
+        });
+        audioEl.addEventListener('durationchange', () => {
+          if (isFinite(audioEl.duration) && audioEl.duration > 0) {
+            const track = app.getTrack(app.currentTrackId);
+            if (track) track.duration = Math.round(audioEl.duration);
+            app.updateProgressUI();
+            if (app.currentView === 'player') app.updateFullPlayerProgress();
+          }
+        });
+        audioEl.addEventListener('timeupdate', () => {
+          if (!app.isPlaying || this.useSynthFallback) return;
+          const totalDur = (isFinite(audioEl.duration) && audioEl.duration > 0) ? audioEl.duration : (app.getTrack(app.currentTrackId).duration || 180);
+          app.currentTime = Math.min(audioEl.currentTime, totalDur);
+          app.updateProgressUI();
+          if (app.currentView === 'player') app.updateFullPlayerProgress();
+        });
+        audioEl.addEventListener('ended', () => {
+          if (!app.isPlaying) return;
+          if (app.repeatMode === 'one') {
+            audioEl.currentTime = 0;
+            audioEl.play().catch(() => {});
+          } else {
+            app.nextTrack(true);
+          }
+        });
+        audioEl.addEventListener('error', () => {
+          if (!app.isPlaying) return;
+          const code = audioEl.error ? audioEl.error.code : 'unknown';
+          console.warn('Audio element error code:', code, audioEl.src);
+          app.showToast('Unable to load this audio stream — skipping to next track');
+        });
       }
 
       initContext() {
@@ -1554,9 +1683,39 @@
             this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
             this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = this.isMuted ? 0 : this.volume * 0.35;
-            this.masterGain.connect(this.analyser);
+            this.masterGain.gain.value = this.isMuted ? 0 : this.volume;
+
+            if (typeof this.ctx.createStereoPanner === 'function') {
+              this.panner = this.ctx.createStereoPanner();
+              this.panLfo = this.ctx.createOscillator();
+              this.panDepth = this.ctx.createGain();
+              this.panLfo.type = 'sine';
+              this.panLfo.frequency.value = 0.22;
+              this.panDepth.gain.value = 0;
+              this.panLfo.connect(this.panDepth);
+              this.panDepth.connect(this.panner.pan);
+              this.panLfo.start();
+
+              this.delayNode = this.ctx.createDelay(1.0);
+              this.delayNode.delayTime.value = 0.18;
+              const feedback = this.ctx.createGain();
+              feedback.gain.value = 0.22;
+              this.delayWet = this.ctx.createGain();
+              this.delayWet.gain.value = 0;
+
+              this.masterGain.connect(this.panner);
+              this.panner.connect(this.analyser);
+              this.panner.connect(this.delayNode);
+              this.delayNode.connect(feedback);
+              feedback.connect(this.delayNode);
+              this.delayNode.connect(this.delayWet);
+              this.delayWet.connect(this.analyser);
+            } else {
+              this.masterGain.connect(this.analyser);
+            }
+
             this.analyser.connect(this.ctx.destination);
+            this.applySpatialMode();
           }
           if (this.ctx && this.ctx.state === 'suspended') {
             this.ctx.resume();
@@ -1566,17 +1725,77 @@
         }
       }
 
+      setSpatialMode(mode) {
+        this.spatialMode = mode || 'normal';
+        if (this.spatialMode !== 'normal') {
+          this.initContext();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          if (this.ctx && this.masterGain && !this.mediaSource && this.audio) {
+            try {
+              if (this.audio.crossOrigin !== 'anonymous') {
+                const wasPlaying = !this.audio.paused;
+                const savedTime = this.audio.currentTime || 0;
+                const savedSrc = this.audio.src;
+                this.audio.crossOrigin = 'anonymous';
+                if (savedSrc) {
+                  this.audio.src = savedSrc;
+                  this.audio.currentTime = savedTime;
+                  if (wasPlaying) this.audio.play().catch(() => {});
+                }
+              }
+              this.mediaSource = this.ctx.createMediaElementSource(this.audio);
+              this.mediaSource.connect(this.masterGain);
+            } catch (e) {
+              console.warn('MediaElementSource attach skipped:', e);
+            }
+          }
+        }
+        this.applySpatialMode();
+      }
+
+      applySpatialMode() {
+        if (!this.ctx || !this.panDepth || !this.panLfo || !this.delayWet) return;
+        const now = this.ctx.currentTime;
+        if (this.spatialMode === '8d') {
+          this.panLfo.frequency.setTargetAtTime(0.22, now, 0.08);
+          this.panDepth.gain.setTargetAtTime(0.9, now, 0.08);
+          this.delayWet.gain.setTargetAtTime(0.08, now, 0.08);
+        } else if (this.spatialMode === '16d') {
+          this.panLfo.frequency.setTargetAtTime(0.38, now, 0.08);
+          this.panDepth.gain.setTargetAtTime(1.0, now, 0.08);
+          this.delayWet.gain.setTargetAtTime(0.24, now, 0.08);
+        } else {
+          this.panDepth.gain.setTargetAtTime(0, now, 0.08);
+          this.delayWet.gain.setTargetAtTime(0, now, 0.08);
+          if (this.panner) this.panner.pan.setTargetAtTime(0, now, 0.08);
+        }
+      }
+
       setVolume(val) {
         this.volume = Math.max(0, Math.min(1, parseFloat(val)));
+        if (this.audio) {
+          this.audio.volume = this.isMuted ? 0 : this.volume;
+        }
         if (this.masterGain && !this.isMuted) {
-          this.masterGain.gain.setTargetAtTime(this.volume * 0.35, this.ctx.currentTime, 0.04);
+          this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.04);
         }
       }
 
       setMuted(muted) {
         this.isMuted = muted;
+        if (this.audio) {
+          this.audio.muted = muted;
+        }
         if (this.masterGain) {
-          this.masterGain.gain.setTargetAtTime(muted ? 0 : this.volume * 0.35, this.ctx.currentTime, 0.04);
+          this.masterGain.gain.setTargetAtTime(muted ? 0 : this.volume, this.ctx.currentTime, 0.04);
+        }
+      }
+
+      seek(sec) {
+        if (this.audio && isFinite(this.audio.duration)) {
+          this.audio.currentTime = Math.max(0, Math.min(this.audio.duration, sec));
         }
       }
 
@@ -1622,9 +1841,40 @@
       }
 
       start(track) {
-        this.initContext();
         this.stop();
         this.isPlaying = true;
+        this.useSynthFallback = false;
+
+        if (this.mediaSource || this.spatialMode !== 'normal') {
+          this.initContext();
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        const rawUrl = track.url || track.audioUrl || '/music/kalyani.mp3';
+        const resolvedUrl = new URL(rawUrl, window.location.href).href;
+        if (this.audio && resolvedUrl) {
+          if (this.audio.src !== resolvedUrl) {
+            this.audio.src = resolvedUrl;
+          }
+          this.audio.volume = this.isMuted ? 0 : this.volume;
+          this.audio.muted = this.isMuted;
+          if (this.masterGain && this.ctx) {
+            this.masterGain.gain.setValueAtTime(this.isMuted ? 0 : this.volume, this.ctx.currentTime);
+          }
+          const playPromise = this.audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch((err) => {
+              console.warn('Audio stream playback failed:', err);
+              app.showToast('Tap Play again to enable audio in your browser');
+            });
+          }
+          return;
+        }
+
+        this.useSynthFallback = true;
+        this.initContext();
         const profile = track.synthProfile || { root: 220, scale: [0, 3, 7, 10], tempo: 0.45, wave: 'sine' };
         this.triggerNote(profile);
         this.stepTimer = setInterval(() => {
@@ -1634,6 +1884,9 @@
 
       stop() {
         this.isPlaying = false;
+        if (this.audio) {
+          this.audio.pause();
+        }
         if (this.stepTimer) {
           clearInterval(this.stepTimer);
           this.stepTimer = null;
@@ -1671,6 +1924,7 @@
       isPlaying: false,
       isShuffle: false,
       repeatMode: 'off', // 'off' | 'all' | 'one'
+      spatialMode: 'normal', // 'normal' | '8d' | '16d'
       currentTime: 0,
       progressInterval: null,
       queue: CATALOG.tracks.map((t) => t.id),
@@ -1695,15 +1949,48 @@
         stageLabel: 'HERO'
       },
 
+      currentUser: null,
+      authLoading: false,
+      authError: '',
+      activeLiveChannelId: null,
+      liveSessionId: 'sess_' + Math.random().toString(36).slice(2, 10),
+      liveSyncTimer: null,
+      liveSearchQuery: '',
+      livePlaylist: [],
+      liveSelectedTrackId: null,
+      liveChannels: [],
+
       init() {
         if (window.gsap && window.ScrollTrigger) {
           gsap.registerPlugin(ScrollTrigger);
         }
+        const path = window.location.pathname.replace(/\/+$/, '');
+        if (path === '/login') {
+          this.currentView = 'login';
+        } else if (path === '/register' || path === '/signup') {
+          this.currentView = 'register';
+        } else if (path === '/live') {
+          this.currentView = 'live';
+        } else if (path === '/dashboard') {
+          this.currentView = 'dashboard';
+        }
+        window.addEventListener('popstate', () => {
+          const nextPath = window.location.pathname.replace(/\/+$/, '');
+          if (nextPath === '/login') this.currentView = 'login';
+          else if (nextPath === '/register' || nextPath === '/signup') this.currentView = 'register';
+          else if (nextPath === '/live') this.currentView = 'live';
+          else if (nextPath === '/dashboard') this.currentView = 'dashboard';
+          else this.currentView = 'home';
+          this.updateNavHighlights();
+          this.renderCurrentView(false);
+        });
         this.init3DHeadsetLoader();
         this.initScrollTriggered3DModule();
         this.loadPersistedState();
         this.populateRoomTrackSelect();
         this.loadTrack(this.currentTrackId, false);
+        this.updateNavHighlights();
+        this.updateAuthNav();
         this.renderCurrentView(false);
         window.scrollTo(0, 0);
         this.startVisualizerLoop();
@@ -1713,14 +2000,48 @@
 
       async loadFirebaseTracks() {
         try {
-          const res = await fetch('https://orbitone-music-default-rtdb.firebaseio.com/tracks.json');
-          if (!res.ok) return;
-          const data = await res.json();
-          if (!data || typeof data !== 'object') return;
-          const remoteTracks = Object.values(data).filter((t) => t && t.id && t.title);
+          let rawList = [];
+          try {
+            const res = await fetch('https://orbitone-music-default-rtdb.firebaseio.com/tracks.json');
+            if (res.ok) {
+              const data = await res.json();
+              if (data && typeof data === 'object') {
+                rawList = Object.values(data);
+              }
+            }
+          } catch (_) {}
+
+          if (!rawList.length || !rawList.some((t) => t && (t.url || t.audioUrl))) {
+            const localRes = await fetch('/src/data/tracksData.json');
+            if (localRes.ok) {
+              const localData = await localRes.json();
+              if (Array.isArray(localData)) rawList = localData;
+            }
+          }
+
+          const seenKeys = new Set();
+          const remoteTracks = rawList
+            .filter((t) => t && t.id && t.title && (t.url || t.audioUrl))
+            .map((t) => ({
+              ...t,
+              cover: t.cover || t.img || 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=800&auto=format&fit=crop&q=80',
+              url: t.url || t.audioUrl,
+              category: t.category || t.genre || 'Pop',
+              language: t.language || 'English',
+              bpm: t.bpm || 115,
+              duration: typeof t.duration === 'number' ? t.duration : (t.durationSec || 180)
+            }))
+            .filter((t) => {
+              const key = `${String(t.id)}::${String(t.title).toLowerCase()}::${String(t.artist || '').toLowerCase()}`;
+              if (seenKeys.has(key)) return false;
+              seenKeys.add(key);
+              return true;
+            });
+
           if (remoteTracks.length > 0) {
             CATALOG.tracks = remoteTracks;
             this.queue = remoteTracks.map((t) => t.id);
+            this.pruneStaleTrackIds();
             if (!remoteTracks.some((t) => t.id === this.currentTrackId)) {
               this.currentTrackId = remoteTracks[0].id;
               this.loadTrack(this.currentTrackId, false);
@@ -1730,7 +2051,7 @@
             if (this.currentView === 'home') window.scrollTo(0, 0);
           }
         } catch (err) {
-          console.warn('Firebase RTDB fetch failed, using built-in catalog:', err);
+          console.warn('Music catalog fetch failed, using built-in catalog:', err);
         }
       },
 
@@ -2141,8 +2462,33 @@
         }
       },
 
+      findTrackById(id) {
+        return CATALOG.tracks.find((t) => t.id === id) || null;
+      },
+
       getTrack(id) {
-        return CATALOG.tracks.find((t) => t.id === id) || CATALOG.tracks[0];
+        return this.findTrackById(id) || CATALOG.tracks[0];
+      },
+
+      resolveUniqueTracks(ids) {
+        const seenIds = new Set();
+        const result = [];
+        for (const id of ids) {
+          const track = this.findTrackById(id);
+          if (track && !seenIds.has(track.id)) {
+            seenIds.add(track.id);
+            result.push(track);
+          }
+        }
+        return result;
+      },
+
+      pruneStaleTrackIds() {
+        const validIds = new Set(CATALOG.tracks.map((t) => t.id));
+        this.offlineIds = new Set([...this.offlineIds].filter((id) => validIds.has(id)));
+        this.likedIds = new Set([...this.likedIds].filter((id) => validIds.has(id)));
+        this.recentIds = [...new Set(this.recentIds.filter((id) => validIds.has(id)))];
+        this.persistState();
       },
 
       formatTime(sec) {
@@ -2169,14 +2515,87 @@
       /* NAVIGATION & ROUTING */
       navigate(view) {
         this.currentView = view;
+        this.authError = '';
         this.searchQuery = '';
         const searchInput = document.getElementById('global-search-input');
         const clearBtn = document.getElementById('clear-search-btn');
         if (searchInput) searchInput.value = '';
         if (clearBtn) clearBtn.classList.add('hidden');
+        const routePaths = { login: '/login', register: '/register', live: '/live', dashboard: '/dashboard' };
+        const targetPath = routePaths[view] || '/';
+        if (window.location.pathname !== targetPath) {
+          window.history.pushState({ view }, '', targetPath);
+        }
         this.updateNavHighlights();
         this.renderCurrentView(true);
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setAuthUser(user) {
+        this.currentUser = user || null;
+        this.updateAuthNav();
+        if (this.currentUser && (this.currentView === 'login' || this.currentView === 'register')) {
+          this.navigate('dashboard');
+        } else if (['login', 'register', 'dashboard'].includes(this.currentView)) {
+          this.renderCurrentView(false);
+        }
+      },
+
+      updateAuthNav() {
+        const guestEl = document.getElementById('auth-nav-guest');
+        const userEl = document.getElementById('auth-nav-user');
+        const avatarEl = document.getElementById('auth-user-avatar');
+        const nameEl = document.getElementById('auth-user-name');
+        if (!guestEl || !userEl) return;
+
+        if (this.currentUser) {
+          guestEl.classList.add('hidden');
+          userEl.classList.remove('hidden');
+          userEl.classList.add('flex');
+          if (nameEl) {
+            nameEl.textContent = this.currentUser.displayName || this.currentUser.email || 'Listener';
+          }
+          if (avatarEl) {
+            if (this.currentUser.photoURL) {
+              avatarEl.src = this.currentUser.photoURL;
+              avatarEl.classList.remove('hidden');
+            } else {
+              avatarEl.classList.add('hidden');
+            }
+          }
+        } else {
+          guestEl.classList.remove('hidden');
+          userEl.classList.add('hidden');
+          userEl.classList.remove('flex');
+        }
+      },
+
+      async signInWithGoogle() {
+        if (!window.orbitoneAuth || !window.orbitoneAuth.signInWithGoogle) {
+          this.authError = 'Google authentication is still initializing. Please try again.';
+          this.renderCurrentView(false);
+          return;
+        }
+        this.authError = '';
+        this.authLoading = true;
+        this.renderCurrentView(false);
+        try {
+          await window.orbitoneAuth.signInWithGoogle();
+          this.showToast('Signed in with Google');
+        } catch (err) {
+          if (err && err.code !== 'auth/popup-closed-by-user') {
+            this.authError = (err.message || 'Google sign-in failed').replace('Firebase: ', '');
+          }
+        } finally {
+          this.authLoading = false;
+          this.renderCurrentView(false);
+        }
+      },
+
+      async signOutGoogle() {
+        if (!window.orbitoneAuth || !window.orbitoneAuth.signOut) return;
+        await window.orbitoneAuth.signOut();
+        this.showToast('Signed out');
       },
 
       openArtist(artistId, e) {
@@ -2307,7 +2726,9 @@
           this.pause();
         }
 
-        if (['home', 'explore', 'player', 'library', 'artist-detail', 'album-detail'].includes(this.currentView)) {
+        if (this.currentView === 'dashboard') {
+          this.updateDashboardInPlace();
+        } else if (['home', 'explore', 'live', 'player', 'library', 'artist-detail', 'album-detail'].includes(this.currentView)) {
           this.renderCurrentView(false);
         }
       },
@@ -2320,22 +2741,34 @@
         clearInterval(this.progressInterval);
         this.progressInterval = setInterval(() => {
           if (!this.isPlaying) return;
-          this.currentTime += 0.25;
-          if (this.currentTime >= track.duration) {
-            if (this.repeatMode === 'one') {
-              this.currentTime = 0;
-            } else {
-              this.nextTrack(true);
-              return;
+          if (audioEngine.audio && audioEngine.audio.src && !audioEngine.useSynthFallback) {
+            if (!audioEngine.audio.paused && isFinite(audioEngine.audio.duration) && audioEngine.audio.duration > 0) {
+              this.currentTime = Math.min(audioEngine.audio.currentTime, audioEngine.audio.duration);
+              this.updateProgressUI();
+              if (this.currentView === 'player') this.updateFullPlayerProgress();
             }
-          }
-          this.updateProgressUI();
-          if (this.currentView === 'player') {
-            this.updateFullPlayerProgress();
+          } else if (audioEngine.useSynthFallback) {
+            const totalDur = track.duration || 180;
+            this.currentTime = Math.min(this.currentTime + 0.25, totalDur);
+            if (this.currentTime >= totalDur) {
+              if (this.repeatMode === 'one') {
+                this.currentTime = 0;
+              } else {
+                this.nextTrack(true);
+                return;
+              }
+            }
+            this.updateProgressUI();
+            if (this.currentView === 'player') this.updateFullPlayerProgress();
           }
         }, 250);
 
         this.updatePlayButtonsUI();
+        if (this.currentView === 'dashboard') {
+          this.updateDashboardInPlace();
+        } else if (this.currentView === 'live') {
+          this.renderCurrentView(false);
+        }
       },
 
       pause() {
@@ -2343,6 +2776,11 @@
         audioEngine.stop();
         clearInterval(this.progressInterval);
         this.updatePlayButtonsUI();
+        if (this.currentView === 'dashboard') {
+          this.updateDashboardInPlace();
+        } else if (this.currentView === 'live') {
+          this.renderCurrentView(false);
+        }
       },
 
       togglePlay() {
@@ -2418,18 +2856,39 @@
         this.showToast(`Repeat mode: ${this.repeatMode.toUpperCase()}`);
       },
 
-      seekFromBar(event) {
-        const rect = event.currentTarget.getBoundingClientRect();
+      seekFromBar(event, barEl) {
+        const target = barEl || event.currentTarget;
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        if (!rect.width) return;
         const ratio = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
         const track = this.getTrack(this.currentTrackId);
-        this.currentTime = ratio * track.duration;
+        const totalDur = (audioEngine.audio && isFinite(audioEngine.audio.duration) && audioEngine.audio.duration > 0)
+          ? audioEngine.audio.duration
+          : (track.duration || 180);
+        this.currentTime = ratio * totalDur;
+        audioEngine.seek(this.currentTime);
         this.updateProgressUI();
         if (this.currentView === 'player') this.updateFullPlayerProgress();
+      },
+
+      startSeekDrag(event) {
+        event.preventDefault();
+        const barEl = event.currentTarget;
+        this.seekFromBar(event, barEl);
+        const onMove = (moveEvt) => this.seekFromBar(moveEvt, barEl);
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
       },
 
       seekToSeconds(sec) {
         const track = this.getTrack(this.currentTrackId);
         this.currentTime = Math.max(0, Math.min(track.duration, sec));
+        audioEngine.seek(this.currentTime);
         this.updateProgressUI();
         if (!this.isPlaying) this.play();
         if (this.currentView === 'player') this.updateFullPlayerProgress();
@@ -2478,6 +2937,8 @@
         this.updatePlayerUI();
         if (this.currentView === 'player') {
           this.syncFullPlayerActionButtons();
+        } else if (this.currentView === 'dashboard') {
+          this.updateDashboardInPlace();
         } else {
           this.renderCurrentView(false);
         }
@@ -2490,19 +2951,81 @@
       toggleLike(trackId, event) {
         if (event) event.stopPropagation();
         const track = this.getTrack(trackId);
-        if (this.likedIds.has(trackId)) {
-          this.likedIds.delete(trackId);
-          this.showToast(`Removed "${track.title}" from Liked`);
+        const resolvedId = track.id;
+        if (this.likedIds.has(resolvedId)) {
+          this.likedIds.delete(resolvedId);
+          this.showToast(`Removed "${track.title}" from Favourites`);
         } else {
-          this.likedIds.add(trackId);
-          this.showToast(`Added "${track.title}" to Liked`);
+          this.likedIds.add(resolvedId);
+          this.showToast(`Added "${track.title}" to Favourites`);
         }
         this.persistState();
         this.updatePlayerUI();
         if (this.currentView === 'player') {
           this.syncFullPlayerActionButtons();
+        } else if (this.currentView === 'dashboard') {
+          this.updateDashboardInPlace();
         } else {
           this.renderCurrentView(false);
+        }
+      },
+
+      playAllFavourites() {
+        const favTracks = this.resolveUniqueTracks(this.likedIds);
+        if (!favTracks.length) {
+          this.showToast('No favourite tracks saved yet');
+          return;
+        }
+        const favIds = favTracks.map((t) => t.id);
+        this.queue = [...favIds, ...CATALOG.tracks.map((t) => t.id).filter((id) => !favIds.includes(id))];
+        this.loadTrack(favIds[0], true);
+        this.showToast(`Playing ${favTracks.length} favourite track${favTracks.length > 1 ? 's' : ''}`);
+      },
+
+      clearFavourites() {
+        this.likedIds.clear();
+        this.persistState();
+        this.updatePlayerUI();
+        if (this.currentView === 'dashboard') this.updateDashboardInPlace();
+        else this.renderCurrentView(false);
+        this.showToast('Cleared all favourites');
+      },
+
+      clearRecentHistory() {
+        this.recentIds = [];
+        this.persistState();
+        if (this.currentView === 'dashboard') this.updateDashboardInPlace();
+        else this.renderCurrentView(false);
+        this.showToast('Cleared listening history');
+      },
+
+      setSpatialMode(mode) {
+        const nextMode = (this.spatialMode === mode && mode !== 'normal') ? 'normal' : mode;
+        this.spatialMode = nextMode;
+        audioEngine.setSpatialMode(nextMode);
+        this.updateSpatialModeButtons();
+        if (nextMode === '8d') this.showToast('8D Spatial Audio enabled (use headphones)');
+        else if (nextMode === '16d') this.showToast('16D Ultra-Spatial Audio enabled');
+        else this.showToast('Standard Stereo Audio');
+        if (this.currentView === 'player') {
+          this.renderCurrentView(false);
+        }
+      },
+
+      updateSpatialModeButtons() {
+        const btn8d = document.getElementById('player-8d-btn');
+        const btn16d = document.getElementById('player-16d-btn');
+        if (btn8d) {
+          const active8 = this.spatialMode === '8d';
+          btn8d.classList.toggle('bg-orbitAccent', active8);
+          btn8d.classList.toggle('text-white', active8);
+          btn8d.classList.toggle('text-silverGray', !active8);
+        }
+        if (btn16d) {
+          const active16 = this.spatialMode === '16d';
+          btn16d.classList.toggle('bg-orbitAccent', active16);
+          btn16d.classList.toggle('text-white', active16);
+          btn16d.classList.toggle('text-silverGray', !active16);
         }
       },
 
@@ -2584,18 +3107,31 @@
 
       updateProgressUI() {
         const track = this.getTrack(this.currentTrackId);
-        const pct = Math.min(100, (this.currentTime / track.duration) * 100);
-        document.getElementById('player-progress-fill').style.width = `${pct}%`;
-        document.getElementById('player-current-time').textContent = this.formatTime(this.currentTime);
+        const totalDur = (audioEngine.audio && isFinite(audioEngine.audio.duration) && audioEngine.audio.duration > 0)
+          ? audioEngine.audio.duration
+          : (track.duration || 180);
+        const clampedCurrent = Math.min(Math.max(0, this.currentTime), totalDur);
+        this.currentTime = clampedCurrent;
+        const pct = Math.min(100, Math.max(0, (clampedCurrent / totalDur) * 100));
+        const fillEl = document.getElementById('player-progress-fill');
+        const curEl = document.getElementById('player-current-time');
+        const totEl = document.getElementById('player-total-time');
+        if (fillEl) fillEl.style.width = `${pct}%`;
+        if (curEl) curEl.textContent = this.formatTime(clampedCurrent);
+        if (totEl) totEl.textContent = this.formatTime(totalDur);
       },
 
       updateFullPlayerProgress() {
         const track = this.getTrack(this.currentTrackId);
-        const pct = Math.min(100, (this.currentTime / track.duration) * 100);
+        const totalDur = (audioEngine.audio && isFinite(audioEngine.audio.duration) && audioEngine.audio.duration > 0)
+          ? audioEngine.audio.duration
+          : (track.duration || 180);
+        const clampedCurrent = Math.min(Math.max(0, this.currentTime), totalDur);
+        const pct = Math.min(100, Math.max(0, (clampedCurrent / totalDur) * 100));
         const fill = document.getElementById('full-player-progress-fill');
         const curTime = document.getElementById('full-player-cur-time');
         if (fill) fill.style.width = `${pct}%`;
-        if (curTime) curTime.textContent = this.formatTime(this.currentTime);
+        if (curTime) curTime.textContent = this.formatTime(clampedCurrent);
 
         const lines = track.syncedLyrics || [];
         let activeIdx = 0;
@@ -2771,14 +3307,29 @@
           html = this.renderPrivacyView();
         } else if (this.currentView === 'terms') {
           html = this.renderTermsView();
+        } else if (this.currentView === 'login') {
+          html = this.renderAuthView('login');
+        } else if (this.currentView === 'register') {
+          html = this.renderAuthView('register');
+        } else if (this.currentView === 'live') {
+          html = this.renderLiveView();
+        } else if (this.currentView === 'dashboard') {
+          html = this.renderDashboardView();
         }
 
         container.innerHTML = `<div class="${animate ? 'view-fade-in' : ''} space-y-10">${html}</div>`;
         this.updateSpatial3DVisibility();
-        this.initGsapScrollAnimations();
+        if (animate) {
+          this.initGsapScrollAnimations();
+        }
         this.initCard3DTilt();
         this.initPlayer3DStage();
         if (window.lucide) lucide.createIcons();
+        if (this.currentView === 'live') {
+          this.startLiveRealtimeSync();
+        } else {
+          this.stopLiveRealtimeSync();
+        }
       },
 
       /**
@@ -3347,8 +3898,8 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               <!-- Left Column: Interactive 3D Album & Spinning Vinyl Stage, Live Spectrum & Full Controls -->
               <div class="lg:col-span-5 mono-card rounded-2xl p-6 flex flex-col justify-between gap-6">
-                <div id="player-3d-stage" class="player-3d-stage flex flex-col items-center text-center space-y-4">
-                  <div class="relative flex items-center justify-center mr-14 sm:mr-20">
+                <div id="player-3d-stage" class="player-3d-stage flex flex-col items-center text-center space-y-4 overflow-hidden">
+                  <div class="relative flex items-center justify-center mr-10 sm:mr-16">
                     <!-- Spinning 3D Circular Vinyl Record with Center Artwork Label & Spindle -->
                     <div id="full-player-vinyl" class="player-3d-vinyl ${this.isPlaying ? 'is-spinning' : ''}" aria-hidden="true">
                       <div class="player-3d-vinyl-label">
@@ -3356,7 +3907,7 @@
                       </div>
                     </div>
                     <!-- Interactive 3D Tilting Album Sleeve -->
-                    <div id="player-3d-album" class="player-3d-album relative z-10 w-52 h-52 sm:w-60 sm:h-60 rounded-2xl overflow-hidden border border-white/25 bg-elevatedCharcoal group">
+                    <div id="player-3d-album" class="player-3d-album relative z-10 w-40 h-40 sm:w-56 sm:h-56 rounded-2xl overflow-hidden border border-white/25 bg-elevatedCharcoal group">
                       <img src="${track.cover}" alt="${track.title}" class="w-full h-full object-cover color-cover" />
                       <div class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-pureWhite border border-white/15">
                         ${track.language}
@@ -3370,10 +3921,10 @@
                   </div>
                 </div>
 
-                <!-- Scrubber Bar -->
+                <!-- Scrubber Bar (Click or Drag) -->
                 <div class="space-y-2">
-                  <div class="w-full h-2 rounded-full bg-white/15 cursor-pointer relative overflow-hidden" onclick="app.seekFromBar(event)">
-                    <div id="full-player-progress-fill" class="h-full bg-orbitAccent rounded-full transition-all duration-150" style="width: ${pct}%"></div>
+                  <div class="w-full h-2.5 rounded-full bg-white/15 cursor-pointer relative overflow-hidden touch-none select-none" onpointerdown="app.startSeekDrag(event)">
+                    <div id="full-player-progress-fill" class="h-full bg-orbitAccent rounded-full transition-[width] duration-75 pointer-events-none" style="width: ${pct}%"></div>
                   </div>
                   <div class="flex items-center justify-between text-xs font-mono text-silverGray">
                     <span id="full-player-cur-time">${this.formatTime(this.currentTime)}</span>
@@ -3401,7 +3952,7 @@
                   </button>
                 </div>
 
-                <div class="pt-3 border-t border-white/10 flex items-center justify-center gap-3">
+                <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-center gap-2.5">
                   <button id="full-player-like-btn" onclick="app.toggleLike('${track.id}', event)" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold flex items-center gap-2 transition ${isLiked ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}">
                     <i data-lucide="heart" class="w-3.5 h-3.5"></i>
                     <span>Favorite</span>
@@ -3409,6 +3960,20 @@
                   <button id="full-player-offline-btn" onclick="app.toggleOffline('${track.id}', event)" class="px-4 py-2 rounded-xl border border-white/15 text-xs font-semibold flex items-center gap-2 transition ${isOffline ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite hover:bg-white/10'}">
                     <i data-lucide="${isOffline ? 'check-circle-2' : 'download'}" class="w-3.5 h-3.5"></i>
                     <span>Offline Vault</span>
+                  </button>
+                </div>
+
+                <!-- 8D / 16D Spatial Audio Mode Switcher -->
+                <div class="pt-2 flex items-center justify-center gap-2">
+                  <span class="text-[11px] font-mono uppercase tracking-wider text-silverGray mr-1">Spatial:</span>
+                  <button type="button" onclick="app.setSpatialMode('normal')" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold transition ${this.spatialMode === 'normal' ? 'bg-pureWhite text-voidBlack' : 'text-silverGray hover:text-pureWhite'}">
+                    Stereo
+                  </button>
+                  <button type="button" onclick="app.setSpatialMode('8d')" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold transition ${this.spatialMode === '8d' ? 'bg-orbitAccent text-white border-orbitAccent' : 'text-silverGray hover:text-pureWhite'}">
+                    8D Audio
+                  </button>
+                  <button type="button" onclick="app.setSpatialMode('16d')" class="px-3 py-1.5 rounded-lg border border-white/15 text-xs font-semibold transition ${this.spatialMode === '16d' ? 'bg-orbitAccent text-white border-orbitAccent' : 'text-silverGray hover:text-pureWhite'}">
+                    16D Spatial
                   </button>
                 </div>
               </div>
@@ -3539,31 +4104,32 @@
        * VIEW 5: LIBRARY (OFFLINE VAULT, LIKED & RECENT)
        */
       renderLibraryView() {
-        let trackIds = [];
-        if (this.libraryTab === 'offline') trackIds = [...this.offlineIds];
-        else if (this.libraryTab === 'liked') trackIds = [...this.likedIds];
-        else trackIds = [...this.recentIds];
+        const offlineTracks = this.resolveUniqueTracks(this.offlineIds);
+        const likedTracks = this.resolveUniqueTracks(this.likedIds);
+        const recentTracks = this.resolveUniqueTracks(this.recentIds);
 
-        const tracks = trackIds.map((id) => this.getTrack(id));
+        let tracks = recentTracks;
+        if (this.libraryTab === 'offline') tracks = offlineTracks;
+        else if (this.libraryTab === 'liked') tracks = likedTracks;
 
         return `
           <section class="reveal-item space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
               <div>
                 <h1 class="font-display text-2xl sm:text-3xl font-bold text-pureWhite">Your Library</h1>
-                <p class="text-sm text-silverGray mt-1">Manage your Offline Vault, Liked tracks, and listening history.</p>
+                <p class="text-sm text-silverGray mt-1">Manage your Offline Vault, Favourites, and listening history.</p>
               </div>
 
               <!-- Library Tabs -->
               <div class="inline-flex p-1 rounded-xl bg-charcoalCard border border-white/15 self-start">
                 <button onclick="app.setLibraryTab('offline')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'offline' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
-                  Offline (${this.offlineIds.size})
+                  Offline (${offlineTracks.length})
                 </button>
                 <button onclick="app.setLibraryTab('liked')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'liked' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
-                  Liked (${this.likedIds.size})
+                  Favourites (${likedTracks.length})
                 </button>
                 <button onclick="app.setLibraryTab('recent')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${this.libraryTab === 'recent' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">
-                  Recent (${this.recentIds.length})
+                  Recent (${recentTracks.length})
                 </button>
               </div>
             </div>
@@ -3652,30 +4218,35 @@
         const q = this.searchQuery.toLowerCase().trim();
         const matchingTracks = CATALOG.tracks.filter(
           (t) =>
-            t.title.toLowerCase().includes(q) ||
-            t.artist.toLowerCase().includes(q) ||
-            t.album.toLowerCase().includes(q) ||
-            t.language.toLowerCase().includes(q) ||
-            t.category.toLowerCase().includes(q)
+            (t.title || '').toLowerCase().includes(q) ||
+            (t.artist || '').toLowerCase().includes(q) ||
+            (t.album || '').toLowerCase().includes(q) ||
+            (t.language || '').toLowerCase().includes(q) ||
+            (t.category || '').toLowerCase().includes(q)
         );
         const matchingArtists = CATALOG.artists.filter(
           (a) =>
-            a.name.toLowerCase().includes(q) ||
-            a.genre.toLowerCase().includes(q) ||
-            a.language.toLowerCase().includes(q)
+            (a.name || '').toLowerCase().includes(q) ||
+            (a.genre || '').toLowerCase().includes(q) ||
+            (a.language || '').toLowerCase().includes(q)
         );
         const matchingAlbums = CATALOG.albums.filter(
           (a) =>
-            a.title.toLowerCase().includes(q) ||
-            a.artist.toLowerCase().includes(q) ||
-            a.category.toLowerCase().includes(q)
+            (a.title || '').toLowerCase().includes(q) ||
+            (a.artist || '').toLowerCase().includes(q) ||
+            (a.category || '').toLowerCase().includes(q)
         );
 
         return `
           <section class="reveal-item space-y-6">
-            <div>
-              <h1 class="font-display text-xl sm:text-2xl font-bold text-pureWhite">Search results for "${this.searchQuery}"</h1>
-              <p class="text-xs text-silverGray mt-1">${matchingTracks.length} tracks • ${matchingArtists.length} artists • ${matchingAlbums.length} albums</p>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h1 class="font-display text-xl sm:text-2xl font-bold text-pureWhite">Search results for "${this.escapeHtml(this.searchQuery)}"</h1>
+                <p class="text-xs text-silverGray mt-1">${matchingTracks.length} tracks • ${matchingArtists.length} artists • ${matchingAlbums.length} albums</p>
+              </div>
+              <button onclick="app.clearSearch()" class="btn-mono-outline px-3.5 py-1.5 rounded-xl text-xs font-semibold self-start">
+                Clear Search
+              </button>
             </div>
 
             ${matchingArtists.length ? `
@@ -3940,6 +4511,906 @@
         `;
       },
 
+      escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      },
+
+      /**
+       * LIVE MUSIC STREAMING VIEW & REALTIME FIREBASE RTDB SYNC
+       */
+      getLiveChannelTrack(channel, fallbackIndex = 0) {
+        const direct = this.findTrackById(channel.trackId);
+        if (direct) return direct;
+        const idx = typeof channel.trackIndex === 'number' ? channel.trackIndex : fallbackIndex;
+        return CATALOG.tracks[idx % CATALOG.tracks.length] || CATALOG.tracks[0];
+      },
+
+      async syncLivePresenceAndChat() {
+        const base = 'https://orbitone-music-default-rtdb.firebaseio.com';
+        const now = Date.now();
+        try {
+          // Heartbeat own active broadcast if hosting
+          const myLive = this.liveChannels.find((c) => c.sessionId === this.liveSessionId && c.isLive);
+          if (myLive) {
+            myLive.lastSeen = now;
+            await fetch(`${base}/liveBroadcasts/${myLive.id}.json`, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ lastSeen: now, isLive: true })
+            });
+          }
+
+          // Fetch real active live broadcasts
+          const bcRes = await fetch(`${base}/liveBroadcasts.json`);
+          if (bcRes.ok) {
+            const bcData = (await bcRes.json()) || {};
+            const activeRemote = Object.values(bcData).filter(
+              (b) => b && b.isLive && b.id && (now - (b.lastSeen || b.startedAt || 0)) < 90000
+            );
+            const prevMessagesById = new Map(this.liveChannels.map((c) => [c.id, c.messages || []]));
+            this.liveChannels = activeRemote
+              .sort((a, b) => (b.startedAt || 0) - (a.startedAt || 0))
+              .map((b) => ({
+                ...b,
+                listeners: b.listeners || 0,
+                messages: prevMessagesById.get(b.id) || []
+              }));
+            if (this.liveChannels.length && !this.liveChannels.some((c) => c.id === this.activeLiveChannelId)) {
+              this.activeLiveChannelId = this.liveChannels[0].id;
+            } else if (!this.liveChannels.length) {
+              this.activeLiveChannelId = null;
+            }
+          }
+
+          const channelId = this.activeLiveChannelId;
+          if (!channelId) {
+            if (this.currentView === 'live') {
+              const liveWrap = document.getElementById('live-view-dynamic');
+              if (liveWrap) liveWrap.innerHTML = this.renderLiveDynamicHtml();
+              if (window.lucide) lucide.createIcons();
+            }
+            return;
+          }
+
+          if (this.isPlaying) {
+            const userLabel = this.currentUser ? (this.currentUser.displayName || this.currentUser.email || 'Registered User') : 'Listener';
+            await fetch(`${base}/livePresence/${channelId}/${this.liveSessionId}.json`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ user: userLabel, lastSeen: now })
+            });
+          }
+
+          const [presRes, chatRes] = await Promise.all([
+            fetch(`${base}/livePresence.json`),
+            fetch(`${base}/liveChat/${channelId}.json`)
+          ]);
+
+          if (presRes.ok) {
+            const presData = (await presRes.json()) || {};
+            this.liveChannels.forEach((ch) => {
+              const entries = presData[ch.id] ? Object.values(presData[ch.id]) : [];
+              ch.listeners = entries.filter((e) => e && (now - (e.lastSeen || 0)) < 60000).length;
+            });
+          }
+
+          if (chatRes.ok) {
+            const chatData = (await chatRes.json()) || {};
+            const activeCh = this.liveChannels.find((c) => c.id === channelId);
+            if (activeCh) {
+              activeCh.messages = Object.values(chatData)
+                .filter((m) => m && m.text)
+                .sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0))
+                .slice(-50);
+            }
+          }
+
+          if (this.currentView === 'live') {
+            const liveWrap = document.getElementById('live-view-dynamic');
+            if (liveWrap) {
+              const chatInput = document.getElementById('live-chat-input');
+              const isTypingChat = chatInput && document.activeElement === chatInput;
+              if (!isTypingChat) {
+                liveWrap.innerHTML = this.renderLiveDynamicHtml();
+                if (window.lucide) lucide.createIcons();
+              } else {
+                const feedEl = document.getElementById('live-chat-feed');
+                const activeCh = this.liveChannels.find((c) => c.id === channelId);
+                if (feedEl && activeCh) {
+                  feedEl.innerHTML = this.renderLiveChatMessagesHtml(activeCh);
+                  feedEl.scrollTop = feedEl.scrollHeight;
+                }
+              }
+            }
+          }
+        } catch (_) {
+          // Keep current state silently if offline
+        }
+      },
+
+      startLiveRealtimeSync() {
+        this.syncLivePresenceAndChat();
+        if (this.liveSyncTimer) return;
+        this.liveSyncTimer = setInterval(() => {
+          if (this.currentView === 'live') {
+            this.syncLivePresenceAndChat();
+          }
+        }, 5000);
+      },
+
+      stopLiveRealtimeSync() {
+        if (this.liveSyncTimer) {
+          clearInterval(this.liveSyncTimer);
+          this.liveSyncTimer = null;
+        }
+      },
+
+      playLiveChannel(channelId) {
+        const idx = this.liveChannels.findIndex((c) => c.id === channelId);
+        if (idx === -1) return;
+        const channel = this.liveChannels[idx];
+        const track = this.getLiveChannelTrack(channel, idx);
+        this.activeLiveChannelId = channel.id;
+        this.loadTrack(track.id, true);
+        this.showToast(`Live: ${channel.name} — ${track.title}`);
+        if (this.currentView === 'live') {
+          this.renderCurrentView(false);
+        }
+      },
+
+      async sendLiveChat(e) {
+        e.preventDefault();
+        if (!this.currentUser) {
+          this.showToast('Only registered users can send messages in live chat');
+          return;
+        }
+        const input = document.getElementById('live-chat-input');
+        const text = input ? input.value.trim() : '';
+        if (!text) return;
+
+        const channel = this.liveChannels.find((c) => c.id === this.activeLiveChannelId) || this.liveChannels[0];
+        if (!Array.isArray(channel.messages)) channel.messages = [];
+        const userName = this.currentUser.displayName || this.currentUser.email?.split('@')[0] || 'Member';
+        const msg = { user: userName, text, timestamp: Date.now() };
+        channel.messages.push(msg);
+        if (input) input.value = '';
+
+        const feedEl = document.getElementById('live-chat-feed');
+        if (feedEl) {
+          feedEl.innerHTML = this.renderLiveChatMessagesHtml(channel);
+          feedEl.scrollTop = feedEl.scrollHeight;
+        }
+
+        try {
+          await fetch(`https://orbitone-music-default-rtdb.firebaseio.com/liveChat/${channel.id}.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(msg)
+          });
+        } catch (_) {}
+      },
+
+      renderLiveChatMessagesHtml(channel) {
+        const msgs = Array.isArray(channel.messages) ? channel.messages : [];
+        if (!msgs.length) {
+          return '<p class="text-xs text-silverGray text-center py-8">No messages yet. Start the conversation!</p>';
+        }
+        return msgs.map((m) => {
+          const timeLabel = m.timestamp
+            ? new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            : (m.time || 'Now');
+          return `
+            <div class="bg-voidBlack/80 border border-white/10 rounded-xl px-3.5 py-2.5 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold text-pureWhite">${this.escapeHtml(m.user)}</span>
+                <span class="text-[10px] font-mono text-mutedGray">${this.escapeHtml(timeLabel)}</span>
+              </div>
+              <p class="text-xs text-silverGray leading-relaxed">${this.escapeHtml(m.text)}</p>
+            </div>
+          `;
+        }).join('');
+      },
+
+      setLiveSearchQuery(val) {
+        this.liveSearchQuery = val || '';
+        const box = document.getElementById('live-search-results');
+        if (box) {
+          box.innerHTML = this.renderLiveSearchResultsHtml();
+          if (window.lucide) lucide.createIcons();
+        }
+      },
+
+      selectLiveTrack(trackId) {
+        this.liveSelectedTrackId = trackId;
+        const track = this.getTrack(trackId);
+        const selEl = document.getElementById('live-selected-track-label');
+        if (selEl) selEl.textContent = `${track.title} — ${track.artist}`;
+        if (!this.livePlaylist.includes(track.id)) {
+          this.livePlaylist.push(track.id);
+          this.updateLivePlaylistUI();
+        }
+        this.showToast(`Selected "${track.title}" for Live`);
+      },
+
+      addTrackToLivePlaylist(trackId) {
+        const track = this.getTrack(trackId);
+        if (!this.livePlaylist.includes(track.id)) {
+          this.livePlaylist.push(track.id);
+          this.updateLivePlaylistUI();
+          this.showToast(`Added "${track.title}" to Live Playlist`);
+        } else {
+          this.showToast(`"${track.title}" is already in Live Playlist`);
+        }
+      },
+
+      removeFromLivePlaylist(idx) {
+        if (idx < 0 || idx >= this.livePlaylist.length) return;
+        this.livePlaylist.splice(idx, 1);
+        this.updateLivePlaylistUI();
+      },
+
+      moveLivePlaylistItem(idx, delta) {
+        const target = idx + delta;
+        if (target < 0 || target >= this.livePlaylist.length) return;
+        const [item] = this.livePlaylist.splice(idx, 1);
+        this.livePlaylist.splice(target, 0, item);
+        this.updateLivePlaylistUI();
+      },
+
+      shuffleLivePlaylist() {
+        if (this.livePlaylist.length > 1) {
+          for (let i = this.livePlaylist.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [this.livePlaylist[i], this.livePlaylist[j]] = [this.livePlaylist[j], this.livePlaylist[i]];
+          }
+          this.updateLivePlaylistUI();
+        }
+        this.toggleShuffle();
+        this.updateLivePlaylistControlsUI();
+      },
+
+      cycleLiveRepeat() {
+        this.cycleRepeatMode();
+        this.updateLivePlaylistControlsUI();
+      },
+
+      clearLivePlaylist() {
+        this.livePlaylist = [];
+        this.updateLivePlaylistUI();
+        this.showToast('Cleared Live Playlist');
+      },
+
+      playLivePlaylist(startIdx = 0) {
+        const tracks = this.resolveUniqueTracks(this.livePlaylist);
+        if (!tracks.length) {
+          this.showToast('Add tracks to your Live Playlist first');
+          return;
+        }
+        const ids = tracks.map((t) => t.id);
+        this.queue = [...ids, ...CATALOG.tracks.map((t) => t.id).filter((id) => !ids.includes(id))];
+        const startId = ids[Math.max(0, Math.min(startIdx, ids.length - 1))];
+        this.loadTrack(startId, true);
+        this.updateLivePlaylistUI();
+      },
+
+      updateLivePlaylistControlsUI() {
+        const shufBtn = document.getElementById('live-pl-shuffle-btn');
+        const repBtn = document.getElementById('live-pl-repeat-btn');
+        if (shufBtn) {
+          shufBtn.classList.toggle('bg-orbitAccent', this.isShuffle);
+          shufBtn.classList.toggle('text-white', this.isShuffle);
+          shufBtn.classList.toggle('text-silverGray', !this.isShuffle);
+        }
+        if (repBtn) {
+          const activeRep = this.repeatMode !== 'off';
+          repBtn.classList.toggle('bg-orbitAccent', activeRep);
+          repBtn.classList.toggle('text-white', activeRep);
+          repBtn.classList.toggle('text-silverGray', !activeRep);
+          repBtn.textContent = `Repeat: ${this.repeatMode.toUpperCase()}`;
+        }
+      },
+
+      updateLivePlaylistUI() {
+        const box = document.getElementById('live-playlist-box');
+        if (box) {
+          box.innerHTML = this.renderLivePlaylistHtml();
+          if (window.lucide) lucide.createIcons();
+        }
+      },
+
+      renderLiveSearchResultsHtml() {
+        const q = (this.liveSearchQuery || '').toLowerCase().trim();
+        const matches = q
+          ? CATALOG.tracks.filter(
+              (t) =>
+                (t.title || '').toLowerCase().includes(q) ||
+                (t.artist || '').toLowerCase().includes(q) ||
+                (t.category || '').toLowerCase().includes(q)
+            ).slice(0, 12)
+          : CATALOG.tracks.slice(0, 8);
+
+        if (!matches.length) {
+          return '<p class="text-xs text-silverGray py-4 text-center">No matching songs found.</p>';
+        }
+        return matches.map((t) => `
+          <div class="flex items-center justify-between gap-3 py-2 px-2.5 rounded-xl hover:bg-white/5 transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="${t.cover}" alt="${this.escapeHtml(t.title)}" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+              <div class="min-w-0">
+                <p class="text-xs font-semibold text-pureWhite truncate">${this.escapeHtml(t.title)}</p>
+                <p class="text-[11px] text-silverGray truncate">${this.escapeHtml(t.artist)} • ${this.escapeHtml(t.category || 'Music')}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="app.selectLiveTrack('${t.id}')" class="btn-mono-outline px-2.5 py-1 rounded-lg text-[11px] font-semibold">Select</button>
+              <button type="button" onclick="app.addTrackToLivePlaylist('${t.id}')" class="btn-mono-primary px-2.5 py-1 rounded-lg text-[11px] font-semibold">+ Queue</button>
+            </div>
+          </div>
+        `).join('');
+      },
+
+      renderLivePlaylistHtml() {
+        const tracks = this.resolveUniqueTracks(this.livePlaylist);
+        if (!tracks.length) {
+          return '<p class="text-xs text-silverGray py-6 text-center">No tracks in your Live Playlist yet. Search songs on the left and click <strong>+ Queue</strong>.</p>';
+        }
+        return tracks.map((t, idx) => {
+          const isCur = this.currentTrackId === t.id && this.isPlaying;
+          return `
+            <div class="flex items-center justify-between gap-2 py-2 px-2.5 rounded-xl border border-white/10 bg-voidBlack/70">
+              <div onclick="app.playLivePlaylist(${idx})" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
+                <span class="text-[11px] font-mono text-mutedGray w-4 text-center">${idx + 1}</span>
+                <img src="${t.cover}" alt="${this.escapeHtml(t.title)}" class="w-9 h-9 rounded-lg object-cover shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs font-semibold truncate ${isCur ? 'text-orbitAccentLight' : 'text-pureWhite'}">${this.escapeHtml(t.title)}</p>
+                  <p class="text-[11px] text-silverGray truncate">${this.escapeHtml(t.artist)}</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="app.moveLivePlaylistItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-silverGray hover:text-pureWhite disabled:opacity-30" title="Move Up" aria-label="Move up">
+                  <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="app.moveLivePlaylistItem(${idx}, 1)" ${idx === tracks.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-silverGray hover:text-pureWhite disabled:opacity-30" title="Move Down" aria-label="Move down">
+                  <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" onclick="app.removeFromLivePlaylist(${idx})" class="p-1.5 rounded-lg text-silverGray hover:text-rose-400" title="Remove" aria-label="Remove from playlist">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      },
+
+      async startCustomLiveStream(e) {
+        e.preventDefault();
+        const titleInput = document.getElementById('live-stream-title');
+        const name = (titleInput && titleInput.value.trim()) || 'Live Music Session';
+        const trackId = this.liveSelectedTrackId || this.livePlaylist[0] || this.currentTrackId;
+        const track = this.getTrack(trackId);
+        if (!this.livePlaylist.includes(track.id)) {
+          this.livePlaylist.unshift(track.id);
+        }
+        this.queue = [...this.livePlaylist, ...CATALOG.tracks.map((t) => t.id).filter((id) => !this.livePlaylist.includes(id))];
+        const hostName = this.currentUser
+          ? (this.currentUser.displayName || this.currentUser.email?.split('@')[0] || 'Registered User')
+          : 'Guest Listener';
+        const now = Date.now();
+
+        const newChannel = {
+          id: 'live_' + now + '_' + Math.random().toString(36).slice(2, 6),
+          name,
+          host: hostName,
+          genre: track.category || 'Live Mix',
+          listeners: 1,
+          trackId: track.id,
+          sessionId: this.liveSessionId,
+          isLive: true,
+          startedAt: now,
+          lastSeen: now,
+          messages: []
+        };
+        this.liveChannels.unshift(newChannel);
+        this.activeLiveChannelId = newChannel.id;
+        if (titleInput) titleInput.value = '';
+
+        try {
+          await fetch(`https://orbitone-music-default-rtdb.firebaseio.com/liveBroadcasts/${newChannel.id}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newChannel)
+          });
+        } catch (_) {}
+
+        this.playLiveChannel(newChannel.id);
+      },
+
+      async stopLiveBroadcast(channelId) {
+        this.liveChannels = this.liveChannels.filter((c) => c.id !== channelId);
+        if (this.activeLiveChannelId === channelId) {
+          this.activeLiveChannelId = this.liveChannels[0]?.id || null;
+        }
+        this.pause();
+        try {
+          await fetch(`https://orbitone-music-default-rtdb.firebaseio.com/liveBroadcasts/${channelId}.json`, {
+            method: 'DELETE'
+          });
+        } catch (_) {}
+        this.showToast('Live broadcast ended');
+        if (this.currentView === 'live') {
+          this.renderCurrentView(false);
+        }
+      },
+
+      renderLiveDynamicHtml() {
+        if (!this.liveChannels.length) {
+          return `
+            <div class="mono-card rounded-3xl p-8 sm:p-12 text-center space-y-3 border-white/10">
+              <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mx-auto text-silverGray">
+                <i data-lucide="radio" class="w-6 h-6"></i>
+              </div>
+              <h2 class="font-display font-bold text-xl text-pureWhite">No Live Music Right Now</h2>
+              <p class="text-xs sm:text-sm text-silverGray max-w-md mx-auto">
+                No user is currently streaming live. Use the form below to go live with your name and selected track.
+              </p>
+            </div>
+          `;
+        }
+
+        const activeIdx = Math.max(0, this.liveChannels.findIndex((c) => c.id === this.activeLiveChannelId));
+        const activeChannel = this.liveChannels[activeIdx] || this.liveChannels[0];
+        const activeTrack = this.getLiveChannelTrack(activeChannel, activeIdx);
+        const isChannelPlaying = this.isPlaying && this.currentTrackId === activeTrack.id;
+        const isMyBroadcast = activeChannel.sessionId === this.liveSessionId;
+
+        const chatComposerHtml = this.currentUser
+          ? `
+            <form onsubmit="app.sendLiveChat(event)" class="pt-3 border-t border-white/10 flex gap-2">
+              <input id="live-chat-input" type="text" autocomplete="off" placeholder="Message live listeners..."
+                class="flex-1 px-3.5 py-2.5 rounded-xl bg-voidBlack border border-white/15 text-xs text-pureWhite placeholder-mutedGray focus:outline-none focus:border-orbitAccentLight" />
+              <button type="submit" class="btn-mono-primary px-4 py-2.5 rounded-xl text-xs font-semibold shrink-0">Send</button>
+            </form>
+          `
+          : `
+            <div class="pt-3 border-t border-white/10 space-y-2.5">
+              <div class="p-3 rounded-xl bg-voidBlack/90 border border-white/10 text-center space-y-2">
+                <p class="text-[11px] font-medium text-silverGray">Registered users only — sign in with Google to chat in live streams.</p>
+                <div class="flex items-center justify-center gap-2">
+                  <button type="button" onclick="app.navigate('login')" class="btn-mono-outline px-3.5 py-1.5 rounded-lg text-[11px] font-semibold">Log In</button>
+                  <button type="button" onclick="app.navigate('register')" class="btn-mono-primary px-3.5 py-1.5 rounded-lg text-[11px] font-semibold">Register</button>
+                </div>
+              </div>
+            </div>
+          `;
+
+        return `
+          <!-- Active Live Stage -->
+          <div class="mono-card rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 border-orbitAccent/40 bg-gradient-to-br from-charcoalCard via-charcoalCard to-orbitAccent/10">
+            <div class="flex items-center gap-5 min-w-0">
+              <div class="relative shrink-0">
+                <img src="${activeTrack.cover}" alt="${this.escapeHtml(activeTrack.title)}" class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover color-cover border border-white/20 shadow-xl" />
+                <span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-bold uppercase tracking-wider shadow">LIVE</span>
+              </div>
+              <div class="min-w-0 space-y-1.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-mono uppercase tracking-wider text-orbitAccentLight">${this.escapeHtml(activeChannel.genre)}</span>
+                  <span id="live-stage-listeners" class="text-xs text-silverGray">• ${activeChannel.listeners} listening</span>
+                  <span class="text-xs font-semibold text-pureWhite">• Live by ${this.escapeHtml(activeChannel.host)}</span>
+                </div>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-pureWhite truncate">${this.escapeHtml(activeChannel.name)}</h2>
+                <p class="text-sm text-silverGray truncate">Now Playing: <span class="text-pureWhite font-semibold">${this.escapeHtml(activeTrack.title)}</span> — ${this.escapeHtml(activeTrack.artist)}</p>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+              <button type="button" onclick="${isChannelPlaying ? 'app.togglePlay()' : `app.playLiveChannel('${activeChannel.id}')`}"
+                class="btn-mono-primary px-6 py-3 rounded-xl text-sm font-bold flex items-center gap-2 whitespace-nowrap shadow-lg">
+                <i data-lucide="${isChannelPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current"></i>
+                <span>${isChannelPlaying ? 'Pause Live' : 'Play Live Music'}</span>
+              </button>
+              ${isMyBroadcast ? `
+                <button type="button" onclick="app.stopLiveBroadcast('${activeChannel.id}')"
+                  class="btn-mono-outline px-4 py-3 rounded-xl text-xs font-semibold text-rose-400 border-rose-500/40 hover:bg-rose-500/15">
+                  End Live
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Main Grid: Active Live Streams (Left 2/3) & Registered-Only Live Chat (Right 1/3) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${this.liveChannels.map((ch, idx) => {
+                const t = this.getLiveChannelTrack(ch, idx);
+                const isActive = ch.id === activeChannel.id;
+                const isPlayingNow = isActive && this.isPlaying && this.currentTrackId === t.id;
+                return `
+                  <article onclick="app.playLiveChannel('${ch.id}')" class="mono-card hover-card rounded-2xl p-4 cursor-pointer flex items-center justify-between gap-3 ${isActive ? 'border-orbitAccentLight bg-elevatedCharcoal' : ''}">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                      <img src="${t.cover}" alt="${this.escapeHtml(t.title)}" class="w-14 h-14 rounded-xl object-cover color-cover shrink-0 border border-white/10" />
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="w-2 h-2 rounded-full ${isPlayingNow ? 'bg-rose-500 animate-pulse' : 'bg-orbitAccentLight'}"></span>
+                          <span class="text-[10px] font-mono uppercase text-orbitAccentLight">${this.escapeHtml(ch.host)}</span>
+                          <span id="live-listeners-${ch.id}" class="text-[10px] text-mutedGray">• ${ch.listeners} listening</span>
+                        </div>
+                        <h3 class="font-display font-bold text-sm text-pureWhite truncate mt-0.5">${this.escapeHtml(ch.name)}</h3>
+                        <p class="text-xs text-silverGray truncate">${this.escapeHtml(t.title)} — ${this.escapeHtml(t.artist)}</p>
+                      </div>
+                    </div>
+                    <button type="button" aria-label="${isPlayingNow ? 'Pause' : 'Play'} ${this.escapeHtml(ch.name)}" class="w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition ${isPlayingNow ? 'bg-rose-500 text-white' : 'bg-white/10 text-pureWhite hover:bg-orbitAccent'}">
+                      <i data-lucide="${isPlayingNow ? 'pause' : 'play'}" class="w-4 h-4 fill-current"></i>
+                    </button>
+                  </article>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Registered-Only Live Chat Panel -->
+            <aside class="mono-card rounded-2xl p-5 flex flex-col justify-between h-[420px]">
+              <div class="border-b border-white/10 pb-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">Live Chat</span>
+                  <h2 class="font-display font-bold text-base text-pureWhite truncate">${this.escapeHtml(activeChannel.name)}</h2>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-silverGray shrink-0">Registered Only</span>
+              </div>
+
+              <div id="live-chat-feed" class="flex-1 overflow-y-auto py-3 space-y-2.5 pr-1">
+                ${this.renderLiveChatMessagesHtml(activeChannel)}
+              </div>
+
+              ${chatComposerHtml}
+            </aside>
+          </div>
+        `;
+      },
+
+      renderLiveView() {
+        return `
+          <section class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+                  <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                  Live Spatial Radio
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-bold text-pureWhite">Live Music</h1>
+                <p class="text-sm text-silverGray mt-1">Only active live streams appear here with the broadcaster's name.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="app.setSpatialMode('8d')" class="px-3.5 py-2 rounded-xl border border-white/15 text-xs font-semibold transition ${this.spatialMode === '8d' ? 'bg-orbitAccent text-white border-orbitAccent' : 'text-silverGray hover:text-pureWhite'}">8D Live</button>
+                <button type="button" onclick="app.setSpatialMode('16d')" class="px-3.5 py-2 rounded-xl border border-white/15 text-xs font-semibold transition ${this.spatialMode === '16d' ? 'bg-orbitAccent text-white border-orbitAccent' : 'text-silverGray hover:text-pureWhite'}">16D Live</button>
+              </div>
+            </div>
+
+            <div id="live-view-dynamic" class="space-y-6">
+              ${this.renderLiveDynamicHtml()}
+            </div>
+
+            <!-- Live Studio: Search Music + Create & Manage Live Playlist + Go Live -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Left: Search Songs & Go Live -->
+              <div class="mono-card rounded-2xl p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">Search &amp; Broadcast</span>
+                    <h2 class="font-display font-bold text-base text-pureWhite">Select Music to Go Live</h2>
+                  </div>
+                </div>
+
+                <form onsubmit="app.startCustomLiveStream(event)" class="flex flex-col sm:flex-row gap-2.5">
+                  <input id="live-stream-title" type="text" placeholder="Live stream / playlist name..."
+                    class="flex-1 px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-xs text-pureWhite focus:outline-none focus:border-orbitAccentLight" />
+                  <button type="submit" class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+                    <i data-lucide="radio" class="w-3.5 h-3.5"></i>
+                    <span>Go Live & Play</span>
+                  </button>
+                </form>
+
+                <div class="flex items-center justify-between text-[11px] text-silverGray bg-voidBlack/70 border border-white/10 rounded-xl px-3 py-2">
+                  <span>Selected: <strong id="live-selected-track-label" class="text-pureWhite">${this.escapeHtml(this.getTrack(this.liveSelectedTrackId || this.currentTrackId).title)}</strong></span>
+                </div>
+
+                <div class="relative">
+                  <input id="live-track-search" type="text" autocomplete="off" value="${this.escapeHtml(this.liveSearchQuery)}"
+                    oninput="app.setLiveSearchQuery(this.value)"
+                    placeholder="Search any song, artist, or genre..."
+                    class="w-full px-3.5 py-2 rounded-xl bg-voidBlack border border-white/15 text-xs text-pureWhite placeholder-mutedGray focus:outline-none focus:border-orbitAccentLight" />
+                </div>
+
+                <div id="live-search-results" class="max-h-64 overflow-y-auto divide-y divide-white/[0.05] pr-1">
+                  ${this.renderLiveSearchResultsHtml()}
+                </div>
+              </div>
+
+              <!-- Right: Live Playlist Builder (Reorder, Shuffle, Repeat, Play) -->
+              <div class="mono-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
+                  <div>
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">Live Queue</span>
+                    <h2 class="font-display font-bold text-base text-pureWhite">Live Playlist</h2>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <button type="button" onclick="app.playLivePlaylist(0)" class="btn-mono-primary px-3 py-1.5 rounded-lg text-[11px] font-semibold">Play All</button>
+                    <button id="live-pl-shuffle-btn" type="button" onclick="app.shuffleLivePlaylist()" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-[11px] font-semibold transition ${this.isShuffle ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">Shuffle</button>
+                    <button id="live-pl-repeat-btn" type="button" onclick="app.cycleLiveRepeat()" class="px-2.5 py-1.5 rounded-lg border border-white/15 text-[11px] font-semibold transition ${this.repeatMode !== 'off' ? 'bg-orbitAccent text-white' : 'text-silverGray hover:text-pureWhite'}">Repeat: ${this.repeatMode.toUpperCase()}</button>
+                    <button type="button" onclick="app.clearLivePlaylist()" class="btn-mono-outline px-2.5 py-1.5 rounded-lg text-[11px] font-semibold">Clear</button>
+                  </div>
+                </div>
+
+                <div id="live-playlist-box" class="flex-1 max-h-72 overflow-y-auto space-y-2 pr-1">
+                  ${this.renderLivePlaylistHtml()}
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      /**
+       * USER DASHBOARD VIEW & IN-PLACE UPDATER (NO PAGE REFRESH)
+       */
+      renderDashboardNowPlayingHtml() {
+        const currentTrack = this.getTrack(this.currentTrackId);
+        const isCurrentLiked = this.likedIds.has(currentTrack.id);
+        return `
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img src="${currentTrack.cover}" alt="${this.escapeHtml(currentTrack.title)}" class="w-14 h-14 rounded-xl object-cover color-cover border border-white/10 shrink-0" />
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">${this.isPlaying ? 'Now Playing' : 'Ready to Play'}</span>
+              <h2 class="font-display font-bold text-base text-pureWhite truncate">${this.escapeHtml(currentTrack.title)}</h2>
+              <p class="text-xs text-silverGray truncate">${this.escapeHtml(currentTrack.artist)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="app.prevTrack()" class="btn-mono-outline p-2.5 rounded-xl" aria-label="Previous track">
+              <i data-lucide="skip-back" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="app.togglePlay()" class="btn-mono-primary px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5">
+              <i data-lucide="${this.isPlaying ? 'pause' : 'play'}" class="w-4 h-4 fill-current"></i>
+              <span>${this.isPlaying ? 'Pause' : 'Play'}</span>
+            </button>
+            <button type="button" onclick="app.nextTrack()" class="btn-mono-outline p-2.5 rounded-xl" aria-label="Next track">
+              <i data-lucide="skip-forward" class="w-4 h-4"></i>
+            </button>
+            <button type="button" onclick="app.toggleLike('${currentTrack.id}', event)" class="p-2.5 rounded-xl border transition ${isCurrentLiked ? 'bg-rose-500/20 border-rose-500/40 text-rose-400' : 'border-white/15 text-silverGray hover:text-pureWhite'}" aria-label="Toggle favourite">
+              <i data-lucide="heart" class="w-4 h-4 ${isCurrentLiked ? 'fill-current' : ''}"></i>
+            </button>
+          </div>
+        `;
+      },
+
+      renderDashboardFavouritesHtml() {
+        const likedTracks = this.resolveUniqueTracks(this.likedIds);
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-base text-pureWhite">Favourites (${likedTracks.length})</h2>
+            <div class="flex items-center gap-2">
+              ${likedTracks.length ? `
+                <button type="button" onclick="app.playAllFavourites()" class="btn-mono-primary px-3 py-1 rounded-lg text-[11px] font-semibold">Play All</button>
+                <button type="button" onclick="app.clearFavourites()" class="btn-mono-outline px-2.5 py-1 rounded-lg text-[11px] font-semibold">Clear</button>
+              ` : ''}
+            </div>
+          </div>
+          <div class="divide-y divide-white/[0.06]">
+            ${likedTracks.length ? likedTracks.map((t, i) => this.renderTrackRow(t, i + 1)).join('') : '<p class="text-xs text-silverGray py-4">Click the heart icon on any track to add it to Favourites.</p>'}
+          </div>
+        `;
+      },
+
+      renderDashboardRecentHtml() {
+        const recentTracks = this.resolveUniqueTracks(this.recentIds).slice(0, 6);
+        return `
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display font-bold text-base text-pureWhite">Recently Played (${recentTracks.length})</h2>
+            ${recentTracks.length ? `
+              <button type="button" onclick="app.clearRecentHistory()" class="btn-mono-outline px-2.5 py-1 rounded-lg text-[11px] font-semibold">Clear</button>
+            ` : ''}
+          </div>
+          <div class="divide-y divide-white/[0.06]">
+            ${recentTracks.length ? recentTracks.map((t, i) => this.renderTrackRow(t, i + 1)).join('') : '<p class="text-xs text-silverGray py-4">No recently played tracks yet.</p>'}
+          </div>
+        `;
+      },
+
+      updateDashboardInPlace() {
+        const nowEl = document.getElementById('dash-now-playing');
+        const favStatEl = document.getElementById('dash-stat-fav');
+        const offStatEl = document.getElementById('dash-stat-offline');
+        const favSecEl = document.getElementById('dash-fav-section');
+        const recSecEl = document.getElementById('dash-recent-section');
+
+        if (nowEl) nowEl.innerHTML = this.renderDashboardNowPlayingHtml();
+        if (favStatEl) favStatEl.textContent = String(this.resolveUniqueTracks(this.likedIds).length);
+        if (offStatEl) offStatEl.textContent = String(this.resolveUniqueTracks(this.offlineIds).length);
+        if (favSecEl) favSecEl.innerHTML = this.renderDashboardFavouritesHtml();
+        if (recSecEl) recSecEl.innerHTML = this.renderDashboardRecentHtml();
+        if (window.lucide) lucide.createIcons();
+      },
+
+      renderDashboardView() {
+        const likedCount = this.resolveUniqueTracks(this.likedIds).length;
+        const offlineCount = this.resolveUniqueTracks(this.offlineIds).length;
+
+        const name = this.currentUser ? this.escapeHtml(this.currentUser.displayName || 'Listener') : 'Guest Listener';
+        const email = this.currentUser ? this.escapeHtml(this.currentUser.email || '') : 'Sign in with Google to sync your profile across devices';
+        const avatarHtml = this.currentUser && this.currentUser.photoURL
+          ? `<img src="${this.escapeHtml(this.currentUser.photoURL)}" alt="${name}" class="w-16 h-16 rounded-full object-cover border-2 border-orbitAccentLight" referrerpolicy="no-referrer" />`
+          : `<div class="w-16 h-16 rounded-full bg-orbitAccent/25 border border-orbitAccent flex items-center justify-center text-xl font-bold text-pureWhite">${name.charAt(0).toUpperCase()}</div>`;
+
+        const authActionsHtml = this.currentUser
+          ? `
+            <button type="button" onclick="app.navigate('live')" class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+              Play Live Music
+            </button>
+            <button type="button" onclick="app.setLibraryTab('liked'); app.navigate('library');" class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-semibold">Open Library</button>
+            <button type="button" onclick="app.signOutGoogle()" class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-semibold">Sign Out</button>
+          `
+          : `
+            <button type="button" onclick="app.navigate('login')" class="btn-mono-outline px-4 py-2 rounded-xl text-xs font-semibold">Log In with Google</button>
+            <button type="button" onclick="app.navigate('register')" class="btn-mono-primary px-4 py-2 rounded-xl text-xs font-semibold">Register with Google</button>
+          `;
+
+        return `
+          <section class="space-y-8">
+            <!-- Profile Header -->
+            <div class="mono-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div class="flex items-center gap-4">
+                ${avatarHtml}
+                <div>
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-orbitAccentLight">${this.currentUser ? 'Google Account Dashboard' : 'Orbintone Dashboard'}</span>
+                  <h1 class="font-display font-bold text-2xl sm:text-3xl text-pureWhite">${name}</h1>
+                  <p class="text-xs text-silverGray">${email}</p>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                ${authActionsHtml}
+              </div>
+            </div>
+
+            <!-- Now Playing Quick Control -->
+            <div id="dash-now-playing" class="mono-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              ${this.renderDashboardNowPlayingHtml()}
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div onclick="app.setLibraryTab('liked'); app.navigate('library');" class="mono-card hover-card rounded-2xl p-5 cursor-pointer space-y-1">
+                <span class="text-xs text-silverGray">Favourites</span>
+                <p id="dash-stat-fav" class="font-display font-bold text-2xl text-pureWhite">${likedCount}</p>
+              </div>
+              <div onclick="app.setLibraryTab('offline'); app.navigate('library');" class="mono-card hover-card rounded-2xl p-5 cursor-pointer space-y-1">
+                <span class="text-xs text-silverGray">Offline Vault</span>
+                <p id="dash-stat-offline" class="font-display font-bold text-2xl text-pureWhite">${offlineCount}</p>
+              </div>
+              <div onclick="app.navigate('live')" class="mono-card hover-card rounded-2xl p-5 cursor-pointer space-y-1">
+                <span class="text-xs text-silverGray">Live Channels</span>
+                <p class="font-display font-bold text-2xl text-pureWhite">${this.liveChannels.length}</p>
+              </div>
+              <div onclick="app.navigate('rooms')" class="mono-card hover-card rounded-2xl p-5 cursor-pointer space-y-1">
+                <span class="text-xs text-silverGray">Active Rooms</span>
+                <p class="font-display font-bold text-2xl text-pureWhite">${this.rooms.length}</p>
+              </div>
+            </div>
+
+            <!-- Favourites & Recently Played -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div id="dash-fav-section" class="mono-card rounded-2xl p-5 space-y-3">
+                ${this.renderDashboardFavouritesHtml()}
+              </div>
+
+              <div id="dash-recent-section" class="mono-card rounded-2xl p-5 space-y-3">
+                ${this.renderDashboardRecentHtml()}
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
+      /**
+       * VIEW 12: GOOGLE-ONLY LOGIN & REGISTER PAGES
+       */
+      renderAuthView(mode = 'login') {
+        const isRegister = mode === 'register';
+
+        if (this.currentUser) {
+          const name = this.escapeHtml(this.currentUser.displayName || 'Listener');
+          const email = this.escapeHtml(this.currentUser.email || '');
+          const photo = this.currentUser.photoURL
+            ? `<img src="${this.escapeHtml(this.currentUser.photoURL)}" alt="${name}" class="w-16 h-16 rounded-full object-cover border-2 border-orbitAccent mx-auto" referrerpolicy="no-referrer" />`
+            : `<div class="w-16 h-16 rounded-full bg-orbitAccent/20 border border-orbitAccent flex items-center justify-center mx-auto"><i data-lucide="user" class="w-7 h-7 text-orbitAccentLight"></i></div>`;
+
+          return `
+            <section class="max-w-md mx-auto py-12">
+              <div class="mono-card rounded-3xl p-8 text-center space-y-5">
+                ${photo}
+                <div class="space-y-1">
+                  <h1 class="font-display font-bold text-2xl text-pureWhite">Signed in as ${name}</h1>
+                  <p class="text-xs text-silverGray">${email}</p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button onclick="app.navigate('home')" class="btn-mono-primary flex-1 py-2.5 rounded-xl text-xs font-semibold">Go to Home</button>
+                  <button onclick="app.signOutGoogle()" class="btn-mono-outline flex-1 py-2.5 rounded-xl text-xs font-semibold">Sign Out</button>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        const errorHtml = this.authError
+          ? `<div class="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs text-center">${this.escapeHtml(this.authError)}</div>`
+          : '';
+
+        const btnContent = this.authLoading
+          ? `<span>Connecting to Google...</span>`
+          : `
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" />
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" />
+            </svg>
+            <span>${isRegister ? 'Register with Google' : 'Log in with Google'}</span>
+          `;
+
+        return `
+          <section class="max-w-md mx-auto py-10 sm:py-14">
+            <div class="mono-card rounded-3xl p-8 space-y-6 relative overflow-hidden">
+              <button onclick="app.navigate('home')" class="inline-flex items-center gap-1.5 text-xs font-medium text-silverGray hover:text-pureWhite transition">
+                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                Back to Home
+              </button>
+
+              <div class="text-center space-y-2">
+                <h1 class="font-display font-bold text-2xl sm:text-3xl text-pureWhite">
+                  ${isRegister ? 'Create Account' : 'Welcome Back'}
+                </h1>
+                <p class="text-xs sm:text-sm text-silverGray leading-relaxed">
+                  ${isRegister
+                    ? 'Register with your Google account to unlock full spatial audio streaming and synced playlists.'
+                    : 'Log in with your Google account to continue listening across your devices.'}
+                </p>
+              </div>
+
+              ${errorHtml}
+
+              <button type="button" onclick="app.signInWithGoogle()" ${this.authLoading ? 'disabled' : ''}
+                class="w-full bg-pureWhite text-voidBlack py-3.5 px-5 rounded-xl text-sm font-bold flex items-center justify-center gap-3 hover:opacity-90 active:scale-[0.99] transition disabled:opacity-50 shadow-[0_0_24px_rgba(255,255,255,0.14)]">
+                ${btnContent}
+              </button>
+
+              <div class="text-center text-xs text-silverGray pt-1">
+                ${isRegister
+                  ? `Already have an account? <button onclick="app.navigate('login')" class="text-pureWhite hover:text-orbitAccentLight font-semibold ml-1">Log in</button>`
+                  : `Don't have an account? <button onclick="app.navigate('register')" class="text-pureWhite hover:text-orbitAccentLight font-semibold ml-1">Register</button>`}
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center text-[11px] text-silverGray">
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="music" class="w-4 h-4 text-orbitAccentLight"></i>
+                  <span>Playlists</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-orbitAccentLight"></i>
+                  <span>Spatial Audio</span>
+                </div>
+                <div class="flex flex-col items-center gap-1">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-orbitAccentLight"></i>
+                  <span>Google Auth</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        `;
+      },
+
       /**
        * VIEW 11: FAQ & HELP CENTER PAGE
        */
@@ -4196,6 +5667,35 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       app.init();
+    });
+  </script>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDNDo3czNmvLp2EMOkR9NN1i_5tYFC9aes",
+      authDomain: "orbitone-music.firebaseapp.com",
+      projectId: "orbitone-music",
+      storageBucket: "orbitone-music.firebasestorage.app",
+      messagingSenderId: "597149644790",
+      appId: "1:597149644790:web:ad13e71bbcd6be7ae579d7",
+      measurementId: "G-E39N43XP78"
+    };
+
+    const firebaseApp = initializeApp(firebaseConfig);
+    const auth = getAuth(firebaseApp);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    window.orbitoneAuth = {
+      signInWithGoogle: () => signInWithPopup(auth, googleProvider),
+      signOut: () => signOut(auth)
+    };
+
+    onAuthStateChanged(auth, (user) => {
+      app.setAuthUser(user);
     });
   </script>
 </body>
